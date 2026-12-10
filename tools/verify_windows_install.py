@@ -162,6 +162,19 @@ def main():
     members = sorted((p.relative_to(extract).as_posix(),p) for p in extract.rglob('*') if p.is_file())
     for name,p in members:
         content_digest.update(f'{digest(p)}  {name}\n'.encode())
+    manifest = json.loads((Path(__file__).resolve().parents[1] / 'packaging/scientific-inputs.sha256.json').read_bytes())
+    extension_count = 0
+    readable_r_count = 0
+    if manifest['version'] == args.expected_version:
+        source_root = Path(__file__).resolve().parents[1] / 'application'
+        for name, entry in manifest['python_extensions'].items():
+            if digest(source_root / name) != entry['source_sha256'] or digest(app / entry['release_module']) != entry['release_sha256']:
+                raise ValueError(f'Native extension or source checksum differs for {name}')
+            extension_count += 1
+        for name, expected in manifest['readable_r_methods'].items():
+            if digest(source_root / name) != expected or digest(app / name) != expected:
+                raise ValueError(f'R method checksum differs for {name}')
+            readable_r_count += 1
     command = [str(app/'runtime/python/python.exe'),'-I','-B','-X','utf8',str(app/'isolated_entry.py')]
     subprocess.run([*command,'bootstrap.py','--port','0','--no-browser'],cwd=app,check=True,timeout=420)
     try:
@@ -176,7 +189,7 @@ def main():
             subprocess.run([*command, stop_probe.name],cwd=app,check=True,timeout=60)
         finally:
             stop_probe.unlink()
-    result.update(installer_sha256=digest_value,clean_extraction_sha256=content_digest.hexdigest(),clean_member_count=len(members))
+    result.update(verified_extension_count=extension_count, verified_readable_r_count=readable_r_count, installer_sha256=digest_value,clean_extraction_sha256=content_digest.hexdigest(),clean_member_count=len(members))
     args.receipt.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result))
 

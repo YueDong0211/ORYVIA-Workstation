@@ -4,6 +4,14 @@ Use this guide to confirm which software ran, whether the calculation finished, 
 
 The English feature index lists inputs, principal outputs, documented entry points and third-party methods for each analysis. Use the actual command list and help supplied with your installed edition. [Feature and dependency index](TOOL_INDEX.md)
 
+## Windows 2026.12.10.8
+
+The Windows installer adds **Clear ORYVIA cache** and **Uninstall ORYVIA Workstation** to the Start menu. Close the desktop before clearing its browser cache. If analysis continues after closing the desktop, allow it to finish and run `stop_workstation.cmd` from its installation before uninstalling. Existing studies can be reopened after reinstalling.
+
+A clean offline installation exported 1,200 GLM rows from the packaged 600-marker, two-trait example, then exported the two-row QQ figure and source data. The decoded method catalogue contained 101 entries, including 84 callable methods. In the native likelihood example, coordinates 1 and 3 had residuals 1 and 2, variances 1 and 2 and zero covariance. The calculated joint log density was −3.684450656689318, using the two observed coordinates and retaining the declared unit. The input included a third, missing coordinate. This regression checks the measurement unit and the returned likelihood against its analytical value.
+
+The installer contains the native modules identified in the [265-entry source and binary mapping](../packaging/scientific-inputs.sha256.json). The local acceptance used the same pinned runtime as Setup and checked all seven readable R files against that manifest. The source suite ran 51 tests. Independent Windows jobs exercise the online and offline installers, check both installed menu shortcuts, protect a running desktop during uninstall, remove browser caches, preserve four sentinel files and check an in-place upgrade of a .7 study. [Windows installation checks](https://github.com/YueDong0211/ORYVIA-Workstation/actions/runs/48575766292) · [User guide](USER_GUIDE.md)
+
 ## Citing the software and the underlying methods
 
 Record the product name, Yue Dong as the software author, and the version that produced the output. Use the citation record supplied with that edition. Cite the statistical method used in the analysis as well. For example, a GenoEffects analysis that fits mashr should credit the authors of multivariate adaptive shrinkage and identify the installed mashr version in addition to citing GenoEffects. A workstation analysis can use different engines, so the software name alone does not identify the fitted model.
