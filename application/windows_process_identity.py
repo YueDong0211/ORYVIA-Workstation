@@ -147,8 +147,16 @@ def pinned_process(pid):
                 yield False
                 return
             raise ctypes.WinError(error)
+        wait = signatures(kernel, "WaitForSingleObject", [wintypes.HANDLE, wintypes.DWORD], wintypes.DWORD)
+        def exited(timeout_ms=0):
+            status = wait(handle, timeout_ms)
+            if status == 0:
+                return True
+            if status == 258:  # WAIT_TIMEOUT
+                return False
+            raise ctypes.WinError(ctypes.get_last_error())
         try:
-            yield True
+            yield exited
         finally:
             close(handle)
     return hold()

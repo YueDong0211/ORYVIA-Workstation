@@ -10,6 +10,20 @@ from unittest.mock import patch
 
 @unittest.skipUnless(os.name == "nt", "Windows process identity")
 class WindowsProcessIdentityTests(unittest.TestCase):
+    def test_pinned_handle_observes_exit_without_reopening_the_pid(self):
+        from windows_process_identity import pinned_process
+        with subprocess.Popen([sys.executable, "-c", "import time; time.sleep(20)"]) as child:
+            try:
+                with pinned_process(child.pid) as exited:
+                    self.assertFalse(exited())
+                    child.terminate()
+                    self.assertTrue(exited(10000))
+                    self.assertTrue(exited())
+            finally:
+                if child.poll() is None:
+                    child.kill()
+                child.wait(timeout=10)
+
     def test_self_child_and_stopped_pid(self):
         from windows_process_identity import process_identity
         from bootstrap import process_info

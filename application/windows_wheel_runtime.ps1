@@ -68,6 +68,7 @@ try {
         Add-Type -TypeDefinition @'
 using System;
 using System.ComponentModel;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 using Microsoft.Win32.SafeHandles;
@@ -82,7 +83,48 @@ public static class OryviaUpdateProcess {
     [StructLayout(LayoutKind.Sequential)]
     private struct UnicodeString { public ushort Length, Maximum; public IntPtr Buffer; }
 
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode, SetLastError=true)]
+    private static extern uint GetLongPathName(string path, StringBuilder buffer, uint capacity);
+    [DllImport("shell32.dll", CharSet=CharSet.Unicode, SetLastError=true)]
+    private static extern IntPtr CommandLineToArgvW(string commandLine, out int argc);
+    [DllImport("kernel32.dll")]
+    private static extern IntPtr LocalFree(IntPtr memory);
+
+    private static string CanonicalPath(string path) {
+        path = Path.GetFullPath(path.Replace('/', '\\'));
+        // Even when an analysis names a new file, its parent may use an 8.3 alias.
+        string existing = path;
+        while (existing != null && !Directory.Exists(existing) && !File.Exists(existing))
+            existing = Path.GetDirectoryName(existing);
+        if (existing == null) return path;
+        var full = new StringBuilder(32768);
+        uint size = GetLongPathName(existing, full, (uint)full.Capacity);
+        if (size == 0 || size >= full.Capacity) return path;
+        return full.ToString().TrimEnd('\\') + path.Substring(existing.TrimEnd('\\').Length);
+    }
+
+    private static bool ScriptInInstallation(string command, string app) {
+        int count;
+        IntPtr args = CommandLineToArgvW(command, out count);
+        if (args == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error());
+        try {
+            for (int i=1; i<count; i++) {
+                string arg = Marshal.PtrToStringUni(Marshal.ReadIntPtr(args, i * IntPtr.Size));
+                if (String.IsNullOrEmpty(arg)) continue;
+                if (arg.StartsWith("--", StringComparison.Ordinal) && arg.IndexOf('=') > 0)
+                    arg = arg.Substring(arg.IndexOf('=') + 1);
+                if (!Path.IsPathRooted(arg)) continue;
+                try {
+                    if (CanonicalPath(arg).StartsWith(app, StringComparison.OrdinalIgnoreCase)) return true;
+                } catch (ArgumentException) { } catch (NotSupportedException) { }
+            }
+        } finally { LocalFree(args); }
+        return command.Replace('/', '\\').IndexOf(app, StringComparison.OrdinalIgnoreCase) >= 0;
+    }
+
     public static bool UsesInstall(int pid, string install, string app) {
+        install = CanonicalPath(install).TrimEnd('\\') + "\\";
+        app = CanonicalPath(app).TrimEnd('\\') + "\\";
         using (var process = OpenProcess(0x1000, false, pid)) { // PROCESS_QUERY_LIMITED_INFORMATION
             if (process.IsInvalid) {
                 int error = Marshal.GetLastWin32Error();
@@ -92,7 +134,7 @@ public static class OryviaUpdateProcess {
             int capacity = 32768;
             var image = new StringBuilder(capacity);
             if (QueryFullProcessImageName(process, 0, image, ref capacity) &&
-                image.ToString().StartsWith(install, StringComparison.OrdinalIgnoreCase)) return true;
+                CanonicalPath(image.ToString()).StartsWith(install, StringComparison.OrdinalIgnoreCase)) return true;
 
             // A user-installed R or Python can run a script from the product.
             int header = Marshal.SizeOf(typeof(UnicodeString));
@@ -110,7 +152,7 @@ public static class OryviaUpdateProcess {
                 if (offset < header || offset > used - line.Length || line.Length > line.Maximum || (line.Length & 1) != 0)
                     throw new InvalidOperationException("Windows returned an incomplete process command line.");
                 string text = Marshal.PtrToStringUni(line.Buffer, line.Length / 2);
-                return text.Replace('/', '\\').IndexOf(app, StringComparison.OrdinalIgnoreCase) >= 0;
+                return ScriptInInstallation(text, app);
             } finally { Marshal.FreeHGlobal(buffer); }
         }
     }

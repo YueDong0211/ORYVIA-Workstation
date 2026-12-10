@@ -22,7 +22,7 @@ def _stop_recorded_server():
     else:
         guard = nullcontext(True)
     with guard as present:
-        info = process_info(pid) if present else None
+        info = process_info(pid) if present and not (os.name == "nt" and present()) else None
         if info is None:
             print('The recorded server has already stopped.')
         elif not is_project_server(info,state.get('process_created'),require_creation=True):
@@ -30,11 +30,17 @@ def _stop_recorded_server():
         else:
             if os.name=='nt':
                 run=run_bounded([str(SYSTEM_ROOT/'System32/taskkill.exe'),'/PID',str(int(pid)),'/T','/F'],timeout=30,capture_output=True,text=True,creationflags=HIDDEN)
-                if run.returncode and process_info(pid):raise RuntimeError('Could not stop the verified process: '+run.stderr)
-            else:os.kill(int(pid),signal.SIGTERM)
-            deadline=time.monotonic()+10
-            while time.monotonic()<deadline and process_info(pid) is not None:time.sleep(.2)
-            if process_info(pid) is not None:raise RuntimeError('The verified server did not stop after termination request.')
+                # A fresh OpenProcess can fail while termination is in progress.
+                # The held handle still identifies exactly the server verified above.
+                if not present(10000):
+                    if run.returncode:
+                        raise RuntimeError('Could not stop the verified process: '+run.stderr)
+                    raise RuntimeError('The verified Windows server did not stop after the termination request.')
+            else:
+                os.kill(int(pid),signal.SIGTERM)
+                deadline=time.monotonic()+10
+                while time.monotonic()<deadline and process_info(pid) is not None:time.sleep(.2)
+                if process_info(pid) is not None:raise RuntimeError('The verified server did not stop after termination request.')
             print('Stopped this project server: PID '+str(pid))
     current=read_json(CONNECTION)
     if (current and current.get('pid') == pid and (current.get('identity') or {}).get('instance_id')
