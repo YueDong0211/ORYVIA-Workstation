@@ -30,7 +30,7 @@ def wait_until(read, at_most=180):
     raise TimeoutError('The local example did not finish in time.')
 
 
-def smoke(app):
+def smoke(app, expected_version):
     assert not (app/'oryvia_r_native.dll').exists()
     assert 'mashr' in (app/'mash_adapter.R').read_text(encoding='utf-8-sig')
     runtime_name = 'msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll'
@@ -55,7 +55,7 @@ def smoke(app):
         return json.loads(raw(path, body))
 
     identity = api('/api/identity')
-    assert identity['release'] == '2026.12.10.7' and identity['pid'] == state['pid']
+    assert identity['release'] == expected_version and identity['pid'] == state['pid']
     assert json.loads(raw('/tutorials/catalog.json'))['lessons']
     catalog = api('/api/method-library-catalog')
     methods = catalog['methods']
@@ -90,6 +90,28 @@ def smoke(app):
     answer = json.loads(subprocess.check_output([str(app/'runtime/python/python.exe'),'-I','-B','-X','utf8','-c',check],cwd=app))
     assert answer['traits'] == ['Height'] and answer['threshold'] == 1.1 and 'model' not in answer
 
+    if tuple(map(int, expected_version.split("."))) >= (2026, 12, 10, 8):
+        probe = """
+import json
+from pathlib import Path
+import sys
+import math
+directory = Path.cwd()
+sys.path[:0] = [str(directory), str(directory / 'vendor')]
+import observation_likelihood as likelihood
+assert Path(likelihood.__file__).suffix == '.pyd'
+example = likelihood.example()
+output = likelihood.analyze(example, {'missingness_rationale': 'Coordinate 2 is omitted by design.'})
+summary = output['tables']['likelihood_summary'][0]
+assert summary['observation_unit'] == example['unit'] and summary['observed_n'] == 2
+assert math.isclose(summary['log_likelihood'], -math.log(2 * math.pi) - (math.log(2) + 3) / 2, abs_tol=1e-12, rel_tol=0)
+print(json.dumps(summary))
+"""
+        installed_likelihood = json.loads(subprocess.check_output(
+            [str(app/'runtime/python/python.exe'),'-I','-B','-X','utf8','-c',probe],cwd=app))
+    else:
+        installed_likelihood = None
+
     table = 'ID,P,beta,se,effect_scale,se_scale,neg_log10_p\na,.8,.2,.1,linear,log_odds,100\nb,.03,.2,,linear,linear,'
     result = api('/api/gwas-import', {'text':table, 'trait':'Y', 'model':'GLM', 'effect_direction':'higher',
         'effect_unit':'cm', 'full_results':True, 'effect_coding_confirmed':True, 'comparable_effects_confirmed':True})
@@ -108,12 +130,13 @@ def smoke(app):
     assert [r['marker_id'] for r in points] == ['b','a']
     scores = [float(r['display_neg_log10_p']) for r in points]
     assert all(math.isclose(x,-math.log10(p)) for x,p in zip(scores,[.03,.8]))
-    return dict(release=identity['release'], verified_local_runtime_files=2, readable_external_r_analyses=True, method_library_entries=len(methods), callable_method_entries=84, genotype_markers=example_dims[0], phenotype_traits=example_dims[1],
+    return dict(observed_likelihood=installed_likelihood, release=identity['release'], verified_local_runtime_files=2, readable_external_r_analyses=True, method_library_entries=len(methods), callable_method_entries=84, genotype_markers=example_dims[0], phenotype_traits=example_dims[1],
                 glm_rows=association_rows, glm_inflated_traits=expected_high, inflation_check=answer, exported_p=[.8,.03], exported_bh_q=[.8,.06], qq_scores=scores, qq_pdf=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--expected-version', default='2026.12.10.7', help='Release reported by the running installed service.')
     parser.add_argument('--installer', type=Path, required=True)
     parser.add_argument('--sha256', required=True)
     parser.add_argument('--extract', type=Path, required=True, help='A new directory retained for any further checks.')
@@ -142,7 +165,7 @@ def main():
     command = [str(app/'runtime/python/python.exe'),'-I','-B','-X','utf8',str(app/'isolated_entry.py')]
     subprocess.run([*command,'bootstrap.py','--port','0','--no-browser'],cwd=app,check=True,timeout=420)
     try:
-        result = smoke(app)
+        result = smoke(app, args.expected_version)
     finally:
         # Call the same installed stop_workstation function through its isolated
         # entry so CI preserves the original traceback on Windows shutdown errors.

@@ -80,14 +80,17 @@ Source: "{#WebView2Installer}"; DestDir: "{tmp}"; DestName: "MicrosoftEdgeWebVie
 #endif
 Source: "{#PayloadPath}\ORYVIA.Workstation.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PayloadPath}\ORYVIA_Desktop\*"; DestDir: "{app}\ORYVIA_Desktop"; Flags: ignoreversion recursesubdirs
+Source: "{#PayloadPath}\Manage-ORYVIA-Workstation.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PayloadPath}\*.cmd"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PayloadPath}\README*.md"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#PayloadPath}\{#BackendFolder}\*"; DestDir: "{app}\{#BackendFolder}"; \
-    Excludes: "\workspace_data\*,\runs\*,\explorations\*,\publication_figures\*,\diy_formulas\*,\logs\*,\connection.json,\launcher_state.json,\runtime_environment.json,\network_settings.json,*.log,__pycache__\*,*.pyc,\r_library\workstation_runtime.json"; \
+    Excludes: "\vendor\numpy.libs\msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll,\vendor\pandas.libs\msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll,\workspace_data\*,\runs\*,\explorations\*,\publication_figures\*,\diy_formulas\*,\logs\*,\connection.json,\launcher_state.json,\runtime_environment.json,\network_settings.json,*.log,__pycache__\*,*.pyc,\r_library\workstation_runtime.json"; \
     Flags: ignoreversion recursesubdirs
 
 [Icons]
 Name: "{userprograms}\ORYVIA Public Workstation\ORYVIA Workstation"; Filename: "{app}\ORYVIA.Workstation.exe"; WorkingDir: "{app}"; Check: not IsPortable
+Name: "{userprograms}\ORYVIA Public Workstation\Clear ORYVIA cache"; Filename: "{app}\Clear-ORYVIA-Cache.cmd"; WorkingDir: "{app}"; Check: not IsPortable
+Name: "{userprograms}\ORYVIA Public Workstation\Uninstall ORYVIA Workstation"; Filename: "{app}\Uninstall-ORYVIA-Workstation.cmd"; WorkingDir: "{app}"; Check: not IsPortable
 Name: "{userdesktop}\ORYVIA Workstation"; Filename: "{app}\ORYVIA.Workstation.exe"; WorkingDir: "{app}"; Check: not IsPortable
 
 [Run]
@@ -124,7 +127,8 @@ begin
   Policy := App + 'distribution_policy.json';
   Result := FileExists(AddBackslash(Target) + 'ORYVIA.Workstation.exe') and
        ((MatchesDigest(Citation,'36cbca04286fd097844682ef1357b74d810ab38a0ff24cc7d9af592f3d33a6cb') and MatchesDigest(Policy,'5ae32aa7abadcb325bf9ede05fd4754970985b31ade12d535d936bb3a48be527')) or
-        (MatchesDigest(Citation,'27e8762dc67bca3586aed87fccae230f1232cb0cb5f55292d4fda77989a78f14') and MatchesDigest(Policy,'0dd509ff1004a931a86ddf06ace1ff5687dd88493cf4f2876ad766dbc67041f9')));
+        (MatchesDigest(Citation,'27e8762dc67bca3586aed87fccae230f1232cb0cb5f55292d4fda77989a78f14') and MatchesDigest(Policy,'0dd509ff1004a931a86ddf06ace1ff5687dd88493cf4f2876ad766dbc67041f9')) or
+        (MatchesDigest(Citation,'d31ffd33f7000b550328acad90cd0b28c07b1ac5d8852833a3cbf3f1d9849867') and MatchesDigest(Policy,'f68950955809e0e4770fd8004d179da74689492856e5209a3924f95a2e644a17')));
 end;
 
 function AcquireNumericalRuntime(const Target: String; CheckUpdate: Boolean): String;

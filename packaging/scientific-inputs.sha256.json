@@ -502,8 +502,8 @@
     },
     "observation_likelihood.py": {
       "release_module": "observation_likelihood.pyd",
-      "release_sha256": "201b71523dcfdb19bb36dcdfad994bb46ae344c1b434f85a91387af5d60c1dfb",
-      "source_sha256": "4f74d8ed83fa678211b6378c757397a6e7bd1d7619d286f2ac3216fb9944c702"
+      "release_sha256": "339fc204af514cb2b79908628763e2a5aa0c7543dde4b656f654d320cc6f1586",
+      "source_sha256": "bbe27d8696965e0d771bf581febae9b4aa689174766fc5ec49a3c924a60e2dad"
     },
     "ordered_pool.py": {
       "release_module": "ordered_pool.pyd",
@@ -1336,5 +1336,5 @@
     "mash_adapter.R": "c23085233367c620dd99b051e8e198e13de678cde94de4de5e54b5052736864c",
     "regulatory_network.R": "b82cd1ed4212623d314ba6d3671fe2d12c7fa855d82f48509b3dd0f567cef925"
   },
-  "version": "2026.12.10.7"
+  "version": "2026.12.10.8"
 }

@@ -1,0 +1,80 @@
+name: Reviewed Windows release candidate
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Numeric release version
+        type: string
+        required: true
+      sha256:
+        description: Independent SHA-256 of Setup
+        type: string
+        required: true
+permissions: {}
+jobs:
+  verify:
+    name: Windows x64 / ${{ matrix.install }}
+    runs-on: windows-2022
+    timeout-minutes: 40
+    permissions:
+      contents: write # Read a draft release before it becomes publicly downloadable.
+    strategy:
+      fail-fast: false
+      matrix:
+        install: [online, offline]
+    env:
+      PYTHONUTF8: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      RELEASE_VERSION: ${{ inputs.version }}
+      EXPECTED_SHA256: ${{ inputs.sha256 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Fetch and authenticate Setup
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ($env:RELEASE_VERSION -notmatch '^\d{4}\.\d{1,2}\.\d{1,2}\.\d+$' -or
+              $env:EXPECTED_SHA256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'Malformed candidate version or digest.' }
+          $dir = New-Item "$env:RUNNER_TEMP/candidate" -ItemType Directory
+          $asset = "ORYVIA-Workstation-$env:RELEASE_VERSION-Windows-x64-Setup.exe"
+          gh release download "v$env:RELEASE_VERSION" --repo "$env:GITHUB_REPOSITORY" --pattern "$asset" --dir $dir.FullName
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $setup = Join-Path $dir $asset
+          if ((Get-FileHash -LiteralPath $setup).Hash -ne $env:EXPECTED_SHA256) { throw 'Setup checksum mismatch.' }
+          "INSTALLER=$setup" >> $env:GITHUB_ENV
+      - name: Stage the published .7 and the pinned dependency wheel for the offline upgrade
+        if: matrix.install == 'offline'
+        shell: pwsh
+        run: |
+          $uri = 'https://github.com/YueDong0211/ORYVIA-Workstation/releases/download/v2026.12.10.7/ORYVIA-Workstation-2026.12.10.7-Windows-x64-Setup.exe'
+          $old = "$env:RUNNER_TEMP/previous.exe"
+          curl.exe --fail --location --retry 3 --silent --show-error --output $old $uri
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-FileHash $old).Hash -ne '0260745330a8a0f28abe227f0c202a133131607db9c65b48a813ba998b59011a') { throw 'Previous installer checksum mismatch.' }
+          $lock = Get-Content packaging/windows-runtime.lock.json -Raw | ConvertFrom-Json
+          $wheel = @($lock.wheels | Where-Object project -eq 'numpy')
+          if ($wheel.Count -ne 1) { throw 'Expected one pinned NumPy wheel.' }
+          $dir = New-Item "$env:RUNNER_TEMP/wheel-cache" -ItemType Directory
+          $path = Join-Path $dir $wheel[0].filename
+          curl.exe --fail --location --retry 3 --silent --show-error --output $path $wheel[0].url
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-FileHash $path).Hash -ne $wheel[0].sha256) { throw 'Wheel checksum mismatch.' }
+      - name: Start the installed service, run a scientific example and export the plots
+        shell: pwsh
+        run: |
+          $extra = @()
+          if ('${{ matrix.install }}' -eq 'offline') { $extra = @('--offline-wheel-cache', "$env:RUNNER_TEMP/wheel-cache") }
+          python -B tools/verify_windows_install.py --expected-version $env:RELEASE_VERSION --installer "$env:INSTALLER" --sha256 $env:EXPECTED_SHA256 --extract "$env:RUNNER_TEMP/portable" --receipt "$env:RUNNER_TEMP/scientific.json" @extra
+      - name: Test the Start menu, clear cache, uninstall and verify the retained studies
+        shell: powershell
+        run: |
+          $options = @{}
+          if ('${{ matrix.install }}' -eq 'offline') {
+            $options.OfflineWheelCache = "$env:RUNNER_TEMP/wheel-cache"
+            $options.UpgradeFromSetup = "$env:RUNNER_TEMP/previous.exe"
+          }
+          & ./tests/windows/Test-InstalledMaintenance.ps1 -Bundled -Setup $env:INSTALLER -Scratch "$env:RUNNER_TEMP/registered" @options

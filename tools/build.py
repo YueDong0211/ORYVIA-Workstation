@@ -19,7 +19,7 @@ APP = ROOT / "application"
 LOCK = json.loads((ROOT / "packaging/windows-runtime.lock.json").read_bytes())
 MODULES = json.loads((ROOT / "packaging/native-modules.json").read_bytes())
 LOCAL_DLL = "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll"
-VERSION = "2026.12.10.7"
+VERSION = "2026.12.10.8"
 
 
 def digest(path):
@@ -138,6 +138,10 @@ def main():
     app = output / "ORYVIA_Workstation_App"
     shutil.copytree(APP, app, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "binary-terms.txt"))
     shutil.copytree(ROOT / "packaging/root", output, dirs_exist_ok=True)
+    maintenance = ROOT / "desktop/windows/maintenance"
+    for name in ("Manage-ORYVIA-Workstation.ps1", "Manage-ORYVIA-Workstation.cmd",
+                 "Clear-ORYVIA-Cache.cmd", "Uninstall-ORYVIA-Workstation.cmd"):
+        shutil.copy2(maintenance / name, output / name)
     if args.runtime_from:
         copy_installed_runtime(args.runtime_from, app)
     else:

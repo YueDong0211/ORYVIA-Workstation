@@ -1,7 +1,7 @@
 {
   "schema": "oryvia.public.source_and_binary.v1",
   "product": "ORYVIA Workstation",
-  "version": "2026.12.10.7",
+  "version": "2026.12.10.8",
   "terms": "LICENSE.txt",
   "third_party": "THIRD_PARTY_NOTICES.md",
   "initial_language": "en"

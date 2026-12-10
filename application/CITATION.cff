@@ -6,8 +6,7 @@ authors:
   - family-names: Dong
     given-names: Yue
     email: yuedong02@outlook.com
-version: 2026.12.10.7
-doi: 10.5281/zenodo.25053915
+version: 2026.12.10.8
 repository-code: "https://github.com/YueDong0211/ORYVIA-Workstation"
 date-released: 2026-12-10
 keywords:

@@ -34,7 +34,7 @@ Use the trusted embedded Python and the matching numerical dependencies from an 
 $app = 'C:\build\oryvia-native\ORYVIA_Workstation_App'
 & 'C:\build\oryvia-native\repair_runtime.cmd'
 & "$app\runtime\python\python.exe" -I -B tools/test_source.py --vendor "$app\vendor"
-py tools/verify_windows_install.py --installer C:\build\oryvia-native-installer\ORYVIA-Workstation-2026.12.10.7-Windows-x64-Setup.exe --sha256 <installer-sha256> --extract C:\build\oryvia-test-install --receipt C:\build\scientific-check.json
+py tools/verify_windows_install.py --installer C:\build\oryvia-native-installer\ORYVIA-Workstation-2026.12.10.8-Windows-x64-Setup.exe --expected-version 2026.12.10.8 --sha256 <installer-sha256> --extract C:\build\oryvia-test-install --receipt C:\build\scientific-check.json
 ```
 
 The standalone projection replay uses the same fixed design as the supplementary table. Run it in a Python environment with the pinned NumPy and SciPy versions, or with the installed embedded interpreter.

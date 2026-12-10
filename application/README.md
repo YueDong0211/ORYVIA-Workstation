@@ -1,4 +1,4 @@
-# ORYVIA Workstation 2026.12.10.7
+# ORYVIA Workstation 2026.12.10.8
 
 Run ORYVIA.Workstation.exe on 64-bit Windows 10 or Windows 11 with Microsoft Edge WebView2 Runtime installed. The workstation opens in English on first use. Choose another language in the interface to save that preference. Analysis inputs and results stay on this computer under the installed application directory.
 

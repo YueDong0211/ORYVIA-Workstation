@@ -44,8 +44,19 @@ jobs:
       - name: Download the published Windows installer
         shell: pwsh
         run: |
-          $uri = 'https://github.com/YueDong0211/ORYVIA-Workstation/releases/download/v2026.12.10.7/ORYVIA-Workstation-2026.12.10.7-Windows-x64-Setup.exe'
-          Invoke-WebRequest -Uri $uri -OutFile "$env:RUNNER_TEMP/workstation.exe"
+          $releases = @{
+            'v2026.12.10.7' = '0260745330a8a0f28abe227f0c202a133131607db9c65b48a813ba998b59011a'
+            'v2026.12.10.8' = '37efab294daa920eb1e6216b2501af6a24b3ed19b894a4ce1898b5020985c578'
+          }
+          $tag = (Invoke-RestMethod https://api.github.com/repos/YueDong0211/ORYVIA-Workstation/releases/latest).tag_name
+          if (!$releases.ContainsKey($tag)) { throw "Unsupported installer tag $tag. Add its reviewed digest." }
+          $version = $tag.Substring(1)
+          $asset = "ORYVIA-Workstation-$version-Windows-x64-Setup.exe"
+          $uri = "https://github.com/YueDong0211/ORYVIA-Workstation/releases/download/$tag/$asset"
+          curl.exe --fail --location --retry 3 --silent --show-error --output "$env:RUNNER_TEMP/workstation.exe" $uri
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "INSTALL_VERSION=$version" >> $env:GITHUB_ENV
+          "INSTALL_SHA256=$($releases[$tag])" >> $env:GITHUB_ENV
       - name: Prepare the official dependency wheel for offline setup
         if: matrix.install == 'offline'
         shell: pwsh
@@ -62,7 +73,7 @@ jobs:
         run: |
           $extra = @()
           if ('${{ matrix.install }}' -eq 'offline') { $extra = @('--offline-wheel-cache', "$env:RUNNER_TEMP/wheel-cache") }
-          python -B tools/verify_windows_install.py --installer "$env:RUNNER_TEMP/workstation.exe" --sha256 0260745330a8a0f28abe227f0c202a133131607db9c65b48a813ba998b59011a --extract "$env:RUNNER_TEMP/installed" --receipt "$env:RUNNER_TEMP/installed.json" @extra
+          python -B tools/verify_windows_install.py --installer "$env:RUNNER_TEMP/workstation.exe" --expected-version $env:INSTALL_VERSION --sha256 $env:INSTALL_SHA256 --extract "$env:RUNNER_TEMP/installed" --receipt "$env:RUNNER_TEMP/installed.json" @extra
       - name: Test the checked-out sources and reproduce the manuscript counts
         if: matrix.install == 'online'
         shell: pwsh

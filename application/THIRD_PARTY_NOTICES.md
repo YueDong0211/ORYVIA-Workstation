@@ -1,4 +1,4 @@
-# Third-party notices for ORYVIA Workstation 2026.12.10.7
+# Third-party notices for ORYVIA Workstation 2026.12.10.8
 
 These notices accompany the Windows x64 source and installer. The release checksum list identifies the installer and its notice archive. The accompanying **third-party-components.json** identifies shipped files, their hashes, dependencies supplied by the user and licence sources. **third-party-licenses.zip** contains the original texts and exact-version upstream supplements. The author's binary terms preserve the rights granted by each component's licence.
 
