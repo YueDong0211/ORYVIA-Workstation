@@ -1,6 +1,6 @@
 # Effect resolution, carrier identifiability and functional interpretation
 
-[中文输入指南](method_extensions_zh.md) · [Core methods](METHODS.md) · [Input formats](INPUTS.md)
+[Simplified Chinese study notes](analysis-notes.zh-CN.md) · [Analysis index](../../docs/TOOL_INDEX.md) · [Input formats](INPUTS.md)
 
 ORYVIA provides three complementary analyses after association estimation: resolution of effect rankings from saved posterior distributions, identifiability of paired haplotype carrier columns, and functional over-representation of selected genes. The LD annotation workflow supplies a traceable route from associated variants to gene lists. Each analysis retains its own observational unit and comparison scope; none changes the upstream association estimates or primary candidate ranking.
 
@@ -219,13 +219,13 @@ The current `research_cli.py` exposes the broader workflow routes, not a `method
 python -I -X utf8 isolated_entry.py research_cli.py --example workflow --output workflow_example_output
 ```
 
-For the extensions, use the application, the Python interfaces above or the documented [method-library API](../README_METHOD_LIBRARY_API.md).
+For the extensions, use the application, the Python interfaces above or the [method-library service](../method_library_service.py).
 <!-- /workstation-source-only -->
 
 From the GenoEffects source distribution, validate the shipped functional example and run it into a new directory.
 
 ```sh
-genoeffects analyze --request examples/templates/functional_evidence/cli_request.json --validate
-genoeffects analyze --request examples/templates/functional_evidence/cli_request.json --output functional_example_output
+genoeffects analyze --request src/oryvia_science/_core/examples/templates/functional_evidence/cli_request.json --validate
+genoeffects analyze --request src/oryvia_science/_core/examples/templates/functional_evidence/cli_request.json --output functional_example_output
 ```
  Pair templates are available through `historical_methods.example("pair_identifiability")`. Posterior resolution consumes saved exact components rather than a reconstructed table of summary statistics. Preserve complete result bundles when comparing analyses so that changes in selection, annotation release or effect-family definitions remain identifiable.

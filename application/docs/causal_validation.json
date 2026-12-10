@@ -1,0 +1,78 @@
+{
+  "schema": "ORYVIA_CAUSAL_NATIVE_VALIDATION_V1",
+  "status": "PASS",
+  "validation_date": "2026-10-18",
+  "scope": "Native CAUSE installation, official-example reproduction and one fixed-seed full-route simulation",
+  "environment": {
+    "operating_system": "Windows",
+    "architecture": "x86_64",
+    "R": "4.5.2",
+    "cause_description_version": "1.2.0.0335",
+    "cause_normalized_version": "1.2.0.335",
+    "loo": "2.4.1",
+    "library_scope": "Application-private R library",
+    "other_platforms": "This October record covers the Windows run only."
+  },
+  "sources": [
+    {
+      "package": "cause",
+      "version": "1.2.0.0335",
+      "license": "GPL-2.0-or-later",
+      "repository": "https://github.com/jean997/cause",
+      "commit": "6257e6c66e6c1518c8750d1e4d2b4d6e42644fa5",
+      "archive_url": "https://codeload.github.com/jean997/cause/legacy.tar.gz/6257e6c66e6c1518c8750d1e4d2b4d6e42644fa5",
+      "archive_sha256": "3d368392de418bf2899e85db5955b35e7fd580bdabea93dbdd68e201feecef8b",
+      "source_unmodified": true
+    },
+    {
+      "package": "loo",
+      "version": "2.4.1",
+      "license": "GPL-3.0-or-later",
+      "archive_url": "https://cloud.r-project.org/src/contrib/Archive/loo/loo_2.4.1.tar.gz",
+      "archive_sha256": "bc21fb6b4a93a7e95ee1be57e4e787d731895fb8b4743c26b30b43adee475b50",
+      "compatibility_role": "Retains the numeric loo_compare interface used by the pinned CAUSE source"
+    }
+  ],
+  "official_example": {
+    "status": "PASS",
+    "identity": "Public upstream LDL cholesterol to coronary artery disease example",
+    "reference": "https://jean997.github.io/cause/ldl_cad.html",
+    "nuisance_parameters": "Saved genome-wide parameters supplied by the upstream authors",
+    "fitted_variants": 718,
+    "gamma_posterior_median": 0.319013201792879,
+    "gamma_95_credible_interval": [0.241822562307224, 0.397241722880159],
+    "upstream_rounded_summary": {"median": 0.32, "lower": 0.24, "upper": 0.4},
+    "posterior_probability_sum": 1,
+    "posterior_distribution": "Official adaptive-grid approximation"
+  },
+  "full_route_simulation": {
+    "status": "PASS",
+    "identity": "Independent simulated genetic variants; separate from research datasets",
+    "seed": 20261018,
+    "genome_wide_nuisance_variants": 100000,
+    "selected_exposure_variants": 200,
+    "true_gamma": 0.4,
+    "uncorrelated_pleiotropy": true,
+    "nuisance_fit_converged": true,
+    "gamma_posterior_mean": 0.38627726662020156,
+    "gamma_posterior_median": 0.38624449376884173,
+    "gamma_95_credible_interval": [0.32871901469502823, 0.4428069656831975],
+    "true_gamma_inside_interval": true,
+    "native_vs_exported_quantile_max_absolute_error": 2.4980018054066022e-15,
+    "posterior_probability_sum": 0.9999999999999934,
+    "native_warnings": []
+  },
+  "installation_checks": {
+    "native_package_load": "PASS",
+    "formal_windows_source_build": "PASS",
+    "paths_containing_spaces": "PASS",
+    "temporary_staging_cleanup": "PASS",
+    "original_environment_restoration": "PASS",
+    "all_51_new_or_changed_dependencies_have_archived_sources": true
+  },
+  "method_references": [
+    {"title": "A Bayesian approach to the g-formula", "doi": "10.1177/0962280217694665"},
+    {"title": "Bayesian Data Analysis, third edition, Chapter 14", "doi": "10.1201/b16018"},
+    {"title": "Mendelian randomization accounting for correlated and uncorrelated pleiotropic effects using genome-wide summary statistics", "doi": "10.1038/s41588-020-0631-4"}
+  ]
+}

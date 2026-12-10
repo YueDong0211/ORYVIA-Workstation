@@ -56,12 +56,8 @@ python research_cli.py --request examples/hap_omnibus.json --output demo_results
 
 Use a new output directory. The method-library adapter also provides the common saved record, table export and result archive.
 
-## 中文操作要点
-
-每行对应一个材料，准备材料 ID、同一位点的类别和定量表型；需要调整的协变量另列。先确认类别定义和参照类别，再查看整体检验，随后读取具体类别相对参照的效应与区间。类别间必须互斥，不能把多个独立的 0/1 携带列直接当作一个位点的类别。
-
-缺失表型、缺失类别及缺失协变量按同一材料索引排除。支持度过滤会缩小分析范围，结果中保留被排除的材料和类别。协变量与类别混杂时，结果会区分可估计的整体子空间与不可估计的单个对比。已有表型为有序病级时，应先确定按数值评分还是采用有序表型模型；此处的定量 Gaussian 模型不会自动替代有序模型。
-
 ## Verification
 
 `hap_omnibus_tests.py` compares coefficients, standard errors and the global statistic with an independent dense GLS oracle. The suite also checks reference changes, label/order changes, binary-test equivalence to squared t, exact complete-case/K alignment, invalid original K rows hidden behind phenotype missingness, affine scale changes, deficient category ranks, support filtering, finite JSON output and source immutability. The included tests verify calculation and input contracts; they do not constitute biological replication.
+
+[Simplified Chinese study notes](analysis-notes.zh-CN.md)

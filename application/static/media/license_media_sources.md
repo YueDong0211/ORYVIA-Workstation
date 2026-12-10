@@ -1,6 +1,6 @@
 # Background footage sources and licence
 
-[简体中文](license_media_sources.zh-CN.md) · [Asset provenance](provenance.json)
+[Simplified Chinese](license_media_sources.zh-CN.md) · [Asset provenance](provenance.json)
 
 The workstation uses two original 1920 × 1080 H.264 clips as interface backgrounds. They have no audio track and were not upscaled, re-encoded, or interpolated. Neither clip is research data.
 

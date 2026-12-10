@@ -96,8 +96,4 @@ The 180-observation synthetic example was also fitted with R 4.5.2 and MASS 7.3.
 
 A finite synthetic assessment used seed 20261022, 160 independent observations per repetition, four categories, one covariate and one prespecified dosage marker. It ran 100 repetitions for each link and each true marker coefficient, 0 and 0.5. All 400 fits completed. At a 0.05 nominal threshold, each null scenario rejected 8/100; the exact 95% binomial interval was [0.0352, 0.1516]. Nominal 95% coefficient-interval coverage was 93/100 and 97/100 for the logit null and alternative, and 92/100 and 99/100 for probit. These finite counts describe the declared scenarios and sampling precision; they do not establish calibration at stringent GWAS thresholds, for selected candidates or for related plant materials.
 
-## 中文操作说明
-
-先确认样本相互独立，再按从低到高的顺序填写类别。类别可以叫“无、轻、中、重”，不要求编码成等距数字。选择原始表型、预先声明的局部标记和需要调整的协变量后运行。正效应表示更倾向于较高类别；是否有利由性状的生物学定义决定。
-
-结果先看各类别样本支持、估计状态和共同斜率诊断，再看效应及区间。logit 的优势比与 probit 的潜在尺度系数分别解释。关联扫描筛出的候选在同一材料上复用时属于模型敏感性分析，不能写成独立验证。材料存在亲缘或重复测量时，应选择相应的混合模型；本页不会使用或继承上一步的 K 矩阵。
+[Simplified Chinese study notes](analysis-notes.zh-CN.md)

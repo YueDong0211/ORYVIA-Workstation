@@ -78,14 +78,10 @@ python research_cli.py --request examples/phenotype_validation.json --output dem
 
 Use a new output directory for each run. The example request has the ordinary `module: method_library` envelope and includes its actual matrix contents; application-local dataset IDs are not portable input files.
 
-## 中文操作说明
-
-先选一个连续表型及原始基因型列，再确定验证目标。随机材料留出用于评价当前群体中的新材料预测；已有家系、群体或独立分组时，可选择整组留出，并提供与材料 ID 对齐的分组表。两层交叉验证均保持组完整，分组不足会明确提示。
-
-默认保留全部训练有效标记，不自动挑选显著位点。填补、标准化、PCA 和岭参数均在各自训练折内重新计算。已用全体材料计算的 PC 或根据全体表型选出的特征，不应直接作为严格验证的外部协变量。报告中的预测误差、标记系数变化和筛选频率分别展示，不合并成“因果排名”。
-
 ## Method sources
 
 1. Roberts et al. **Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure.** *Ecography* **40**, 913–929 (2017). [doi:10.1111/ecog.02881](https://doi.org/10.1111/ecog.02881).
 2. Varma and Simon. **Bias in error estimation when using cross-validation for model selection.** *BMC Bioinformatics* **7**, 91 (2006). [Original article](https://pmc.ncbi.nlm.nih.gov/articles/PMC1397873/).
 3. Hoerl and Kennard. **Ridge Regression: Biased Estimation for Nonorthogonal Problems.** *Technometrics* **12**, 55–67 (1970). [doi:10.1080/00401706.1970.10488634](https://doi.org/10.1080/00401706.1970.10488634).
+
+[Simplified Chinese study notes](analysis-notes.zh-CN.md)
