@@ -1,0 +1,195 @@
+/* Shared desktop/tablet/phone layout. Scientific values and export geometry are unchanged. */
+.shell,#main,#app,.panel,.panel-body,.bio-workspace,.bio-panel,.fd-panel,.exp-workspace{min-width:0}
+.shell{overflow-x:clip}
+.table-wrap,.bio-table-scroll,.fd-table-scroll,.exp-svg-wrap,.bio-figure-plot,.exp-math,.formula{max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.table-wrap:focus-visible,.bio-table-scroll:focus-visible,.fd-table-scroll:focus-visible,.exp-math:focus-visible{outline:2px solid #7eab91;outline-offset:3px}
+input,textarea,select{scroll-margin-block:110px 30px}
+.history-card h3,.history-card p,.fd-source code,.bio-result-banner,.exp-result-header p{overflow-wrap:anywhere;font-family:var(--font-sans);font-weight:var(--weight-heading)}
+dialog{max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overscroll-behavior:contain}
+dialog>header h2{overflow-wrap:anywhere;font-family:var(--font-sans);font-weight:var(--weight-heading)}
+dialog>header>div{min-width:0}
+#closeDialog,.navigator-close{flex-shrink:0}
+.pub-preview-tools>div,.history-card .right,.exp-result-controls #expResultTools{flex-wrap:wrap}
+.brand>div{min-width:0;max-width:100%}.brand small{white-space:normal;overflow-wrap:anywhere}
+.pub-preview-tools a,.bio-btn,.fd-btn,.figure-diy button{max-width:100%}
+@media(max-width:1024px){
+ .oryvia-page-rotate{animation:oryviaDeviceEnter .35s ease both}
+ .sidebar{position:relative;inset:auto;width:100%;height:auto;padding:14px 18px 10px;overflow:visible}
+ .sidebar .brand{margin:0;font-size:var(--text-md);min-height:44px}
+ .sidebar .brand img{width:36px;height:36px}
+ .sidebar .brand small{font-size:10px}
+ .sidebar .nav-label,.sidebar-bottom,.sidebar nav .nav-line{display:none}
+ .sidebar nav{display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px;margin-top:10px;padding:3px 1px 7px;scrollbar-width:thin;scrollbar-color:#58745b transparent;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+ .sidebar nav button,.locale-latin .sidebar nav button{flex:0 0 auto;white-space:nowrap;padding:10px 13px;min-height:44px;font-size:var(--text-base);line-height:1.5}
+ .sidebar nav button:hover{transform:none}
+ .sidebar nav button i{display:none}
+ .shell{margin-left:0}
+ .topbar{padding:0 20px;min-height:72px;height:auto;gap:14px}
+ .topright .version{display:none}
+ .topright>[data-action=templates],.topright>[data-action=demo]{display:none}
+ .topbar .breadcrumbs{flex:1;min-width:0;max-width:none;overflow:hidden;font-size:var(--text-xs);gap:7px;line-height:1.5}
+ .topbar .breadcrumbs strong{max-width:none;overflow:hidden;text-overflow:ellipsis}
+ .topright{flex:0 0 auto;gap:7px;min-width:0}
+ .topbar .navigator-trigger{display:flex;min-width:44px;width:44px;min-height:44px;height:44px;padding:10px!important;justify-content:center}
+ .navigator-trigger span,.navigator-trigger kbd{display:none}
+ .navigator-trigger .nav-icon{width:20px;height:20px}
+ .topbar .oryvia-utility{min-width:44px;width:44px;min-height:44px;height:44px;padding:10px!important}
+ .oryvia-utility .nav-icon{width:20px;height:20px}
+ .locale-switch{padding:0 8px;min-height:44px;gap:4px}
+ .locale-switch select{max-width:105px;height:42px;font-size:16px;padding:2px 0}
+ .locale-switch>span{display:none}
+ .oryvia-at-home .topbar{height:76px;min-height:76px;padding:0 20px}
+ .oryvia-at-home .topbar .breadcrumbs{font-size:var(--text-xl);max-width:none;letter-spacing:3px;flex:1}
+ main{padding:28px 24px 50px}
+ .bio-workspace,.formula-diy{padding:28px 18px 50px}
+ .bio-principle-shell{grid-template-columns:1fr}
+ .bio-controls{border-right:0;padding-right:0;border-bottom:1px solid var(--bio-line);padding-bottom:20px}
+ .fd-layout{grid-template-columns:1fr}
+ .navigator-panel{max-height:calc(100dvh - 24px);padding:24px;width:calc(100vw - 32px)}
+ .navigator-close,#closeDialog{min-width:44px;min-height:44px}
+ .navigator-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .navigator-foot{flex-wrap:wrap}
+ .skip{left:16px}
+}
+@keyframes oryviaDeviceEnter{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+ body{font-size:var(--text-base);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ .topbar{padding:0 12px;gap:8px}
+ .topbar .breadcrumbs{max-width:90px;font-size:11px;gap:4px}
+ .topbar .breadcrumbs>span,.topbar .breadcrumbs>strong{display:none}
+ .topright{gap:6px}
+ .oryvia-at-home .topbar{padding:0 14px}
+ .oryvia-at-home .topbar .breadcrumbs{font-size:18px;letter-spacing:2px;max-width:90px}
+ .locale-switch select{width:86px;max-width:86px}
+ main{padding:24px 14px 42px}
+ .bio-workspace,.formula-diy{padding:20px 0 42px}
+ .bio-panel,.fd-panel,.panel-head,.panel-body{padding:18px}
+ .bio-panel:has(>.publication-studio){padding-top:0}
+ .bio-heading h1,.fd-heading h1,.page-head h1{font-size:26px;line-height:1.45;font-family:var(--font-display);font-weight:var(--weight-display)}
+ .page-head p,.bio-heading p,.fd-heading p,.bio-panel p,.question-card p,.method-card p,.history-card p,.helper,.hint,.feedback-field,.feedback-check,.fd-stage-note,.fd-note,.fd-alert{font-size:var(--text-sm);line-height:1.8}
+ .bio-note,.bio-question>p,.bio-question details p{font-size:var(--text-xs)!important;line-height:1.8!important}
+ .button,.button.small,.bio-btn,.fd-btn,.publication-studio button,.publication-studio a,.figure-diy button,.pager button,.tabs button,.bio-formulalinks button{min-height:44px;font-size:var(--text-base);line-height:1.45}
+ .button,.bio-btn,.fd-btn,.publication-studio button,.publication-studio a,.figure-diy button{white-space:normal;text-align:center;overflow-wrap:anywhere}
+ .field-grid label,.control,.bio-workspace label,.formula-diy label,.pub-controls label,.figure-diy label{font-size:var(--text-xs);line-height:1.6}
+ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea,.formula-diy input:not([type=file]),.formula-diy select,.formula-diy textarea,.bio-workspace select,.pub-controls select,.pub-controls input,.figure-diy input:not([type=checkbox]),.figure-diy select,.figure-diy textarea{font-size:16px;min-height:44px}
+ .formula-diy .fd-field textarea[id=formulaExpression]{font-size:16px}
+ input[type=checkbox],.figure-diy input[type=checkbox]{width:20px;height:20px;flex-shrink:0}
+ input[type=range]{min-height:36px}
+ .figure-diy-fields label,.figure-diy-check,.bio-check,.feedback-check{min-height:44px}
+ .fd-field-chips button{min-height:44px;max-width:100%;overflow-wrap:anywhere}
+ .fd-field-chips code{font-size:var(--text-xs);white-space:normal;overflow-wrap:anywhere}
+ .fd-field-chips small{font-size:11px}
+ .fd-templates button{min-height:44px;font-size:var(--text-base);flex-wrap:wrap}
+ .fd-panel-top{flex-wrap:wrap}
+ .fd-form-grid,.field-grid,.bio-config-grid{grid-template-columns:1fr}
+ .fd-source{gap:14px;padding:16px}
+ .fd-source>div,.fd-source>label{width:100%;min-width:0;flex-basis:100%}
+ .fd-source>div code{font-size:var(--text-xs)}
+ .fd-output-counts{flex-wrap:wrap;gap:18px 24px}
+ .fd-syntax,.fd-receipt pre,.figure-diy-source{font-size:11px}
+ .pub-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .pub-preview-tools{flex-wrap:wrap;gap:8px}
+ .pub-preview-tools>div{width:100%;margin-left:0;gap:7px}
+ .pub-preview-tools>div>a{flex:1 1 auto}
+ .pub-controls{grid-template-columns:1fr 1fr;gap:14px 12px}
+ .publication-studio .pub-footnote{font-size:var(--text-xs);line-height:1.7}
+ .publication-studio .pub-source{font-size:11px}
+ .pub-actions span{font-size:var(--text-xs)}
+ .pub-extra{min-height:44px}
+ .pub-extra input{min-height:20px!important}
+ .bio-result-banner,.bio-demo-banner{flex-wrap:wrap;font-size:var(--text-xs);gap:8px}
+ .bio-result-banner b,.bio-demo-banner b{font-size:11px;white-space:normal}
+ .bio-question-grid{grid-template-columns:1fr}
+ .bio-searchrow{flex-wrap:wrap;gap:10px}
+ .bio-searchrow label{flex-basis:100%}
+ .bio-figure-controls{grid-template-columns:1fr 1fr}
+ .figure-diy-toolbar,.figure-diy-texts{grid-template-columns:1fr}
+ .figure-diy-fields{gap:4px 12px}
+ .figure-diy-fieldline{display:block}
+ .figure-diy-advanced-grid{grid-template-columns:1fr 1fr}
+ .figure-diy-pages{flex-wrap:wrap;font-size:var(--text-xs)}
+ .figure-diy-heading p,.figure-diy-status{font-size:var(--text-xs)!important}
+ .figure-diy-actions button{flex:1 1 45%}
+ .table-wrap td,.table-wrap th,.bio-table-scroll table,.fd-table-scroll table{font-size:var(--text-xs)}
+ .table-wrap,.bio-table-scroll,.fd-table-scroll{max-height:65dvh}
+ .direction-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ .direction-row>span:first-child,.direction-row>strong:first-child{grid-column:1/-1;overflow-wrap:anywhere}
+ .toolbar label,.control{min-width:0;max-width:100%}
+ .toolbar>select,.toolbar>.control{flex:1 1 130px}
+ .toolbar input[type=search]{min-width:0}
+ .pager,.section-head,.panel-head,.history-card .right,.exp-history-row{flex-wrap:wrap}
+ .history-card>div{min-width:0}
+ .history-card .right .button{flex:1 1 auto}
+ .sticky-bar{position:sticky;bottom:max(8px,env(safe-area-inset-bottom));padding:14px;gap:12px;flex-wrap:wrap}
+ .sticky-bar>div{min-width:0}
+ .sticky-bar small{font-size:var(--text-xs)}
+ .definition-grid{grid-template-columns:minmax(84px,.8fr) minmax(0,1.4fr);font-size:var(--text-xs)}
+ .definition-grid dt,.definition-grid dd{padding:10px 8px}
+ .method-card summary,.method-card .body{padding:18px}
+ .exp-summary-strip{flex-wrap:wrap}
+ .exp-context-row label{flex-wrap:wrap;max-width:100%}
+ .exp-result-controls label{flex-wrap:wrap}
+ .exp-result-controls label select{min-width:0;width:100%}
+ .exp-history-row strong{overflow-wrap:anywhere}
+ .exp-workspace .field-grid{grid-template-columns:1fr}
+ .exp-result-tabs{max-width:100%}
+ .navigator-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .navigator-panel{padding:20px 16px}
+ .navigator-head h2{font-size:var(--text-xl);font-family:var(--font-sans);font-weight:var(--weight-heading)}
+ .navigator-head p,.navigator-foot>span{font-size:var(--text-xs);line-height:1.6}
+ .navigator-tile{padding:17px 14px;min-height:165px}
+ .navigator-tile strong,.locale-latin .navigator-tile strong{font-size:var(--text-base);line-height:1.5}
+ .navigator-tile small,.locale-latin .navigator-tile small{font-size:var(--text-xs);line-height:1.6;margin-right:4px}
+ .navigator-tile .app-arrow{display:none}
+ .app-search input{min-height:44px;font-size:16px}
+ .chapter-copy p,.locale-latin .chapter-copy p{font-size:var(--text-base);line-height:1.85;max-width:100%}
+ .chapter-actions .button{min-height:44px;font-size:var(--text-base)}
+ .chapter-footnote small,.locale-latin .chapter-footnote small{font-size:11px;line-height:1.7}
+ .chapter-metrics span,.locale-latin .chapter-metrics span,.chapter-chips span{font-size:11px}
+ .oryvia-app-card strong,.locale-latin .oryvia-app-card strong{font-size:var(--text-md)}
+ .oryvia-app-card small,.locale-latin .oryvia-app-card small{font-size:var(--text-xs);line-height:1.7}
+ .oryvia-app-card{min-height:200px}
+ .desktop-head p,.oryvia-archive p{font-size:var(--text-xs);line-height:1.8}
+ .oryvia-archive h3{font-size:var(--text-base);font-family:var(--font-sans);font-weight:var(--weight-heading)}
+ .desktop-tools .button{flex:1 1 auto}
+ .story-nav{right:3px;gap:0}
+ .story-nav button{min-width:28px;min-height:44px;justify-content:center}
+ .story-nav-line{display:none}
+ .scroll-cue{min-height:44px;font-size:11px}
+ .scene-caption{font-size:9px;max-width:140px}
+ dialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);border-radius:var(--radius-lg)}
+ dialog>header{padding:14px 16px;gap:12px}
+ dialog h2{font-size:var(--text-lg);line-height:1.45;font-family:var(--font-sans);font-weight:var(--weight-heading)}
+ #dialogBody{padding:16px;overflow-wrap:anywhere}
+ #toast{max-width:calc(100vw - 28px);width:max-content;font-size:var(--text-sm);line-height:1.6;bottom:max(16px,env(safe-area-inset-bottom))}
+ .settings-actions{flex-wrap:wrap}
+}
+@media(max-width:390px){
+ .topbar .breadcrumbs{max-width:70px;font-size:10px}
+ .oryvia-at-home .topbar .breadcrumbs{font-size:16px;max-width:77px;letter-spacing:1.6px}
+ .topright{gap:4px}
+ .locale-switch{padding:0 6px}
+ .locale-switch select{width:78px;max-width:78px}
+ .pub-controls,.bio-figure-controls{grid-template-columns:1fr}
+ .bio-panel,.fd-panel{padding:15px}
+}
+@media(max-width:1024px) and (max-height:520px) and (orientation:landscape){
+ .topbar,.oryvia-at-home .topbar{min-height:60px;height:60px}
+ .sidebar{padding-top:8px;padding-bottom:4px}
+ .sidebar .brand{min-height:30px}
+ .sidebar nav{margin-top:4px}
+ .oryvia-chapter{padding-top:85px;padding-bottom:72px}
+ .chapter-copy{margin-top:0}
+ .chapter-copy h1,.chapter-copy h2,.locale-latin .chapter-copy h1,.locale-latin .chapter-copy h2{font-size:var(--text-3xl);margin:12px 0}
+ .chapter-copy p{margin-bottom:16px;line-height:1.7}
+ .chapter-footnote{margin-top:14px;padding-top:10px}
+ .navigator-panel{max-height:calc(100dvh - 16px)}
+ .menu-overlay{padding:8px 0}
+}
+@media(hover:none){
+ .oryvia-app-card:hover,.navigator-tile:hover,.question-card:hover,.exp-module-card:hover,.history-card:hover,.button:hover,.tabs button:hover{transform:none}
+ .bio-figure-plot,.exp-svg-wrap,.table-wrap,.bio-table-scroll,.fd-table-scroll{touch-action:pan-x pan-y}
+}
+@media(prefers-reduced-motion:reduce){
+ .oryvia-page-rotate,.fade-in,.oryvia-app-card,.navigator-tile{animation:none!important;transition:none!important;transform:none!important}
+}

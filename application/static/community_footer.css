@@ -1,0 +1,58 @@
+/* Workstation contribution links and feedback dialog. */
+.shell > footer { flex-wrap: wrap; row-gap: 18px; }
+.cc-footer { display: flex; align-items: center; gap: 16px; margin-left: auto; max-width: 100%; min-height: 38px; }
+.cc-community-open { appearance: none; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; cursor: pointer; border: 0; border-radius: 0; padding: 0; background: none; color: var(--color-link); font-family: inherit; font-size: var(--text-sm); line-height: 1.5; font-weight: 400; box-shadow: none; text-decoration: underline; text-underline-offset: 0.2em; }
+.cc-community-open:hover { color: var(--color-accent); }
+.cc-community-open svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.cc-community-open svg:last-child { width: 12px; height: 12px; }
+.cc-community-open:focus-visible { outline: rgb(159, 201, 194) solid 2px; outline-offset: 5px; }
+dialog.cc-dialog { position: fixed; inset: 0px; box-sizing: border-box; width: min(620px, -36px + 100vw); max-width: 620px; max-height: calc(100dvh - 40px); margin: auto; font-family: inherit; overflow: auto; overscroll-behavior: contain; z-index: 1500; padding: 0px !important; border: 1px solid rgb(218, 227, 211) !important; border-radius:var(--radius-lg) !important; background: rgb(250, 251, 246) !important; color: rgb(34, 59, 53) !important; box-shadow: rgba(6, 27, 27, 0.32) 0px 30px 100px !important; }
+dialog.cc-dialog::backdrop { background: rgba(9, 27, 26, 0.57); backdrop-filter: blur(5px); }
+dialog.cc-dialog .cc-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 22px 26px 0px; border: 0px; background: transparent; color: rgb(94, 118, 105); }
+dialog.cc-dialog .cc-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.19em; line-height: 1.5; }
+dialog.cc-dialog .cc-close { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; cursor: pointer; padding: 7px !important; border: 1px solid rgb(215, 225, 212) !important; border-radius: 50% !important; background: rgb(255, 255, 255) !important; color: rgb(68, 99, 85) !important; }
+dialog.cc-dialog .cc-close svg { width: 18px; height: 18px; }
+.cc-dialog-body { padding: 7px 28px 26px; }
+dialog.cc-dialog h2 { font-size:var(--text-2xl) !important; line-height: 1.3 !important; letter-spacing: -0.025em !important;font-weight:var(--weight-heading) !important; color: rgb(32, 62, 51) !important; margin: 6px 0px 11px !important; text-shadow:none;font-family:var(--font-sans)}
+dialog.cc-dialog .cc-intro { max-width: unset; font-size: var(--text-base) !important; line-height: 1.7 !important; color: rgb(91, 112, 99) !important; margin: 0px 0px 22px !important; }
+.cc-topics { display: grid; gap: 9px; }
+.cc-topic { display: flex; align-items: center; gap: 14px; padding: 15px 16px; border: 1px solid rgb(222, 230, 216); border-radius: 13px; background: rgb(255, 255, 255); transition: background var(--duration-base), border-color var(--duration-base), transform var(--duration-base); text-decoration: none !important; color: rgb(41, 77, 64) !important; }
+.cc-topic:hover { background: rgb(238, 244, 233); border-color: rgb(174, 199, 171); transform:none}
+.cc-topic-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 auto; border-radius: 11px; background: rgb(234, 241, 228); color: rgb(80, 115, 83); }
+.cc-topic-icon svg { width: 22px; height: 22px; }
+.cc-topic > span:nth-child(2) { flex: 1 1 0%; min-width: 0px; }
+.cc-topic strong { display: block; font-size: var(--text-base); font-weight: 600; line-height: 1.5; }
+.cc-topic small { display: block; font-size: var(--text-xs); line-height: 1.5; color: rgb(101, 119, 104); margin-top: 3px; }
+.cc-topic > svg { width: 17px; height: 17px; flex: 0 0 auto; color: rgb(141, 158, 136); }
+.cc-draft { font-size: 11px !important; line-height: 1.6 !important; color: rgb(113, 129, 108) !important; margin: 11px 0px 19px !important; }
+.cc-email-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 0px; border-top: 1px solid rgb(221, 229, 214); border-bottom: 1px solid rgb(221, 229, 214); }
+.cc-email-row small { display: block; font-size: 10px; color: rgb(113, 128, 105); margin-bottom: 4px; }
+.cc-email { font-size: var(--text-md); font-weight: 500; overflow-wrap: anywhere; text-decoration: none; color: rgb(47, 97, 87) !important; }
+.cc-copy { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: 0 0 auto; cursor: pointer; background: rgb(232, 239, 224) !important; border: 1px solid rgb(216, 227, 204) !important; color: rgb(53, 92, 71) !important; border-radius: 9px !important; padding: 9px 10px !important; font-size: var(--text-xs) !important; }
+.cc-copy svg { width: 15px; height: 15px; }
+.cc-status { min-height: 18px; font-size: var(--text-xs) !important; color: rgb(66, 114, 94) !important; line-height: 1.5 !important; margin: 8px 0px !important; }
+dialog.cc-dialog :is(button, a):focus-visible { outline: rgb(66, 123, 112) solid 2px; outline-offset: 3px; }
+@media (max-width: 760px) {
+.cc-footer { margin-left: 0px; width: 100%; justify-content: space-between; }
+.cc-community-open { margin-left: auto; }
+dialog.cc-dialog { width: calc(-24px + 100vw); max-height: calc(100dvh - 28px); border-radius:var(--radius-lg) !important; }
+dialog.cc-dialog .cc-dialog-head { padding: 17px 19px 0px; }
+.cc-dialog-body { padding: 7px 20px 20px; }
+.cc-email-row { flex-wrap: wrap; }
+.cc-copy { margin-left: auto; }
+.cc-topic { padding: 13px 11px; gap: 10px; }
+.cc-topic-icon { width: 31px; height: 35px; }
+.cc-topic strong { font-size: var(--text-sm); }
+.cc-topic small { font-size: 11px; }
+.cc-topic:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+.cc-topic { transition: none; transform: none !important; }
+}
+@media print {
+.cc-footer, .cc-dialog { display: none !important; }
+}
+@media (max-width: 760px) {
+.cc-footer { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.cc-community-open { margin-left: 0px; }
+}

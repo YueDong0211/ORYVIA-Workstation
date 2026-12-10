@@ -1,0 +1,10 @@
+@import url("notice.css");
+/* First-open state of the run, atlas and environment-structure pages (static/empty_states.js). */
+.es-empty-state{margin:10px 0 16px;padding:12px 16px;border-left:3px solid var(--gold,var(--color-highlight));background:var(--color-surface);color:var(--color-text);max-width:76ch}
+.es-empty-state p{margin:0 0 6px;font-size:var(--text-md);line-height:1.55}
+.es-empty-state p:last-child{margin:0}
+.es-empty-purpose{color:var(--color-text-soft)}
+.es-empty-step{color:var(--color-text)}
+
+/* A decorative glyph in an empty state (the three dots) says nothing; the title and text do. */
+.empty > .symbol{display:none}

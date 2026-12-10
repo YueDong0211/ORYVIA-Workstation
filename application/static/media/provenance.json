@@ -1,0 +1,96 @@
+{
+  "schema": "ORYVIA_VIDEO_MEDIA_PROVENANCE_V1",
+  "recorded_at": "2026-10-14T09:15:58+00:00",
+  "scope": "Real camera video assets and posters extracted from those videos",
+  "license_review": {
+    "primary_source": "https://www.pexels.com/license/",
+    "checked_date": "2026-10-14",
+    "permissions_summary": "Pexels permits free use and editing and explicitly permits use within websites, blogs and apps. Attribution is optional; this package preserves creator credits.",
+    "restrictions_summary": "Do not sell unaltered copies, imply endorsement, redistribute on stock-media or wallpaper platforms, misuse identifiable people, or use the content as a brand mark.",
+    "distribution_context": "The video is bundled as an embedded website/application background asset. This folder is not offered as a standalone stock-media collection."
+  },
+  "assets": [
+    {
+      "file": "rice-wind-1080p.mp4",
+      "title": "Windy Day in the Paddy Field",
+      "creator": "Dr.Vivasayam YouTube Channel",
+      "platform": "Pexels",
+      "source_page": "https://www.pexels.com/video/windy-day-in-the-paddy-field-6582085/",
+      "source_published_date": "2021-01-24",
+      "public_download_link": "https://www.pexels.com/download/video/6582085/",
+      "public_download_redirect": "https://videos.pexels.com/video-files/6582085/6582085-hd_1920_1080_30fps.mp4",
+      "download_method": "Normal anonymous HTTP request using the local Microsoft Edge context; public download target, HTTP 200; no login, paywall, or CAPTCHA bypass",
+      "license_name": "Pexels License",
+      "license_url": "https://www.pexels.com/license/",
+      "credit": "Windy Day in the Paddy Field — Dr.Vivasayam YouTube Channel / Pexels",
+      "intended_use": "Embedded decorative rice-field background within ORYVIA; camera footage is illustrative and is not project experimental data",
+      "encoded_video": {
+        "handler": "vide",
+        "codec": "avc1",
+        "timescale": 30000,
+        "duration_seconds": 28.762066666666666,
+        "width": 1920,
+        "height": 1080,
+        "frame_count": 862,
+        "average_fps": 29.97002997002997
+      },
+      "audio_track_count": 0,
+      "bytes": 20404201,
+      "sha256": "dd754320642b9db1a728c62e3b9cc3670f52618587b5e4476db3cc4a8b1e218c",
+      "transformations": "None; original 1920×1080 file retained; no upscaling, interpolation, frame generation, color grading or re-encoding",
+      "poster": {
+        "file": "rice-wind-1080p-poster.jpg",
+        "source_frame_seconds": 5,
+        "pixels": [
+          1920,
+          1080
+        ],
+        "format": "JPEG",
+        "sha256": "eda15030b071d28fd3d815ef0201997d00c7c18402b1d71a513652d82dc13f84",
+        "derivation": "Frame from the actual local video decoded by Microsoft Edge and exported through a 1920×1080 canvas"
+      },
+      "playback_validation": "../../validation/receipts/media_video_receipt.json"
+    },
+    {
+      "file": "rice-field-1080p.mp4",
+      "title": "A Rice Field Sways By The Wind",
+      "creator": "lam loi",
+      "platform": "Pexels",
+      "source_page": "https://www.pexels.com/video/a-rice-field-sways-by-the-wind-2876087/",
+      "source_published_date": "2019-09-01",
+      "public_download_link": "https://www.pexels.com/download/video/2876087/",
+      "public_download_redirect": "https://videos.pexels.com/video-files/2876087/2876087-hd_1920_1080_30fps.mp4",
+      "download_method": "Normal anonymous HTTP request using the local Microsoft Edge context; public download target, HTTP 200; no login, paywall, or CAPTCHA bypass",
+      "license_name": "Pexels License",
+      "license_url": "https://www.pexels.com/license/",
+      "credit": "A Rice Field Sways By The Wind — lam loi / Pexels",
+      "intended_use": "Embedded decorative rice-field background within ORYVIA; camera footage is illustrative and is not project experimental data",
+      "encoded_video": {
+        "handler": "vide",
+        "codec": "avc1",
+        "timescale": 30,
+        "duration_seconds": 25.266666666666666,
+        "width": 1920,
+        "height": 1080,
+        "frame_count": 758,
+        "average_fps": 30.0
+      },
+      "audio_track_count": 0,
+      "bytes": 18057201,
+      "sha256": "198dce52cdbce49710d837af0bc4f7a0701cf36d86d439886b7475c2571f9685",
+      "transformations": "None; original 1920×1080 file retained; no upscaling, interpolation, frame generation, color grading or re-encoding",
+      "poster": {
+        "file": "rice-field-1080p-poster.jpg",
+        "source_frame_seconds": 5,
+        "pixels": [
+          1920,
+          1080
+        ],
+        "format": "JPEG",
+        "sha256": "d0f0db0dfe14e5cc6f3c019e9767a59049773975fd562afe3d9442be5f16f4db",
+        "derivation": "Frame from the actual local video decoded by Microsoft Edge and exported through a 1920×1080 canvas"
+      },
+      "playback_validation": "../../validation/receipts/media_video_receipt.json"
+    }
+  ]
+}

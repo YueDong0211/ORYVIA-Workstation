@@ -1,0 +1,44 @@
+{
+  "schema": "oryvia.manual-ranker.v1",
+  "fields": [
+    "question",
+    "keywords",
+    "answer",
+    "inputs",
+    "example"
+  ],
+  "coefficients": [
+    0.21642561923816525,
+    0.36741454233715803,
+    0.3849504178730577,
+    0.008484249525656603,
+    0.02272517102596254
+  ],
+  "min_score_by_locale": {
+    "zh-Hans": 0.018473353703064695,
+    "zh-Hant": 0.023876778043409038,
+    "en": 0.08991611881899007,
+    "es": 0.07902246646570449,
+    "fr": 0.061763986816281896,
+    "eu-BI": 0.052448460504164025,
+    "ca": 0.08334032856976469
+  },
+  "corpus_sha256": "20ce3cf90afe66001579fb3eff4d83523d587720319f6031594b063f120a16d0",
+  "training_topics": 59,
+  "calibration_topics": 20,
+  "training_queries": 704,
+  "training_pairs": 5632,
+  "known_calibration_queries": 294,
+  "out_of_domain_calibration_queries": 54,
+  "clarify_score_by_locale": {
+    "zh-Hans": 0.01754968601791146,
+    "zh-Hant": 0.022682939141238586,
+    "en": 0.0379342982507898,
+    "es": 0.0379342982507898,
+    "fr": 0.0379342982507898,
+    "eu-BI": 0.0379342982507898,
+    "ca": 0.0379342982507898
+  },
+  "threshold_calibration": "evaluation set (tests/assistant_eval_set.json): top-3 hits minus five per out-of-domain acceptance",
+  "fitting": "nonnegative pairwise logistic regression; eight hard negatives per query; evaluation set (tests/assistant_eval_set.json): top-3 hits minus five per out-of-domain acceptance"
+}

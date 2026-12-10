@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use ORYVIA, cite the release or commit used and the underlying methods relevant to your analysis."
+type: software
+title: "ORYVIA: a local workstation for phenotype–genotype association and posterior effect analysis"
+authors:
+  - family-names: Dong
+    given-names: Yue
+    email: yuedong02@outlook.com
+version: 2026.12.10.7
+doi: 10.5281/zenodo.25053915
+repository-code: "https://github.com/YueDong0211/ORYVIA-Workstation"
+date-released: 2026-12-10
+keywords:
+  - GWAS
+  - haplotype
+  - phenotype
+  - empirical Bayes
+  - ordinal phenotype
+  - nested cross-validation
+  - genotype by environment
+  - generalized linear mixed models
+  - variant-set association
+  - scientific visualization
+abstract: >-
+  ORYVIA is a local browser-based workstation for preparing phenotype and
+  genotype matrices, running association workflows, estimating posterior
+  effects, analysing related and repeated phenotypes, testing locus and marker
+  sets, validating association-to-prediction procedures, reviewing candidate
+  evidence, annotating loci and exporting scientific figures with their
+  source data and parameters.
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.23429902"
+    description: "Concept DOI for all versions of the workstation record"
+references:
+  - type: software
+    title: "ORYVIA launcher 2026.10.24.3 - MIT launcher only"
+    authors:
+      - family-names: Dong
+        given-names: Yue
+    version: "2026.10.24.3"
+    date-released: 2026-10-25
+    doi: "10.5281/zenodo.23634679"
+    url: "https://zenodo.org/records/23634679"
+    license: MIT

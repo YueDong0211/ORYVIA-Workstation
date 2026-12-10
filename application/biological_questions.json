@@ -1,0 +1,853 @@
+{
+  "schema": "ORYVIA_BIOLOGICAL_QUESTIONS_V1",
+  "brand": "ORYVIA · 稻见",
+  "date": "2026-10-14",
+  "questions": [
+    {
+      "id": "Q01",
+      "historical_id": "B01",
+      "key": "single_hap_resistance",
+      "title": "单Hap/Pattern有利关联",
+      "question": "单Hap/Pattern有利关联可以由当前证据支持到哪一步？",
+      "runtimeModules": [
+        "association",
+        "tradeoff"
+      ],
+      "formulaIds": [
+        "M01",
+        "M02",
+        "M05",
+        "M06"
+      ],
+      "inputStatus": "conditional_on_current_inputs",
+      "boundary": "只按已声明的有利方向解释；普通表型不自动命名为抗病。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q02",
+      "historical_id": "B02",
+      "key": "single_hap_susceptibility",
+      "title": "不利/易感方向关联",
+      "question": "不利/易感方向关联可以由当前证据支持到哪一步？",
+      "runtimeModules": [
+        "tradeoff"
+      ],
+      "formulaIds": [
+        "M06",
+        "B04"
+      ],
+      "inputStatus": "conditional_on_current_inputs",
+      "boundary": "不利关联与有利关联同等报告；不是致病因果证据。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q03",
+      "historical_id": "B03",
+      "key": "single_strain_specificity",
+      "title": "单条件与菌株特异响应",
+      "question": "单条件与菌株特异响应可以由当前证据支持到哪一步？",
+      "runtimeModules": [
+        "joint_contrasts"
+      ],
+      "formulaIds": [
+        "M10",
+        "B01"
+      ],
+      "inputStatus": "conditional_on_current_inputs",
+      "boundary": "“某条件显著、另一条件不显著”不能替代直接差异。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q04",
+      "historical_id": "B04",
+      "key": "broad_spectrum",
+      "title": "共享与广谱响应",
+      "question": "共享与广谱响应可以由当前证据支持到哪一步？",
+      "runtimeModules": [
+        "coverage",
+        "tradeoff"
+      ],
+      "formulaIds": [
+        "M30",
+        "B04"
+      ],
+      "inputStatus": "conditional_on_current_inputs",
+      "boundary": "期望条件数不要求独立；共同覆盖概率需联合后验，菌株数量不等于谱系广度。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q05",
+      "historical_id": "B05",
+      "key": "within_OG_hap_divergence",
+      "title": "同OG不同Hap响应异质性",
+      "question": "同OG不同Hap响应异质性可以由当前证据支持到哪一步？",
+      "runtimeModules": [
+        "og",
+        "annotation_discrimination"
+      ],
+      "formulaIds": [
+        "M24",
+        "B01",
+        "B06",
+        "B08"
+      ],
+      "inputStatus": "conditional_on_current_inputs",
+      "boundary": "同OG不等于同位点或互斥等位；差异需要可辨识设计与直接对比。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q06",
+      "historical_id": "B06",
+      "key": "known_and_new_hap",
+      "title": "已知参考与参考之外候选",
+      "question": "已知参考与参考之外候选可以由当前证据支持到哪一步？",
+      "runtimeModules": [
+        "annotation_discrimination"
+      ],
+      "formulaIds": [
+        "B03"
+      ],
+      "inputStatus": "conditional_on_current_inputs",
+      "boundary": "区分新条件、新标签、新序列和新功能；未注释不证明新基因。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q07",
+      "historical_id": "B07",
+      "key": "weak_recurrence",
+      "title": "连续弱效应重复出现",
+      "question": "连续弱效应重复出现可以由当前证据支持到哪一步？",
+      "runtimeModules": [
+        "association"
+      ],
+      "formulaIds": [
+        "M05",
+        "B04",
+        "B05"
+      ],
+      "inputStatus": "conditional_on_current_inputs",
+      "boundary": "弱效不按“不显著”定义；连续收缩信号不自动升级为正式发现。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q08",
+      "historical_id": "B08",
+      "key": "weak_accumulation",
+      "title": "多弱效累积",
+      "question": "多弱效累积可以由当前证据支持到哪一步？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "M11",
+        "M14",
+        "B06",
+        "B14"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "需要联合模型或集合检验及分块泛化，不能相加边际关联当作独立贡献。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q09",
+      "historical_id": "B09",
+      "key": "OG_module_aggregation",
+      "title": "OG/模块联合信号",
+      "question": "OG/模块联合信号可以由当前证据支持到哪一步？",
+      "runtimeModules": [
+        "og"
+      ],
+      "formulaIds": [
+        "M24",
+        "B06",
+        "B07"
+      ],
+      "inputStatus": "conditional_on_current_inputs",
+      "boundary": "注释聚合不等于正式集合检验或功能网络。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q10",
+      "historical_id": "B10",
+      "key": "major_plus_modifier",
+      "title": "主效加修饰背景",
+      "question": "主效加修饰背景可以由当前证据支持到哪一步？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "B07",
+        "B09",
+        "B11",
+        "B12"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "需要联合条件贡献，原边际榜不能区分主效与代理。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q11",
+      "historical_id": "B11",
+      "key": "identifiability_equivalence",
+      "title": "共同携带和统计身份",
+      "question": "共同携带和统计身份可以由当前证据支持到哪一步？",
+      "runtimeModules": [
+        "carriers",
+        "subgroup_support"
+      ],
+      "formulaIds": [
+        "M01",
+        "M03",
+        "B02"
+      ],
+      "inputStatus": "conditional_on_current_inputs",
+      "boundary": "carrier-equivalent不等于功能等价，只能定位共享集合。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q12",
+      "historical_id": "B12",
+      "key": "combination_total",
+      "title": "合法组合总收益",
+      "question": "合法组合总收益可以由当前证据支持到哪一步？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "B11"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "对比应固定背景分布并使用合法配置；不等于实验组合保证。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q13",
+      "historical_id": "B13",
+      "key": "dominant_vs_distributed",
+      "title": "主导与分散成员结构",
+      "question": "主导与分散成员结构可以由当前证据支持到哪一步？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "B07",
+        "B12"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "Q贡献是得分构成，PIP是模型变量后验，二者不能互换。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q14",
+      "historical_id": "B14",
+      "key": "member_withdrawal",
+      "title": "成员移除贡献",
+      "question": "成员移除贡献可以由当前证据支持到哪一步？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "B11",
+        "B12"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "模型合法withdrawal不等于真实敲除。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q15",
+      "historical_id": "B15",
+      "key": "redundancy_replacement",
+      "title": "冗余与替代",
+      "question": "冗余与替代可以由当前证据支持到哪一步？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "B09",
+        "B11",
+        "B12"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "成员相关代理和模型替代不证明生物必要或充分。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q16",
+      "historical_id": "B16",
+      "key": "cancellation_compensation",
+      "title": "方向抵消与补偿",
+      "question": "方向抵消与补偿可以由当前证据支持到哪一步？",
+      "runtimeModules": [
+        "tradeoff"
+      ],
+      "formulaIds": [
+        "B04",
+        "B12"
+      ],
+      "inputStatus": "conditional_on_current_inputs",
+      "boundary": "边际mixed direction可描述；贡献抵消需联合抽样。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q17",
+      "historical_id": "B17",
+      "key": "partner_dependence",
+      "title": "伙伴与配置背景依赖",
+      "question": "伙伴与配置背景依赖可以由当前证据支持到哪一步？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "B11",
+        "B12"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "配置净方向反转不等于成员条件方向反转。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q18",
+      "historical_id": "B18",
+      "key": "epistasis_vs_link_nonlinearity",
+      "title": "上位性与link非线性区分",
+      "question": "上位性与link非线性区分可以由当前证据支持到哪一步？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "H08",
+        "B13"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "需要排除加性+LD、加性+非线性link后检验显式交互。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q19",
+      "historical_id": "B19",
+      "key": "host_subgroup",
+      "title": "宿主亚群携带和支持",
+      "question": "宿主亚群携带和支持可以由当前证据支持到哪一步？",
+      "runtimeModules": [
+        "subgroup_support",
+        "carriers"
+      ],
+      "formulaIds": [
+        "M21",
+        "B02"
+      ],
+      "inputStatus": "conditional_on_current_inputs",
+      "boundary": "频率富集不等于亚群特异功能或选择系数。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q20",
+      "historical_id": "B20",
+      "key": "host_continuous_structure",
+      "title": "连续宿主背景",
+      "question": "连续宿主背景可以由当前证据支持到哪一步？",
+      "runtimeModules": [
+        "response",
+        "subgroup_signal"
+      ],
+      "formulaIds": [
+        "M17",
+        "M18",
+        "M22"
+      ],
+      "inputStatus": "conditional_on_current_inputs",
+      "boundary": "原始均值的描述性分解不是Hap特异效应。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q21",
+      "historical_id": "B21",
+      "key": "pathogen_lineage",
+      "title": "病原谱系响应结构",
+      "question": "病原谱系响应结构可以由当前证据支持到哪一步？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "M19",
+        "M20",
+        "B15"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "图谱需实际谱系/图输入；不能从表型相关伪造系统发育。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q22",
+      "historical_id": "B22",
+      "key": "group_by_group",
+      "title": "宿主亚群×病原组响应",
+      "question": "宿主亚群×病原组响应可以由当前证据支持到哪一步？",
+      "runtimeModules": [
+        "subgroup_signal"
+      ],
+      "formulaIds": [
+        "M17",
+        "M18",
+        "B15"
+      ],
+      "inputStatus": "conditional_on_current_inputs",
+      "boundary": "双侧结构描述不等于因果交互。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q23",
+      "historical_id": "B23",
+      "key": "continuous_host_pathogen_matching",
+      "title": "连续宿主与病原匹配",
+      "question": "连续宿主与病原匹配可以由当前证据支持到哪一步？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "M22",
+        "B15"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "结构耦合可产生假设，需实际双侧对齐信息。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q24",
+      "historical_id": "B24",
+      "key": "topology_residual",
+      "title": "拓扑未解释的响应残差",
+      "question": "拓扑未解释的响应残差可以由当前证据支持到哪一步？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "M19",
+        "B15"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "先明确投影空间和维数；残余变化不是新机制。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q25",
+      "historical_id": "B25",
+      "key": "pathogen_graph_spectrum",
+      "title": "病原图谱信号与粗糙度",
+      "question": "病原图谱信号与粗糙度可以由当前证据支持到哪一步？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "M19",
+        "M20",
+        "H06"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "图频能量解释当代响应变化，不能自动写为进化速率。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q26",
+      "historical_id": "B26",
+      "key": "dual_graph_spectrum",
+      "title": "双图信号空间",
+      "question": "双图信号空间可以由当前证据支持到哪一步？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "B15"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "需要符合研究设计的宿主图及模型比较。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q27",
+      "historical_id": "B27",
+      "key": "spectral_localization",
+      "title": "谱模态局域化",
+      "question": "谱模态局域化可以由当前证据支持到哪一步？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "H07",
+        "B15"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "需先定义模型比较与验证设计。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q28",
+      "historical_id": "B28",
+      "key": "functional_breeding",
+      "title": "候选功能与育种优先级",
+      "question": "候选功能与育种优先级可以由当前证据支持到哪一步？",
+      "runtimeModules": [
+        "ranking_sensitivity",
+        "annotation_discrimination"
+      ],
+      "formulaIds": [
+        "N04",
+        "H03",
+        "B02",
+        "B03"
+      ],
+      "inputStatus": "conditional_on_current_inputs",
+      "boundary": "以可辨识、稳定、响应谱和背景支持排序；未测量产量/田间表现不补写。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q29",
+      "historical_id": "B29",
+      "key": "material_prior_stability",
+      "title": "材料与先验设置稳定性",
+      "question": "材料与先验设置稳定性可以由当前证据支持到哪一步？",
+      "runtimeModules": [
+        "stability",
+        "ranking_sensitivity"
+      ],
+      "formulaIds": [
+        "M08",
+        "H03",
+        "B05"
+      ],
+      "inputStatus": "conditional_on_current_inputs",
+      "boundary": "材料删除与SIMPLE/EM是相关敏感性支线，不能算独立证据投票。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q30",
+      "historical_id": "B30",
+      "key": "blocked_generalization",
+      "title": "宿主/病原分块泛化",
+      "question": "宿主/病原分块泛化可以由当前证据支持到哪一步？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "M27",
+        "B14"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "重新训练的留组验证与主样本内稳定性分开报告。",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "查看实际运行状态与观测支持",
+        "沿对应公式卡补足专用输入"
+      ]
+    },
+    {
+      "id": "Q31",
+      "key": "Q31",
+      "title": "ExactOG多表型正式集合关联",
+      "question": "ExactOG多表型正式集合关联是否已经具备完整输入？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "B06"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "所需输入：实际多表型null方差、核score及校准引擎",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "实际多表型null方差、核score及校准引擎"
+      ]
+    },
+    {
+      "id": "Q32",
+      "key": "Q32",
+      "title": "集合Q贡献与条件PIP联合分类",
+      "question": "集合Q贡献与条件PIP联合分类是否已经具备完整输入？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "B07",
+        "B09"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "所需输入：真实集合得分与联合条件slot后验",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "真实集合得分与联合条件slot后验"
+      ]
+    },
+    {
+      "id": "Q33",
+      "key": "Q33",
+      "title": "亲缘与多轴条件白化",
+      "question": "亲缘与多轴条件白化是否已经具备完整输入？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "B08"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "所需输入：同名对齐表型、VG/VE/K及载体集合",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "同名对齐表型、VG/VE/K及载体集合"
+      ]
+    },
+    {
+      "id": "Q34",
+      "key": "Q34",
+      "title": "定位可信集经验校准",
+      "question": "定位可信集经验校准是否已经具备完整输入？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "B10"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "所需输入：保持依赖结构的模拟重复与完整定位流程",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "保持依赖结构的模拟重复与完整定位流程"
+      ]
+    },
+    {
+      "id": "Q35",
+      "key": "Q35",
+      "title": "非高斯family/link及原尺度收益",
+      "question": "非高斯family/link及原尺度收益是否已经具备完整输入？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "M25",
+        "B11"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "所需输入：family audit、合法配置及真实后验预测",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "family audit、合法配置及真实后验预测"
+      ]
+    },
+    {
+      "id": "Q36",
+      "key": "Q36",
+      "title": "机制、田间和育种效果验证",
+      "question": "机制、田间和育种效果验证是否已经具备完整输入？",
+      "runtimeModules": [],
+      "formulaIds": [
+        "B03",
+        "B13",
+        "B14"
+      ],
+      "inputStatus": "requires_specialized_inputs_or_models",
+      "boundary": "所需输入：功能或田间观测；当前关联不能补足",
+      "historicalStatusTransferred": false,
+      "sourcePaths": [],
+      "evidenceNeeded": [
+        "功能或田间观测；当前关联不能补足"
+      ]
+    }
+  ],
+  "counts": {
+    "historical_goals_preserved": 30,
+    "question_cards": 36,
+    "detailed_domains": 6,
+    "detailed_meanings": 55
+  },
+  "fineGrainedMeanings": {
+    "遗传身份": [
+      "完整Hap标签与来源",
+      "OG/SubOG与同位点资格",
+      "罕见携带、缺失、观测掩码与可估性",
+      "exact/complement/near-correlated carriers",
+      "A相对B与A相对mixed non-A",
+      "新条件/新来源Hap/新序列/新功能",
+      "载体等价与功能等价区分"
+    ],
+    "响应谱": [
+      "效应幅度",
+      "抗/感方向",
+      "单菌株特异",
+      "广谱",
+      "加强/减弱",
+      "谱扩张/收缩",
+      "转移/重组相容结构",
+      "混合方向与抵消",
+      "谱系一致性",
+      "近缘响应不同/远缘响应相似",
+      "相同覆盖数与覆盖身份区分"
+    ],
+    "弱效与多基因": [
+      "重复弱效",
+      "弱效累积",
+      "主效+修饰",
+      "分散多基因背景",
+      "基因/模块集合",
+      "LD代理替代",
+      "异质抵消",
+      "总预测稳定但单成员归因不稳定"
+    ],
+    "组合与成员": [
+      "合法加法",
+      "成员withdrawal",
+      "缺失/替代/嵌套配置",
+      "同成员数与成员身份区分",
+      "主导/分散",
+      "冗余/替代/修饰/缓冲/补偿",
+      "抵消/条件显现/伙伴依赖",
+      "配置净反转与成员条件反转",
+      "多种可约配置",
+      "饱和/边界/link非线性/真实非加性区分"
+    ],
+    "宿主与病原": [
+      "携带频率与携带后效应",
+      "亚群私有与特异功能区分",
+      "PC/亲缘/亚群",
+      "病原谱系/拓扑",
+      "group×group",
+      "连续双侧结构",
+      "原始偏差→背景→Hap增量→残余",
+      "同一病原谱系的宿主背景依赖"
+    ],
+    "演化与应用": [
+      "保守/祖先保留/重复出现",
+      "平行/趋同/逆转/返回相容模式",
+      "表型返回与机制返回区分",
+      "同表型多遗传解释",
+      "多个同标签叶子与独立起源区分",
+      "宿主Hap效应沿病原树变化不等于Hap沿病原树进化",
+      "横断面不能识别共同进化循环/年度率",
+      "已知基因新条件",
+      "互补响应谱",
+      "背景适用性",
+      "未测量产量/田间/分子机制保持输入缺口"
+    ]
+  },
+  "sourcePaths": [],
+  "executionRule": "当前数据、模块输入和运行记录决定可计算范围。",
+  "terminologyLedger": {
+    "Pattern": "全队列完全相同携带列的去重统计单位",
+    "Hap": "上传的单倍型标签；共同携带成员不能分别归因",
+    "有利效应": "按每个表型显式声明的higher/lower方向转换的关联效应",
+    "联合后验": "同一原生多性状模型的完整混合分量与协方差",
+    "模型演示": "预先构造的参数化实例，与当前结果分开标注",
+    "背景支持": "实际携带/非携带材料及固定协方差的可辨识设计信息"
+  },
+  "public_scope": "Method and question catalog; no private study results or provenance are included."
+}

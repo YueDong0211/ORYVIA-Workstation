@@ -1,0 +1,325 @@
+/* Task-first navigation. Existing routes, favorites and keyboard controls are retained. */
+:root{--atelier-nav-forest:#173b2d;--atelier-nav-paper:#f5f4ed;--atelier-nav-ink:#253f34;--atelier-nav-line:#dcded2;--atelier-nav-brass:#a38b55}
+.topbar{gap:22px}
+.topbar .topright{gap:9px;align-items:center}
+.topbar .version{display:none!important}
+.topbar .breadcrumbs{font-size:var(--text-xs);line-height:1.5;letter-spacing:.025em}
+.topbar .breadcrumbs strong{font-weight:550}
+.topbar .breadcrumbs>span{color:#b7baaa;padding-inline:7px}
+body.craft-workspace .topbar{background:#fcfbf5f5;border-bottom:1px solid #dfe2d7;box-shadow:none;backdrop-filter:none}
+.topbar :is(.button.small,.locale-switch){min-height:40px;border-radius:var(--radius-md);font-size:var(--text-base);line-height:1.5}
+.topbar .locale-switch{padding:0 9px;gap:5px;background:#fffdf5!important;border-color:#d2dac9!important;color:#3c5947!important}
+.topbar .locale-switch select{font-size:var(--text-xs);min-height:38px;color:#31513e!important;max-width:120px}
+body .topbar .navigator-trigger,body.oryvia-at-home .topbar .navigator-trigger{background:#214b37!important;color:#f1f3e4!important;border:1px solid #31583f!important;min-height:40px;padding:8px 13px;box-shadow:0 2px 6px #173b2d10!important}
+.topbar .navigator-trigger .nav-icon{color:#d9e2be!important;width:18px;height:18px}
+.topbar .navigator-trigger kbd{background:#133b29!important;color:#c7d5b4!important;border-color:#718c6555!important;font-size:var(--text-base)}
+.topbar .navigator-trigger:hover{background:#2b5940!important}
+.topbar>[data-action],.topbar .topright>[data-action]{background:transparent!important;border-color:transparent!important;color:#43604b!important;font-size:var(--text-xs)}
+.topbar .topright>[data-action]:hover{background:#e9eddf!important;border-color:#c9d4bd!important}
+.atelier-options{position:relative;flex:0 0 auto}
+.atelier-options-trigger{width:40px;height:40px;display:grid;place-items:center;border:1px solid #d2dac9;border-radius:var(--radius-md);background:#fffdf5;color:#47654c;cursor:pointer;padding:9px}
+.atelier-options-trigger svg{width:20px;height:20px}
+.atelier-options-trigger:hover,.atelier-options-trigger[aria-expanded=true]{background:#e8eddf;border-color:#a7ba9a}
+.atelier-options-panel{position:absolute;right:0;top:calc(100% + 10px);width:238px;padding:7px;border:1px solid #d2dbca;border-radius:13px;background:#fffef8;box-shadow:0 6px 16px #163a2910,0 20px 50px #142c2419;z-index:220;display:grid;gap:3px;color:#34523d}
+.atelier-options-panel[hidden]{display:none!important}
+body .topbar .atelier-options-panel .oryvia-utility{display:flex!important;align-items:center;justify-content:flex-start;gap:11px;width:100%;height:auto;min-height:46px;padding:11px 12px!important;background:transparent!important;border:1px solid transparent!important;color:#365640!important;border-radius:7px;font-size:16px}
+.atelier-options-panel .oryvia-utility>.nav-icon,.atelier-options-panel .oryvia-utility>svg{flex:0 0 19px;width:19px;height:19px}
+.atelier-options-panel .atelier-option-label{font:13px/1.6 'Segoe UI','Microsoft YaHei',sans-serif;letter-spacing:0;color:#365640}
+body .topbar .atelier-options-panel .oryvia-utility:hover{background:#edf1e5!important;border-color:#dae3cd!important}
+.atelier-options-trigger:focus-visible,.topbar .atelier-options-panel button:focus-visible{outline:2px solid #859b62;outline-offset:3px}
+/* A stable narrow rail, with task groups revealed on demand. */
+body:not(.oryvia-at-home) .sidebar{background:#102d21;border-right:1px solid #2c4935!important;box-shadow:none}
+.sidebar .brand{padding-bottom:6px}.sidebar .brand img{filter:none}.sidebar .brand small{color:#a5bb9e;letter-spacing:.035em!important}
+.sidebar .nav-label{display:none!important}
+#navigation .navcraft-group{font-size:10px;letter-spacing:.075em;color:#96b49b;margin:19px 11px 7px}
+#navigation button[data-primary-nav=true]{border-radius:var(--radius-md)!important;color:#bfccbb!important;border:1px solid transparent;min-height:43px!important;padding:10px 12px;font-size:var(--text-base)}
+#navigation button[data-primary-nav=true].active{background:#e7ecd6!important;border-color:#d7e2be!important;color:#20412e!important;box-shadow:none}
+#navigation button[data-primary-nav=true].active i{color:#3b5e3c!important}
+#navigation button[data-primary-nav=true]:not(.active):hover{background:#d5e3bd12!important;color:#eef1dd!important}
+#navigation button:focus-visible,#navcraftAllTools:focus-visible,#navigationPin:focus-visible{outline:2px solid #e4d9aa!important;outline-offset:2px}
+#navcraftAllTools{border:0;background:none;border-radius:var(--radius-md);margin-top:0;min-height:36px}
+.sidebar-bottom{border-top:1px solid #acc69f26;margin-top:20px;color:#b5c6ad}
+.sidebar-bottom>a{font-size:var(--text-xs)!important;color:#d3dec6!important;line-height:1.6}
+.sidebar-bottom .local-status{font-size:10px;color:#9bb397}
+/* The tool library is a compact index: stage, tool, purpose. */
+#navigatorOverlay.atelier-tools{background:#06170edb;backdrop-filter:none}
+#navigatorOverlay.atelier-tools .navigator-panel{background:var(--atelier-nav-paper)!important;border:1px solid #dce1d2!important;border-radius:var(--radius-lg)!important;box-shadow:0 34px 100px #00100970!important;padding:28px 30px 20px;grid-template-columns:176px minmax(0,1fr);column-gap:26px;color:var(--atelier-nav-ink);isolation:isolate}
+#navigatorOverlay.atelier-tools .navigator-panel:before{display:none!important}
+#navigatorOverlay.atelier-tools .navigator-head{border-bottom:1px solid #d6ddce;padding:0 0 21px;margin:0 0 19px;gap:20px}
+#navigatorOverlay.atelier-tools .navigator-head .eyebrow{font-size:9px;color:#718263;letter-spacing:.18em}
+#navigatorOverlay.atelier-tools .navigator-head h2{font:var(--weight-heading) var(--text-xl)/1.3 var(--font-sans);color:#244632;letter-spacing:-.035em;margin:9px 0 7px;font-family:var(--font-sans);font-weight:var(--weight-heading)}
+#navigatorOverlay.atelier-tools .navigator-head p{color:var(--color-text-muted);font-size:var(--text-sm);line-height:1.7}
+#navigatorOverlay.atelier-tools .navigator-close{background:#f7f8ef!important;border-color:#cbd7bd;color:#3b5b3d;border-radius:10px;width:44px;height:44px;box-shadow:none}
+#navigatorOverlay.atelier-tools .navigator-close:hover{background:#e9eddf!important;border-color:#93ab7c}
+#navigatorOverlay.atelier-tools .app-search{min-height:54px;margin-bottom:13px;background:#fffef9!important;border:1px solid #cbd5c0!important;border-radius:10px;box-shadow:0 2px 5px #26391e03!important;padding:4px 12px 4px 16px}
+#navigatorOverlay.atelier-tools .app-search>span{font-size:22px;color:#647a4f}
+#navigatorOverlay.atelier-tools .app-search input{color:#2e4c32!important;font-size:var(--text-base)!important;background:transparent!important;outline:none!important;box-shadow:none!important}
+#navigatorOverlay.atelier-tools .app-search input::placeholder{color:#809174!important}
+#navigatorOverlay.atelier-tools .app-search:focus-within{outline:2px solid #a1b383;outline-offset:2px}
+#navigatorOverlay.atelier-tools .navcraft-clear{color:#5f7651}
+#navigatorOverlay.atelier-tools .navcraft-clear:hover{background:#e6ecd9}
+#navigatorOverlay.atelier-tools .navcraft-toolbar{border-color:#d9dfcf;margin-bottom:17px;padding-bottom:13px;gap:14px}
+#navigatorOverlay.atelier-tools .navcraft-toolbar button{color:#65765a;min-height:38px;font-size:var(--text-base);line-height:1.5;padding:8px 13px;border-radius:7px}
+#navigatorOverlay.atelier-tools .navcraft-toolbar button[aria-pressed=true]{background:#244c35;color:#f2f4e8;border-color:#244c35}
+#navigatorOverlay.atelier-tools .navcraft-toolbar button:not([aria-pressed=true]):hover{background:#e4e9d9;color:#294d35}
+#navigatorOverlay.atelier-tools .navcraft-views{border-color:#d2dbc6;background:#ecefe3}
+#navigatorOverlay.atelier-tools .navcraft-views button{padding:7px;min-width:34px;min-height:32px}
+#navigatorOverlay.atelier-tools .menu-categories{padding:4px 17px 12px 0;border-color:#d8dfcd;gap:5px;scrollbar-color:#a2b88e transparent}
+#navigatorOverlay.atelier-tools .menu-categories button{font-size:var(--text-base);line-height:1.7;color:#637354;padding:11px 13px;border-radius:var(--radius-md);min-height:45px;border:1px solid transparent;background:transparent}
+#navigatorOverlay.atelier-tools .menu-categories button[aria-pressed=true]{background:#e1e8d4;color:#294d33;border:1px solid #cbd8b6;box-shadow:inset 3px 0 #a48e58}
+#navigatorOverlay.atelier-tools .menu-categories button:not([aria-pressed=true]):hover{background:#eaeedf;color:#2d5237;border-color:#dce3d0}
+#navigatorOverlay.atelier-tools .menu-categories button:focus-visible{outline:2px solid #7a9763;outline-offset:-2px}
+#navigatorOverlay.atelier-tools .navigator-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding-right:7px;scrollbar-color:#b1c09f transparent;scroll-padding:8px}
+#navigatorOverlay.atelier-tools .atelier-tool-group{grid-column:1/-1;display:flex;align-items:center;gap:13px;padding:12px 0 5px;margin:0;color:#73805e;font-size:10px;line-height:1.7;letter-spacing:.11em;font-weight:600}
+#navigatorOverlay.atelier-tools .atelier-tool-group:after{content:'';height:1px;background:#dce1d2;flex:1}
+#navigatorOverlay.atelier-tools .atelier-tool-group:first-child{padding-top:1px}
+#navigatorOverlay.atelier-tools .navigator-tile.navcraft-card{border:1px solid #dde2d3!important;border-radius:10px!important;background:#fffef8!important;box-shadow:0 1px 3px #21371c03!important;min-height:104px!important;overflow:hidden;transform:none!important}
+#navigatorOverlay.atelier-tools .navcraft-open{grid-template-columns:37px minmax(0,1fr);column-gap:12px;row-gap:5px;padding:17px 41px 16px 16px;min-height:104px;height:100%;border-radius:9px;color:#294832}
+#navigatorOverlay.atelier-tools .navcraft-card .application-icon{width:37px;height:38px;background:#edf1e4!important;color:#597548!important;border:1px solid #dde7d0;border-radius:9px}
+#navigatorOverlay.atelier-tools .navcraft-card .application-icon svg{width:21px;height:21px}
+#navigatorOverlay.atelier-tools .navcraft-card strong{font-size:var(--text-base)!important;font-weight:600!important;line-height:1.5!important;color:#284b32!important;letter-spacing:-.01em}
+#navigatorOverlay.atelier-tools .navcraft-card small{font-size:var(--text-xs)!important;line-height:1.65!important;color:#69775e!important;margin:0!important}
+#navigatorOverlay.atelier-tools .navcraft-bookmark{color:#9ba88c;width:32px;min-width:32px;height:32px;min-height:32px;right:6px;top:8px;padding:8px}
+#navigatorOverlay.atelier-tools .navcraft-bookmark:hover{color:#786736;background:#f0eddb}
+#navigatorOverlay.atelier-tools .navcraft-bookmark[aria-pressed=true]{color:#a08846;background:#f0ead3}
+#navigatorOverlay.atelier-tools .navcraft-bookmark[aria-pressed=true] svg{fill:#d6bf7470}
+#navigatorOverlay.atelier-tools .navcraft-card[data-menu-group=results] .application-icon{background:#e7efea!important;color:#416d60!important;border-color:#d6e3d9}
+#navigatorOverlay.atelier-tools .navcraft-card[data-menu-group=methods] .application-icon{background:#eceee6!important;color:#677653!important;border-color:#dee2d2}
+#navigatorOverlay.atelier-tools .navcraft-card[data-menu-group=records] .application-icon{background:#f0eddc!important;color:#8e7b43!important;border-color:#e7dfc0}
+#navigatorOverlay.atelier-tools .navcraft-card[data-current=true]{border-color:#a8bb8b!important;background:#f3f6e9!important;box-shadow:inset 3px 0 #8a9e65!important}
+#navigatorOverlay.atelier-tools .navcraft-card[data-route-step=true]{border-style:dashed!important;background:#f0f3e8!important}
+#navigatorOverlay.atelier-tools .navcraft-card[data-route-step=true] strong{font-weight:500!important}
+#navigatorOverlay.atelier-tools .navcraft-open:focus-visible,#navigatorOverlay.atelier-tools .navcraft-bookmark:focus-visible{outline:2px solid #7f9964;outline-offset:-3px}
+#navigatorOverlay.atelier-tools .menu-empty{color:#65775b;font-size:var(--text-base);line-height:1.8;background:#eef1e5;border:1px dashed #cad7b8;border-radius:11px;margin:3px;padding:25px}
+#navigatorOverlay.atelier-tools .navcraft-reset{background:#214c35;color:#f2f6e8;border-color:#214c35;min-height:42px}
+#navigatorOverlay.atelier-tools .navigator-foot{border-color:#d7decb;margin-top:18px;padding-top:15px}
+#navigatorOverlay.atelier-tools .navigator-foot .button{background:var(--color-surface);border-color:var(--color-border-control);color:var(--color-text);font-size:var(--text-base);border-radius:var(--radius-md);min-height:42px}
+#navigatorOverlay.atelier-tools .navigator-foot>span{color:#8b957d;font-size:10px}
+#navigatorOverlay.atelier-tools .navcraft-count{color:#5b7150;border-color:#d5dec8;font-size:11px}
+#navigatorOverlay.atelier-tools [data-tool-layout=list] .navigator-grid{grid-template-columns:minmax(0,1fr)!important}
+#navigatorOverlay.atelier-tools [data-tool-layout=list] .navcraft-card,#navigatorOverlay.atelier-tools [data-tool-layout=list] .navcraft-open{min-height:78px!important}
+#navigatorOverlay.atelier-tools [data-tool-layout=list] .navcraft-open{padding-block:12px;row-gap:3px}
+#navigatorOverlay.atelier-tools [data-tool-layout=list] .navcraft-card small{font-size:var(--text-xs)!important}
+@media(hover:hover) and (pointer:fine){#navigatorOverlay.atelier-tools .navcraft-card:hover{background:#f8faef!important;border-color:#b4c59b!important;box-shadow:0 4px 12px #2c472514!important;transform:none!important}}
+@media(min-width:1025px){body:not(.oryvia-at-home):not([data-nav-pinned=true]):not([data-nav-reveal=true]) #navigation .navcraft-group{margin:13px 10px 7px;background:#acc59d23}body:not(.oryvia-at-home):not([data-nav-pinned=true]):not([data-nav-reveal=true]) #navigation button[data-primary-nav=true]{padding:10px 8px}.sidebar-bottom{padding-top:17px!important}}
+/* Tablet navigation is one scrollable row, not a compressed desktop sidebar. */
+@media(min-width:761px) and (max-width:1024px){
+ .sidebar{min-width:0;max-width:100%;box-sizing:border-box}
+ .sidebar #navigation{display:flex;flex-direction:row;flex-wrap:nowrap;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;gap:6px;padding:3px 2px 8px;scroll-padding-inline:10px}
+ .sidebar #navigation .navcraft-group{display:none}
+ .sidebar #navigation button[data-primary-nav=true]{flex:0 0 auto;width:auto;white-space:nowrap;padding:10px 12px}
+ .sidebar #navigation button .nav-name{flex:none;white-space:nowrap}
+ .sidebar #navigation button[data-primary-nav=true]:is(.active,[aria-current=page]),
+ .sidebar #navigation button[data-primary-nav=true]:is(.active,[aria-current=page]) :is(.nav-name,i,svg){color:#20412e!important;opacity:1}
+ .sidebar #navigation button[data-primary-nav=true]:is(.active,[aria-current=page]):is(:hover,:focus-visible){background:#e7ecd6!important;border-color:#d7e2be!important;color:#20412e!important}
+}
+@media(max-width:1100px){#navigatorOverlay.atelier-tools .navigator-panel{grid-template-columns:154px minmax(0,1fr);padding:24px 23px 18px;column-gap:20px}#navigatorOverlay.atelier-tools .navcraft-open{padding-left:13px;column-gap:10px}#navigatorOverlay.atelier-tools .navcraft-card strong{font-size:var(--text-sm)!important}#navigatorOverlay.atelier-tools .navcraft-card small{font-size:11.5px!important}}
+@media(max-width:850px){.topbar .topright>[data-action]{display:none!important}#navigatorOverlay.atelier-tools .navigator-grid{grid-template-columns:minmax(0,1fr)!important}#navigatorOverlay.atelier-tools .navcraft-card,#navigatorOverlay.atelier-tools .navcraft-open{min-height:92px!important}}
+@media(max-width:760px){
+ .topbar .locale-switch{padding-inline:6px}.topbar .locale-switch select{font-size:11px;max-width:96px;min-height:40px}
+ .topbar .locale-switch>span{display:none}.topbar .topright{gap:6px}.topbar .navigator-trigger{min-width:42px;width:42px;height:42px;padding:10px!important}
+ .atelier-options-trigger{width:42px;height:42px}.topbar .breadcrumbs{min-width:0}.atelier-options-panel{width:min(246px,calc(100vw - 32px));right:0}
+ body:not(.oryvia-at-home) .sidebar{border-bottom:1px solid #264733!important;box-shadow:none}
+ #touchTaskDock{background:#fafbf3f5;border-top:1px solid #d6decb;box-shadow:none;backdrop-filter:none;padding:5px 10px max(6px,env(safe-area-inset-bottom));gap:6px}
+ #touchTaskDock button{color:#728365;border-radius:10px;min-height:51px;gap:2px}
+ #touchTaskDock button[aria-current=page]{color:#335735;background:#e4ebd5;box-shadow:none}
+ #touchTaskDock button:focus-visible{outline:2px solid #839961;outline-offset:0}
+ #touchTaskDock small{font-size:10px;font-weight:550;line-height:1.5}#touchTaskDock span svg{width:21px;height:21px}
+ #navigatorOverlay.atelier-tools .navigator-panel{grid-template-columns:minmax(0,1fr);padding:21px 18px 14px;width:calc(100vw - 20px);height:calc(100dvh - 20px);max-height:calc(100dvh - 20px)!important;border-radius:var(--radius-lg)!important}
+ #navigatorOverlay.atelier-tools .navigator-head{padding-bottom:14px;margin-bottom:14px;gap:12px}
+ #navigatorOverlay.atelier-tools .navigator-head h2{font-size:var(--text-xl);margin:7px 0 5px;font-family:var(--font-sans);font-weight:var(--weight-heading)}
+ #navigatorOverlay.atelier-tools .navigator-head p{font-size:var(--text-xs);line-height:1.6;max-width:26em}
+ #navigatorOverlay.atelier-tools .navigator-head .eyebrow{font-size:8px;letter-spacing:.15em}
+ #navigatorOverlay.atelier-tools .navigator-close{width:40px;min-width:40px;flex-basis:40px;height:40px}
+ #navigatorOverlay.atelier-tools .app-search{min-height:49px;padding:2px 10px 2px 12px;margin-bottom:10px}
+ #navigatorOverlay.atelier-tools .app-search input{font-size:16px!important;min-height:42px;padding:8px 0}
+ #navigatorOverlay.atelier-tools .navcraft-toolbar{margin-bottom:10px;padding-bottom:10px;gap:6px}
+ #navigatorOverlay.atelier-tools .navcraft-toolbar button{font-size:var(--text-base);min-height:36px;padding:7px 9px;gap:5px}
+ #navigatorOverlay.atelier-tools .navcraft-views button{min-width:30px;min-height:30px;padding:6px}
+ #navigatorOverlay.atelier-tools .menu-categories{grid-row:4;display:flex;flex-wrap:wrap;overflow:visible;padding:0 0 9px;margin-bottom:5px;gap:5px;border:0;mask-image:none}
+ #navigatorOverlay.atelier-tools .menu-categories button{width:auto;white-space:normal;min-height:36px;padding:7px 9px;line-height:1.45;font-size:var(--text-base);border:1px solid #d4ddc8;background:#eef1e6;flex:0 1 auto}
+ #navigatorOverlay.atelier-tools .menu-categories button[aria-pressed=true]{background:#254d35;color:#f1f3e5;border-color:#254d35;box-shadow:none}
+ #navigatorOverlay.atelier-tools .navigator-grid{gap:7px!important;grid-row:5;padding-right:4px}
+ #navigatorOverlay.atelier-tools .atelier-tool-group{font-size:9px;padding:10px 0 3px;letter-spacing:.07em}
+ #navigatorOverlay.atelier-tools .navigator-tile.navcraft-card,#navigatorOverlay.atelier-tools .navcraft-open{min-height:88px!important}
+ #navigatorOverlay.atelier-tools .navcraft-open{padding:12px 41px 12px 13px;grid-template-columns:33px minmax(0,1fr);column-gap:10px;row-gap:3px}
+ #navigatorOverlay.atelier-tools .navcraft-card .application-icon{width:33px;height:34px;border-radius:var(--radius-md)}
+ #navigatorOverlay.atelier-tools .navcraft-card .application-icon svg{width:19px;height:19px}
+ #navigatorOverlay.atelier-tools .navcraft-card strong{font-size:var(--text-sm)!important;line-height:1.5!important}
+ #navigatorOverlay.atelier-tools .navcraft-card small{font-size:11.5px!important;line-height:1.55!important}
+ #navigatorOverlay.atelier-tools .navcraft-bookmark{width:36px;height:36px;min-width:36px;min-height:36px;right:3px;top:5px;padding:9px}
+ #navigatorOverlay.atelier-tools .navigator-foot{grid-row:6;margin-top:10px;padding-top:10px;gap:10px}
+ #navigatorOverlay.atelier-tools .navigator-foot .button{min-height:39px;font-size:var(--text-base);padding:8px 11px}
+ #navigatorOverlay.atelier-tools .navcraft-count{font-size:10px}
+ #navigatorOverlay.atelier-tools .menu-empty{grid-row:5;padding:21px 15px;font-size:var(--text-sm)}
+ #navigatorOverlay.atelier-tools [data-tool-layout=list] .navcraft-card,#navigatorOverlay.atelier-tools [data-tool-layout=list] .navcraft-open{min-height:83px!important}
+}
+@media(max-width:370px){.topbar .locale-switch select{max-width:88px;font-size:10px}.topbar .topright{gap:4px}.atelier-options-trigger{width:38px}.topbar .navigator-trigger{width:38px;min-width:38px}.oryvia-at-home .topbar{padding-inline:10px}#navigatorOverlay.atelier-tools .navigator-panel{padding-inline:14px}#navigatorOverlay.atelier-tools .navcraft-toolbar button{padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){#navigatorOverlay.atelier-tools *,#touchTaskDock *, .atelier-options *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Keep the complete tool catalogue visible beside the primary routes. */
+body #navigation #navcraftAllTools{display:flex!important;align-items:center;gap:9px;min-height:42px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+body #navigation #navcraftAllTools .nav-name{display:inline!important;opacity:1;visibility:visible}
+body #navigation #navcraftAllTools:after{content:'⌄';margin-left:5px;font-size:var(--text-sm);opacity:.75}
+body .topbar #openNavigator{width:auto!important;min-width:0!important;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;padding-inline:12px!important;flex-shrink:0}
+body .topbar #openNavigator .atelier-tools-label{display:inline!important;font-size:var(--text-xs);line-height:1.4;visibility:visible;opacity:1;white-space:nowrap}
+body .topbar #openNavigator kbd{display:none!important}
+@media(min-width:1025px){body:not(.oryvia-at-home):not([data-nav-pinned=true]):not([data-nav-reveal=true]) #navigation #navcraftAllTools .nav-name{display:none!important}body:not(.oryvia-at-home):not([data-nav-pinned=true]):not([data-nav-reveal=true]) #navigation #navcraftAllTools:after{display:none}}
+@media(max-width:760px){body .topbar #openNavigator{gap:6px;padding-inline:9px!important}body .topbar #openNavigator svg{width:16px!important;height:16px!important}body .topbar #openNavigator .atelier-tools-label{font-size:11px}.topbar .breadcrumbs{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* Expanding labels must not move a route away from the pointer. */
+@media(min-width:1025px){
+ body:not(.oryvia-at-home) .sidebar .brand{height:50px;min-height:50px;max-height:50px}
+ body:not(.oryvia-at-home) #navigation .navcraft-group{height:16px!important;min-height:16px;line-height:16px;margin:19px 11px 7px!important;flex-shrink:0}
+ body:not(.oryvia-at-home):not([data-nav-pinned=true]):not([data-nav-reveal=true]) #navigation .navcraft-group{background:transparent!important}
+ /* Footer disclosure used to shrink the scrollable route list on hover,
+    moving the intended click onto a service control. Only pinning changes it. */
+ body:not(.oryvia-at-home):not([data-nav-pinned=true]) .sidebar-bottom{display:none!important}
+ body:not(.oryvia-at-home)[data-nav-pinned=true] .sidebar-bottom{display:block!important}
+ body:not(.oryvia-at-home) #navigation button[data-primary-nav=true]{height:44px;min-height:44px!important;max-height:44px;box-sizing:border-box;white-space:nowrap;overflow:hidden;flex:0 0 44px}
+ body:not(.oryvia-at-home) #navigation button[data-primary-nav=true] .nav-name{min-width:0;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+ /* Keep the pin within the same hit area while the rail widens. */
+ body:not(.oryvia-at-home) .sidebar #navigationPin{align-self:flex-start;margin-left:8px;margin-right:0}
+ body:not(.oryvia-at-home)[data-nav-pinned=true] .sidebar #navigationPin,body:not(.oryvia-at-home)[data-nav-reveal=true] .sidebar #navigationPin{margin-left:2px}
+}
+
+
+/* Compact workstation shell: one location bar and a single tablet route row.
+   These rules change the chrome only; method content, figures and navigation
+   handlers keep their own layouts and interactions. */
+body.craft-workspace:not(.oryvia-at-home) .topbar {
+ min-height:60px!important;
+ height:60px;
+ padding:9px clamp(16px,2.4vw,34px);
+ gap:16px;
+ box-sizing:border-box;
+}
+body.craft-workspace:not(.oryvia-at-home) .topbar .breadcrumbs {
+ display:flex;
+ align-items:baseline;
+ gap:0;
+ flex:1 1 auto;
+ min-width:0;
+ max-width:none;
+ font-size:var(--text-xs);
+ line-height:1.5;
+}
+body.craft-workspace:not(.oryvia-at-home) .topbar .breadcrumbs strong {
+ min-width:0;
+ max-width:none;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ font-size:var(--text-xs);
+ font-weight:600;
+}
+body.craft-workspace:not(.oryvia-at-home) .topbar .topright {
+ flex:0 0 auto;
+ gap:8px;
+ min-width:0;
+}
+body.craft-workspace:not(.oryvia-at-home) .shell>#main {
+ padding:26px clamp(18px,2.4vw,38px) 88px;
+ scroll-margin-top:76px;
+}
+body.craft-workspace:not(.oryvia-at-home) .shell>footer {
+ padding-top:16px;
+ padding-inline:clamp(18px,2.4vw,38px);
+}
+@media(min-width:761px) and (max-width:1024px) {
+ body.craft-workspace:not(.oryvia-at-home) .sidebar {
+  display:grid;
+  grid-template-columns:minmax(140px,178px) minmax(0,1fr);
+  align-items:center;
+  gap:20px;
+  min-height:70px;
+  padding:9px 20px 8px!important;
+ }
+ body.craft-workspace:not(.oryvia-at-home) .sidebar .brand {
+  margin:0;
+  padding:0;
+  gap:9px;
+  min-width:0;
+  min-height:44px;
+  font-size:var(--text-md);
+  letter-spacing:2.8px;
+ }
+ body.craft-workspace:not(.oryvia-at-home) .sidebar .brand img {
+  width:36px;
+  height:36px;
+  flex:0 0 36px;
+ }
+ body.craft-workspace:not(.oryvia-at-home) .sidebar .brand small {
+  font-size:9px;
+  line-height:1.6;
+  letter-spacing:.025em!important;
+ }
+ body.craft-workspace:not(.oryvia-at-home) .sidebar #navigation {
+  margin:0;
+  padding:4px 4px 5px!important;
+  gap:4px;
+  min-width:0;
+  scroll-padding-inline:8px;
+ }
+ body.craft-workspace:not(.oryvia-at-home) #navigation button[data-primary-nav=true] {
+  min-height:40px!important;
+  margin:0!important;
+  padding:9px 11px;
+  font-size:var(--text-base);
+ }
+ body.craft-workspace:not(.oryvia-at-home) #navigation #navcraftAllTools {
+  min-height:40px!important;
+  margin:0!important;
+  flex-basis:auto;
+ }
+ body.craft-workspace:not(.oryvia-at-home) .topbar {
+  padding-inline:20px;
+ }
+ body.craft-workspace:not(.oryvia-at-home) .shell>#main {
+  padding:24px 18px 88px;
+ }
+}
+@media(min-width:1025px) and (max-width:1200px) {
+ body.craft-workspace:not(.oryvia-at-home) .topbar {
+  padding-inline:22px;
+ }
+ body.craft-workspace:not(.oryvia-at-home) .shell>#main {
+  padding-inline:22px;
+ }
+}
+@media(max-width:760px) {
+ body.craft-workspace:not(.oryvia-at-home) .topbar {
+  min-height:62px!important;
+  height:62px;
+  padding:9px 12px;
+  gap:8px;
+ }
+ body.craft-workspace:not(.oryvia-at-home) .topbar .breadcrumbs {
+  display:block;
+  font-size:0!important;
+  line-height:1.5;
+ }
+ body.craft-workspace:not(.oryvia-at-home) .topbar .breadcrumbs>span {
+  display:none;
+ }
+ body.craft-workspace:not(.oryvia-at-home) .topbar .breadcrumbs strong {
+  display:block!important;
+  width:100%;
+  font-size:var(--text-xs)!important;
+  line-height:1.5;
+ }
+ body.craft-workspace:not(.oryvia-at-home) .topbar .topright {
+  gap:6px;
+ }
+ body.craft-workspace:not(.oryvia-at-home) .atelier-options-trigger,
+ body.craft-workspace:not(.oryvia-at-home) .topbar #openNavigator {
+  min-height:44px;
+  height:44px;
+ }
+ body.craft-workspace:not(.oryvia-at-home) .atelier-options-trigger {
+  width:44px;
+ }
+ body.craft-workspace:not(.oryvia-at-home) .shell>#main {
+  padding:22px 14px 110px;
+ }
+}

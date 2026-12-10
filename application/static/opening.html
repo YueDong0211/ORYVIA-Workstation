@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>ORYVIA</title>
+<style>:root{--color-surface:#fffffb;--duration-base:180ms;--text-md:14px}html,body{margin:0;height:100%;background:#07150f;overflow:hidden}
+#oryviaOpening{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;color:#dbe5c4;background:#07150f url("media/rice-field-1080p-poster.webp") center/cover no-repeat;transition:opacity var(--duration-base) cubic-bezier(.22,.61,.36,1)}
+#oryviaOpening::before{content:"";position:absolute;inset:0;background:#07150f;opacity:.62}
+#oryviaOpening .intro-wordmark{animation:none;opacity:1;transform:none}
+#oryviaOpening .intro-halo{position:absolute;width:min(850px,110vw);height:min(850px,110vw);border-radius:50%;background:radial-gradient(circle,#b8c77c12,transparent 61%);border:1px solid #c9d09408;box-shadow:0 0 0 75px #9bb87604,0 0 0 150px #9bb87603;animation:introHalo 6s ease-in-out infinite}
+#oryviaOpening .intro-grain{position:absolute;inset:0;opacity:.15;background-image:#d7e0a4;background-size:23px 23px;mask-image:radial-gradient(ellipse,#000,transparent 65%);animation:introDrift 15s linear infinite}
+#oryviaOpening .intro-brand{display:flex;flex-direction:column;align-items:center;width:300px;z-index:1}
+#oryviaOpening .intro-brand img{width:112px;height:112px;animation:oryviaMarkArrive .65s cubic-bezier(.2,.65,.3,1) both;filter:none}
+#oryviaOpening .intro-wordmark{font:37px/1.6 Georgia,serif;letter-spacing:12px;margin:18px 0 8px;padding-left:12px}
+
+
+
+
+#oryviaOpening .intro-status{position:absolute;left:16px;right:16px;bottom:18px;margin:0;text-align:center;font:16px/1.5 'Segoe UI','Microsoft YaHei',sans-serif;color:#dbe5d8}
+#oryviaOpening .intro-status[hidden]{display:none}
+#oryviaOpening.intro-exit{opacity:0;pointer-events:none}
+@media(max-width:760px){#oryviaOpening .intro-brand img{width:95px;height:95px}#oryviaOpening .intro-wordmark{font-size:29px;letter-spacing:9px;padding-left:9px}}
+
+@media(prefers-reduced-motion:reduce){#oryviaOpening{transition:none}#oryviaOpening .intro-halo,#oryviaOpening .intro-grain,#oryviaOpening .intro-brand img{animation:none}}
+@keyframes introHalo{50%{transform:scale(1.06);opacity:.6}}
+@keyframes introDrift{to{transform:translate(20px,-23px)}}
+@keyframes oryviaMarkArrive{from{opacity:.65;transform:translateY(5px) scale(.96)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="oryviaOpening">
+<div class="intro-halo" aria-hidden="true"></div><div class="intro-grain" aria-hidden="true"></div>
+<div class="intro-brand"><img src="brand/oryvia-mark.svg" alt=""><div class="intro-wordmark">ORYVIA</div></div>
+
+<p class="intro-status" id="oryviaStatus" role="status" hidden></p>
+</div>
+<script>
+(()=>{'use strict';
+const ORDER=["zh-Hans", "zh-Hant", "en", "fr", "es", "eu-BI", "ca"];const COPY={"line": ["表型 · 遗传变异 · 关联分析", "表現型 · 遺傳變異 · 關聯分析", "Phenotypes · Genetic variation · Association", "Phénotypes · Variation génétique · Association", "Fenotipos · Variación genética · Asociación", "Fenotipoak · Aldakuntza genetikoa · Lotura", "Fenotips · Variació genètica · Associació"], "bottom": ["表型与遗传变异研究工作站", "表現型與遺傳變異研究工作站", "PHENOTYPE AND GENETIC VARIATION WORKSPACE", "ESPACE D’ÉTUDE DES PHÉNOTYPES ET DE LA VARIATION GÉNÉTIQUE", "ESPACIO DE ESTUDIO DE FENOTIPOS Y VARIACIÓN GENÉTICA", "FENOTIPOAK ETA ALDAKUNTZA GENETIKOA AZTERTZEKO LAN-EREMUA", "ESPAI D’ESTUDI DE FENOTIPS I VARIACIÓ GENÈTICA"], "preparing": ["正在准备界面…", "正在準備介面…", "Preparing workspace…", "Préparation de l’espace de travail…", "Preparando el espacio de trabajo…", "Lan-eremua prestatzen…", "S’està preparant l’espai de treball…"], "service": ["启动分析服务…", "啟動分析服務…", "Starting the analysis service…", "Démarrage du service d’analyse…", "Iniciando el servicio de análisis…", "Analisi-zerbitzua abiarazten…", "S’inicia el servei d’anàlisi…"], "bootFail": ["本地计算服务没有响应。", "本地計算服務沒有回應。", "The local calculation service has not responded.", "Le service de calcul local ne répond pas.", "El servicio de cálculo local no responde.", "Tokiko kalkulu-zerbitzuak ez du erantzun.", "El servei de càlcul local no respon."], "retry": ["重试", "重試", "Retry", "Réessayer", "Reintentar", "Berriro saiatu", "Torna-ho a provar"]};
+function language(){const q=new URLSearchParams(location.search).get('lang');if(ORDER.indexOf(q)>=0)return q;try{const s=localStorage.getItem('oryvia-locale');if(ORDER.indexOf(s)>=0)return s}catch(e){}const n=navigator.language||'en';if(/^zh-(TW|HK|MO|Hant)/i.test(n))return 'zh-Hant';if(/^zh/i.test(n))return 'zh-Hans';const base=n.split('-')[0].toLowerCase();if(base==='eu')return 'eu-BI';return ORDER.indexOf(base)>=0?base:'en'}
+const LANG=language();const at=k=>{const i=ORDER.indexOf(LANG);return COPY[k][i<0?2:i]};
+document.documentElement.lang=LANG;
+const root=document.getElementById('oryviaOpening');
+
+
+// The window name carries the hand-over: the workspace page loaded next in this window shows this same last frame.
+try{window.name='oryvia-opening:'+Date.now()}catch(e){}
+let step='service',ready=false,final=false;
+const status=document.getElementById('oryviaStatus');
+const show=()=>{if(!ready){status.textContent=at(step);status.hidden=false}};
+const finish=()=>{if(final)return;final=true;root.classList.add('is-final')};
+// A click, Enter or Escape goes straight to the last frame. Reduced motion shows the last frame at once.
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();
+document.addEventListener('click',finish,true);
+addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape')finish()},true);
+// Only after 4 s without readiness does the status line appear: the current step, small, at the bottom edge.
+setTimeout(show,4000);
+window.oryviaOpening={
+ status(key){if(COPY[key]){step=key;if(!status.hidden)status.textContent=at(key)}},
+ ready(){ready=true;status.hidden=true;root.classList.add('intro-exit')},
+ skip:finish
+};
+})();
+</script>
+</body>
+</html>

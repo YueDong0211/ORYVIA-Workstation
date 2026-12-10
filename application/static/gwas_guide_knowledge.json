@@ -1,0 +1,1656 @@
+{
+  "schema": "ORYVIA_GUIDE_1",
+  "verified_at": "2026-10-23",
+  "mode": "local_reference_index",
+  "sources": {
+    "plink_format": {
+      "title": "PLINK 2: association result fields",
+      "url": "https://www.cog-genomics.org/plink/2.0/formats#glm_linear"
+    },
+    "plink_assoc": {
+      "title": "PLINK 2: association analysis",
+      "url": "https://www.cog-genomics.org/plink/2.0/assoc"
+    },
+    "mash": {
+      "title": "mashr: introduction and posterior summaries",
+      "url": "https://stephenslab.github.io/mashr/articles/intro_mash.html"
+    },
+    "ld": {
+      "title": "PLINK 2: phased and unphased LD",
+      "url": "https://www.cog-genomics.org/plink/2.0/ld"
+    },
+    "gff3": {
+      "title": "NCBI: GFF3 annotation format",
+      "url": "https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/file-formats/annotation-files/about-ncbi-gff3/"
+    },
+    "snp": {
+      "title": "NHGRI: Single Nucleotide Polymorphisms",
+      "url": "https://www.genome.gov/genetics-glossary/Single-Nucleotide-Polymorphisms-SNPs"
+    },
+    "workstation": {
+      "title": "ORYVIA method catalogue: M07 priorities and M08 deletion sensitivity",
+      "url": "/api/exploration-catalog"
+    },
+    "bayesian_joint_ref_1": {
+      "title": "Bayesian interpolation",
+      "url": "https://authors.library.caltech.edu/records/r7qgh-q6g10"
+    },
+    "bayesian_joint_ref_2": {
+      "title": "Genome-wide regression and prediction with the BGLR statistical package",
+      "url": "https://doi.org/10.1534/genetics.114.164442"
+    },
+    "bayesian_joint_ref_3": {
+      "title": "Bayesian Data Analysis, third edition, Chapter 14",
+      "url": "https://sites.stat.columbia.edu/gelman/book/"
+    },
+    "bayesian_sparse_ref_1": {
+      "title": "Wang et al. (2020). A simple new approach to variable selection in regression, with application to genetic fine mapping",
+      "url": "https://doi.org/10.1111/rssb.12388"
+    },
+    "bayesian_sparse_ref_2": {
+      "title": "SuSiE official reference and source",
+      "url": "https://stephenslab.github.io/susieR/reference/susie.html"
+    },
+    "bayesian_sparse_ref_3": {
+      "title": "susieR 0.14.2 source archive",
+      "url": "https://cran.r-project.org/src/contrib/susieR_0.14.2.tar.gz"
+    },
+    "bayesian_causal_forest_ref_1": {
+      "title": "Hahn, Murray and Carvalho (2020). Bayesian Regression Tree Models for Causal Inference: Regularization, Confounding, and Heterogeneous Effects",
+      "url": "https://doi.org/10.1214/19-BA1195"
+    },
+    "bayesian_causal_forest_ref_2": {
+      "title": "Official bcf package reference, version 2.0.2",
+      "url": "https://cran.r-project.org/web/packages/bcf/bcf.pdf"
+    },
+    "bayesian_causal_forest_ref_3": {
+      "title": "Vehtari et al. (2021). Rank-normalization, folding, and localization: An improved R-hat for assessing convergence of MCMC",
+      "url": "https://doi.org/10.1214/20-BA1221"
+    },
+    "bayesian_causal_forest_ref_4": {
+      "title": "Hernán and Robins (2020). Causal Inference: What If",
+      "url": "https://miguelhernan.org/whatifbook"
+    },
+    "bayesian_phylogeny_ref_1": {
+      "title": "Phylogenies and the Comparative Method",
+      "url": "https://www.journals.uchicago.edu/doi/10.1086/284325"
+    },
+    "bayesian_selection_ref_1": {
+      "title": "Estimation of 2Nes From Temporal Allele Frequency Data",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2390626/"
+    },
+    "bayesian_selection_ref_2": {
+      "title": "Estimating selection coefficients in spatially structured populations from time series data of allele frequencies",
+      "url": "https://doi.org/10.1534/genetics.112.147611"
+    },
+    "bayesian_selection_ref_3": {
+      "title": "The Effects of Population Size Histories on Estimates of Selection Coefficients from Time-Series Genetic Data",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5062326/"
+    },
+    "conditional_joint_ref_1": {
+      "title": "Wang et al. (2026). Multiancestry conditional and joint analysis applied to GWAS summary statistics",
+      "url": "https://doi.org/10.1038/s41588-026-02799-1"
+    },
+    "conditional_joint_ref_2": {
+      "title": "Wang et al. supplementary methods and notes",
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41588-026-02799-1/MediaObjects/41588_2026_2799_MOESM1_ESM.pdf"
+    },
+    "conditional_joint_ref_3": {
+      "title": "Official Manc-COJO software and input documentation",
+      "url": "https://light156.github.io/multi-ancestry-COJO-docs/"
+    },
+    "conditional_joint_ref_4": {
+      "title": "Schwarz (1978). Estimating the Dimension of a Model",
+      "url": "https://doi.org/10.1214/aos/1176344136"
+    },
+    "conditional_joint_ref_5": {
+      "title": "Kang et al. (2010). Variance component model to account for sample structure in genome-wide association studies",
+      "url": "https://doi.org/10.1038/ng.548"
+    },
+    "oryvia_bayesian_extensions": {
+      "title": "ORYVIA: Bayesian extensions, input contracts and interpretation limits",
+      "url": "/api/exploration-catalog"
+    },
+    "gxe_mixed_ref_1": {
+      "title": "Patterson HD, Thompson R (1971). Recovery of inter-block information when block sizes are unequal. Biometrika 58:545–554.",
+      "url": "https://doi.org/10.1093/biomet/58.3.545"
+    },
+    "gxe_mixed_ref_2": {
+      "title": "Kang HM et al. (2010). Variance component model to account for sample structure in genome-wide association studies. Nature Genetics 42:348–354.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3092069/"
+    },
+    "gxe_mixed_ref_3": {
+      "title": "Korte A et al. (2012). A mixed-model approach for genome-wide association studies of correlated traits in structured populations. Nature Genetics 44:1066–1071.",
+      "url": "https://doi.org/10.1038/ng.2376"
+    },
+    "gxe_mixed_ref_4": {
+      "title": "Moore R et al. (2019). A linear mixed-model approach to study multivariate gene–environment interactions. Nature Genetics 51:180–186.",
+      "url": "https://doi.org/10.1038/s41588-018-0271-0"
+    },
+    "gxe_mixed_ref_5": {
+      "title": "SciPy: bound-constrained L-BFGS-B minimization.",
+      "url": "https://docs.scipy.org/doc/scipy/reference/optimize.minimize-lbfgsb.html"
+    },
+    "generalized_kinship_ref_1": {
+      "title": "Hadfield (2010). MCMC Methods for Multi-Response Generalized Linear Mixed Models: The MCMCglmm R Package",
+      "url": "https://doi.org/10.18637/jss.v033.i02"
+    },
+    "generalized_kinship_ref_2": {
+      "title": "MCMCglmm 2.36 reference manual: threshold, Poisson, ginverse and parameter-expanded priors",
+      "url": "https://cran.r-project.org/web/packages/MCMCglmm/MCMCglmm.pdf"
+    },
+    "generalized_kinship_ref_3": {
+      "title": "Vehtari et al. (2021). Rank-Normalization, Folding, and Localization: An Improved R-hat for Assessing Convergence of MCMC",
+      "url": "https://doi.org/10.1214/20-BA1221"
+    },
+    "generalized_kinship_ref_4": {
+      "title": "posterior package: MCMC summaries and Monte Carlo standard errors",
+      "url": "https://mc-stan.org/posterior/reference/summarise_draws.html"
+    },
+    "variant_set_ref_1": {
+      "title": "Wu et al. (2011). Rare-variant association testing for sequencing data with the sequence kernel association test.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21737059/"
+    },
+    "variant_set_ref_2": {
+      "title": "Lee, Wu and Lin (2012). Optimal tests for rare variant effects in sequencing association studies.",
+      "url": "https://doi.org/10.1093/biostatistics/kxs014"
+    },
+    "variant_set_ref_3": {
+      "title": "SKAT package reference manual",
+      "url": "https://cran.r-project.org/web/packages/SKAT/SKAT.pdf"
+    },
+    "variant_set_ref_4": {
+      "title": "Imhof (1961). Computing the distribution of quadratic forms in normal variables.",
+      "url": "https://doi.org/10.1093/biomet/48.3-4.419"
+    },
+    "variant_set_ref_5": {
+      "title": "SciPy QUADPACK integration reference",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html"
+    },
+    "variant_set_ref_6": {
+      "title": "Holm (1979). A simple sequentially rejective multiple test procedure.",
+      "url": "https://www.jstor.org/stable/4615733"
+    },
+    "multitrait_set_ref_1": {
+      "title": "Dutta et al. (2019). Multi-SKAT: General framework to test for rare-variant association with multiple phenotypes.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30298564/"
+    },
+    "multitrait_set_ref_2": {
+      "title": "Maity, Sullivan and Tzeng (2012). Multivariate phenotype association analysis by marker-set kernel machine regression.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22899176/"
+    },
+    "multitrait_set_ref_3": {
+      "title": "Phipson and Smyth (2010). Permutation P-values should never be zero.",
+      "url": "https://doi.org/10.2202/1544-6115.1585"
+    },
+    "multitrait_set_ref_4": {
+      "title": "Holm (1979). A simple sequentially rejective multiple test procedure.",
+      "url": "https://www.jstor.org/stable/4615733"
+    },
+    "bayesian_horseshoe_ref_1": {
+      "title": "Carvalho, Polson and Scott (2010). The horseshoe estimator for sparse signals",
+      "url": "https://doi.org/10.1093/biomet/asq017"
+    },
+    "bayesian_horseshoe_ref_2": {
+      "title": "Bhattacharya, Chakraborty and Mallick (2016). Fast sampling with Gaussian scale mixture priors in high-dimensional regression",
+      "url": "https://doi.org/10.1093/biomet/asw042"
+    },
+    "bayesian_horseshoe_ref_3": {
+      "title": "horseshoe 0.2.0 archived source",
+      "url": "https://cran.r-project.org/src/contrib/Archive/horseshoe/horseshoe_0.2.0.tar.gz"
+    },
+    "bayesian_horseshoe_ref_4": {
+      "title": "horseshoe native model, scale-prior options and sampler implementation",
+      "url": "https://raw.githubusercontent.com/cran/horseshoe/master/R/horseshoe.R"
+    },
+    "bayesian_horseshoe_ref_5": {
+      "title": "Vehtari et al. (2021). Rank-Normalization, Folding, and Localization: An Improved R-hat for Assessing Convergence of MCMC",
+      "url": "https://doi.org/10.1214/20-BA1221"
+    },
+    "sparse_calibration_ref_1": {
+      "title": "Morris TP, White IR, Crowther MJ (2019). Using simulation studies to evaluate statistical methods. Statistics in Medicine 38:2074–2102.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6492164/"
+    },
+    "sparse_calibration_ref_2": {
+      "title": "Clopper CJ, Pearson ES (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. Biometrika 26:404–413.",
+      "url": "https://doi.org/10.1093/biomet/26.4.404"
+    },
+    "sparse_calibration_ref_3": {
+      "title": "Hoerl AE, Kennard RW (1970). Ridge Regression: Biased Estimation for Nonorthogonal Problems. Technometrics 12:55–67.",
+      "url": "https://doi.org/10.1080/00401706.1970.10488634"
+    },
+    "sparse_calibration_ref_4": {
+      "title": "Carvalho CM, Polson NG, Scott JG (2010). The horseshoe estimator for sparse signals. Biometrika 97:465–480.",
+      "url": "https://doi.org/10.1093/biomet/asq017"
+    },
+    "sparse_calibration_ref_5": {
+      "title": "SciPy: Student t distribution.",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.t.html"
+    },
+    "pipeline_validation_ref_1": {
+      "title": "Varma S, Simon R (2006). Bias in error estimation when using cross-validation for model selection. BMC Bioinformatics 7:91.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1397873/"
+    },
+    "pipeline_validation_ref_2": {
+      "title": "Roberts DR et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography 40:913–929.",
+      "url": "https://doi.org/10.1111/ecog.02881"
+    },
+    "pipeline_validation_ref_3": {
+      "title": "Kang HM et al. (2010). Variance component model to account for sample structure in genome-wide association studies. Nature Genetics 42:348–354.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3092069/"
+    },
+    "pipeline_validation_ref_4": {
+      "title": "Stephens M (2017). False discovery rates: a new deal. Biostatistics 18:275–294.",
+      "url": "https://doi.org/10.1093/biostatistics/kxw041"
+    },
+    "pipeline_validation_ref_5": {
+      "title": "Hoerl AE, Kennard RW (1970). Ridge Regression: Biased Estimation for Nonorthogonal Problems. Technometrics 12:55–67.",
+      "url": "https://doi.org/10.1080/00401706.1970.10488634"
+    },
+    "regulatory_network_ref_1": {
+      "title": "Li Y, Craig BA, Bhadra A. The Graphical Horseshoe Estimator for Inverse Covariance Matrices (2019). Journal of Computational and Graphical Statistics.",
+      "url": "https://doi.org/10.1080/10618600.2019.1575744"
+    },
+    "regulatory_network_ref_2": {
+      "title": "GHS 0.1: Graphical Horseshoe MCMC Sampler",
+      "url": "https://cran.r-project.org/package=GHS"
+    },
+    "regulatory_network_ref_3": {
+      "title": "Vehtari et al. (2021). Rank-Normalization, Folding, and Localization: An Improved R-hat for Assessing Convergence of MCMC.",
+      "url": "https://doi.org/10.1214/20-BA1221"
+    },
+    "carrier_comparison_ref_1": {
+      "title": "Cordell HJ (2002). Epistasis: what it means, what it doesn't mean, and statistical methods to detect it in humans. Human Molecular Genetics 11:2463–2468.",
+      "url": "https://doi.org/10.1093/hmg/11.20.2463"
+    },
+    "carrier_comparison_ref_2": {
+      "title": "Vargha A, Delaney HD (2000). A Critique and Improvement of the CL Common Language Effect Size Statistics of McGraw and Wong. Journal of Educational and Behavioral Statistics 25:101–132.",
+      "url": "https://doi.org/10.3102/10769986025002101"
+    },
+    "carrier_comparison_ref_3": {
+      "title": "Cliff N (1993). Dominance statistics: ordinal analyses to answer ordinal questions. Psychological Bulletin 114:494–509.",
+      "url": "https://doi.org/10.1037/0033-2909.114.3.494"
+    },
+    "carrier_comparison_ref_4": {
+      "title": "Kang HM et al. (2010). Variance component model to account for sample structure in genome-wide association studies. Nature Genetics 42:348–354.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3092069/"
+    },
+    "carrier_comparison_ref_5": {
+      "title": "SciPy: Mann–Whitney U statistic.",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html"
+    },
+    "carrier_comparison_ref_6": {
+      "title": "Efron B (1979). Bootstrap methods: another look at the jackknife. Annals of Statistics 7:1–26.",
+      "url": "https://doi.org/10.1214/aos/1176344552"
+    },
+    "oryvia_complete_methods_20261022": {
+      "title": "ORYVIA: connected extended methods, original inputs and parameter origins",
+      "url": "https://github.com/YueDong0211/ORYVIA/blob/main/docs/complete_methods_20261022.md",
+      "local_documents": [
+        "docs/complete_methods_20261022.md",
+        "docs/complete_methods_20261022.zh-CN.md",
+        "historical_methods_catalog.json"
+      ]
+    },
+    "robust_loss_ref_1": {
+      "title": "Huber PJ (1964). Robust Estimation of a Location Parameter. Annals of Mathematical Statistics 35:73–101.",
+      "url": "https://doi.org/10.1214/aoms/1177703732"
+    },
+    "robust_loss_ref_2": {
+      "title": "Huber PJ (1973). Robust Regression: Asymptotics, Conjectures and Monte Carlo. Annals of Statistics 1:799–821.",
+      "url": "https://doi.org/10.1214/aos/1176342503"
+    },
+    "robust_loss_ref_3": {
+      "title": "Lange KL, Little RJA, Taylor JMG (1989). Robust Statistical Modeling Using the t Distribution. Journal of the American Statistical Association 84:881–896.",
+      "url": "https://doi.org/10.1080/01621459.1989.10478852"
+    },
+    "robust_loss_ref_4": {
+      "title": "Sun Q, Zhou WX, Fan J (2020). Adaptive Huber Regression. Journal of the American Statistical Association 115:254–265.",
+      "url": "https://doi.org/10.1080/01621459.2018.1543124"
+    },
+    "robust_loss_ref_5": {
+      "title": "statsmodels: HuberT norm.",
+      "url": "https://www.statsmodels.org/stable/generated/statsmodels.robust.norms.HuberT.html"
+    },
+    "robust_loss_ref_6": {
+      "title": "statsmodels: OLSInfluence.",
+      "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.outliers_influence.OLSInfluence.html"
+    },
+    "robust_loss_guide": {
+      "title": "ORYVIA: Robust loss and material influence",
+      "url": "https://github.com/YueDong0211/ORYVIA/blob/main/docs/ROBUST_LOSS.md"
+    },
+    "distribution_shift_ref_1": {
+      "title": "Austin (2009). Balance diagnostics for comparing the distribution of baseline covariates between treatment groups in propensity-score matched samples. Statistics in Medicine 28:3083–3107.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3472075/"
+    },
+    "distribution_shift_ref_2": {
+      "title": "Gretton et al. (2012). A Kernel Two-Sample Test. Journal of Machine Learning Research 13:723–773.",
+      "url": "https://jmlr.org/papers/v13/gretton12a.html"
+    },
+    "distribution_shift_ref_3": {
+      "title": "Phipson and Smyth (2010). Permutation P-values should never be zero. Statistical Applications in Genetics and Molecular Biology 9:Article 39.",
+      "url": "https://doi.org/10.2202/1544-6115.1585"
+    },
+    "distribution_shift_ref_4": {
+      "title": "Winkler et al. (2014). Permutation inference for the general linear model. NeuroImage 92:381–397.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4010955/"
+    },
+    "distribution_shift_guide": {
+      "title": "ORYVIA: Cohort distribution shift",
+      "url": "https://github.com/YueDong0211/ORYVIA/blob/main/docs/SHIFT_DIFFUSION.md"
+    },
+    "diffusion_validation_ref_1": {
+      "title": "Kondor and Lafferty (2002). Diffusion Kernels on Graphs and Other Discrete Input Spaces. ICML.",
+      "url": "https://people.cs.uchicago.edu/~risi/papers/diffusion.html"
+    },
+    "diffusion_validation_ref_2": {
+      "title": "Smola and Kondor (2003). Kernels and Regularization on Graphs. Learning Theory and Kernel Machines, pp. 144–158.",
+      "url": "https://doi.org/10.1007/978-3-540-45167-9_12"
+    },
+    "diffusion_validation_ref_3": {
+      "title": "Coifman and Lafon (2006). Diffusion maps. Applied and Computational Harmonic Analysis 21:5–30.",
+      "url": "https://doi.org/10.1016/j.acha.2006.04.006"
+    },
+    "diffusion_validation_ref_4": {
+      "title": "Varma and Simon (2006). Bias in error estimation when using cross-validation for model selection. BMC Bioinformatics 7:91.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1397873/"
+    },
+    "diffusion_validation_ref_5": {
+      "title": "Andrews and Hemberg (2018; version 2, 2019). False signals induced by single-cell imputation. F1000Research 7:1740.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6415334/"
+    },
+    "diffusion_validation_guide": {
+      "title": "ORYVIA: Held-out graph diffusion validation",
+      "url": "https://github.com/YueDong0211/ORYVIA/blob/main/docs/SHIFT_DIFFUSION.md"
+    }
+  },
+  "cards": [
+    {
+      "id": "effect",
+      "aliases": [
+        "p",
+        "p-value",
+        "p值",
+        "显著",
+        "顯著",
+        "beta",
+        "β",
+        "se",
+        "effect",
+        "effet",
+        "efecto",
+        "efektu",
+        "efecte",
+        "效应",
+        "效應",
+        "standard error",
+        "标准误"
+      ],
+      "view": "gwas",
+      "references": [
+        "plink_format",
+        "plink_assoc"
+      ],
+      "formula": "beta_hat ; SE(beta_hat) ; P",
+      "title": {
+        "zh-Hans": "效应、标准误与 P 值",
+        "en": "Effect, standard error and P value",
+        "fr": "Effet, erreur-type et valeur P",
+        "es": "Efecto, error estándar y valor P",
+        "eu-BI": "Efektua, errore estandarra eta P balioa",
+        "ca": "Efecte, error estàndard i valor P",
+        "zh-Hant": "效應、標準誤與 P 值"
+      },
+      "text": {
+        "zh-Hans": "β 描述模型中的关联幅度，SE 描述估计精度，P 值针对指定零假设。比较效应前核对表型单位、效应等位基因和检验类型。",
+        "en": "Beta describes the modelled association; SE describes estimation precision. P refers to a specified null test. Compare effects only after checking trait units, effect alleles and test types.",
+        "fr": "Bêta décrit l’association modélisée ; SE, sa précision. P concerne une hypothèse nulle précise. Vérifiez les unités, les allèles d’effet et le type de test avant comparaison.",
+        "es": "Beta describe la asociación del modelo; SE, su precisión. P corresponde a una hipótesis nula concreta. Compruebe unidades, alelos de efecto y tipos de prueba antes de comparar.",
+        "eu-BI": "Betak modeloko asoziazinoa adierazten dau; SEk, estimazinoaren zehaztasuna. P hipotesi nulu jakin bati jagoko. Egiaztatu unitateak, efektu-aleloak eta proba motak alderatu aurretik.",
+        "ca": "Beta descriu l’associació del model; SE, la precisió. P correspon a una hipòtesi nul·la concreta. Comproveu unitats, al·lels d’efecte i tipus de prova abans de comparar.",
+        "zh-Hant": "β 描述模型中的關聯幅度，SE 描述估計精度，P 值針對指定零假設。比較效應前覈對表型單位、效應等位基因和檢驗類型。"
+      }
+    },
+    {
+      "id": "posterior",
+      "aliases": [
+        "bayes",
+        "bayesian",
+        "贝叶斯",
+        "貝葉斯",
+        "恢复",
+        "恢復",
+        "shrinkage",
+        "收缩",
+        "收縮",
+        "mash",
+        "lfsr",
+        "posterior",
+        "后验",
+        "後驗",
+        "a posteriori",
+        "bayesiar"
+      ],
+      "view": "results",
+      "references": [
+        "mash"
+      ],
+      "formula": "E[B | data] ; Pr(s B <= delta | data)",
+      "title": {
+        "zh-Hans": "后验效应与目标风险",
+        "en": "Posterior effect and target risk",
+        "fr": "Effet a posteriori et risque cible",
+        "es": "Efecto posterior y riesgo objetivo",
+        "eu-BI": "A posteriori efektua eta helburu-arriskua",
+        "ca": "Efecte posterior i risc objectiu",
+        "zh-Hant": "後驗效應與目標風險"
+      },
+      "text": {
+        "zh-Hans": "mash 根据效应和标准误学习共享结构。后验均值、区间及未达目标概率共同描述估计；收缩并不提供可直接观测的“真实效应”。",
+        "en": "mash learns shared structure from effects and standard errors. Posterior means, intervals and target-failure probabilities describe the estimate; shrinkage does not make the true effect directly observable.",
+        "fr": "mash apprend une structure partagée à partir des effets et erreurs-types. Moyennes, intervalles et probabilités d’échec décrivent l’estimation ; le retrait ne rend pas l’effet vrai observable.",
+        "es": "mash aprende estructura compartida de efectos y errores estándar. Medias, intervalos y probabilidades de incumplimiento describen la estimación; la contracción no hace observable el efecto verdadero.",
+        "eu-BI": "mash-ek egitura partekatua ikasten dau efektuetatik eta errore estandarretatik. Batez bestekoek, tarteek eta helburua ez betetzeko probabilitateek estimazinoa deskribatzen dabe; uzkurdureak ez dau benetako efektua zuzenean behagarri egiten.",
+        "ca": "mash aprèn estructura compartida dels efectes i errors estàndard. Mitjanes, intervals i probabilitats d’incompliment descriuen l’estimació; la contracció no fa observable l’efecte vertader.",
+        "zh-Hant": "mash 根據效應和標準誤學習共享結構。後驗均值、區間及未達目標概率共同描述估計；收縮並不提供可直接觀測的“真實效應”。"
+      }
+    },
+    {
+      "id": "haplotype",
+      "aliases": [
+        "hap",
+        "haplotype",
+        "snp",
+        "pattern",
+        "单倍型",
+        "單倍型",
+        "模式",
+        "haplotipo",
+        "haplotype",
+        "haplotip"
+      ],
+      "view": "data",
+      "references": [
+        "snp",
+        "ld"
+      ],
+      "formula": "SNP | haplotype | observed carrier pattern",
+      "title": {
+        "zh-Hans": "SNP、单倍型与 Pattern",
+        "en": "SNP, haplotype and Pattern",
+        "fr": "SNP, haplotype et Pattern",
+        "es": "SNP, haplotipo y Pattern",
+        "eu-BI": "SNP, haplotipoa eta Pattern",
+        "ca": "SNP, haplotip i Pattern",
+        "zh-Hant": "SNP、單倍型與 Pattern"
+      },
+      "text": {
+        "zh-Hans": "SNP 是单碱基变异；单倍型描述同一染色体上的等位基因组合。本站 Pattern 合并完全相同的观测携带列；该合并不能区分共同携带的候选。",
+        "en": "A SNP is a single-base variant; a haplotype describes alleles on one chromosome. Here, Pattern groups identical observed carrier columns; those observations cannot distinguish the co-carried candidates.",
+        "fr": "Un SNP est un variant d’une base ; un haplotype décrit des allèles sur un chromosome. Ici, Pattern regroupe les colonnes de portage identiques, sans distinguer les candidats coportés.",
+        "es": "Un SNP es una variante de una base; un haplotipo describe alelos en un cromosoma. Aquí, Pattern agrupa columnas de portadores idénticas, sin distinguir candidatos transportados conjuntamente.",
+        "eu-BI": "SNP bat base bakarreko aldaerea da; haplotipoak kromosoma bereko aleloak deskribatzen dauz. Hemen, Pattern-ek eroale-zutabe bardinak biltzen dauz; behaketa horreek ezin dabez batera eroandako hautagaiak bereizi.",
+        "ca": "Un SNP és una variant d’una base; un haplotip descriu al·lels en un cromosoma. Aquí, Pattern agrupa columnes de portadors idèntiques, sense distingir candidats transportats conjuntament.",
+        "zh-Hant": "SNP 是單鹼基變異；單倍型描述同一染色體上的等位基因組合。本站 Pattern 合併完全相同的觀測攜帶列；該合並不能區分共同攜帶的候選。"
+      }
+    },
+    {
+      "id": "ld",
+      "aliases": [
+        "ld",
+        "r2",
+        "r²",
+        "连锁",
+        "連鎖",
+        "linkage",
+        "disequilibrium",
+        "desequilibrio",
+        "déséquilibre",
+        "desoreka",
+        "desequilibri",
+        "causal",
+        "因果"
+      ],
+      "view": "genomic",
+      "references": [
+        "ld"
+      ],
+      "formula": "r_dosage^2 = cor(g1, g2)^2",
+      "title": {
+        "zh-Hans": "LD 与候选区间",
+        "en": "LD and candidate intervals",
+        "fr": "LD et intervalles candidats",
+        "es": "LD e intervalos candidatos",
+        "eu-BI": "LD eta hautagai-tarteak",
+        "ca": "LD i intervals candidats",
+        "zh-Hant": "LD 與候選區間"
+      },
+      "text": {
+        "zh-Hans": "未定相剂量相关 r² 描述同批材料中两个位点的共变。它与基于单倍型频率的定相 LD 不同。关联及 LD 可定位候选区域，不能单独确认因果基因。",
+        "en": "Unphased dosage r² describes covariation between two loci in matched samples. It differs from haplotype-frequency LD. Association and LD localise candidate regions; neither alone identifies a causal gene.",
+        "fr": "Le r² de dosage non phasé décrit la covariation entre loci dans les mêmes échantillons. Il diffère du LD haplotypique. Association et LD localisent des régions, sans établir seuls un gène causal.",
+        "es": "El r² de dosis no faseadas describe covariación entre loci en muestras coincidentes. Difiere del LD haplotípico. Asociación y LD localizan regiones, sin identificar por sí solos un gen causal.",
+        "eu-BI": "Fase bako dosien r²-k lagin beretako bi locusen kobariazinoa deskribatzen dau. Haplotipo-maiztasunetako LDtik desbardina da. Asoziazinoak eta LDk hautagai-eremuak kokatzen dabez; ez dabe, berez, gene kausala zehazten.",
+        "ca": "El r² de dosis no fasejades descriu covariació entre loci en mostres coincidents. Difereix del LD haplotípic. Associació i LD localitzen regions, sense identificar per si sols un gen causal.",
+        "zh-Hant": "未定相劑量相關 r² 描述同批材料中兩個位點的共變。它與基於單倍型頻率的定相 LD 不同。關聯及 LD 可定位候選區域，不能單獨確認因果基因。"
+      }
+    },
+    {
+      "id": "annotation",
+      "aliases": [
+        "ncbi",
+        "gff",
+        "gff3",
+        "assembly",
+        "annotation",
+        "基因",
+        "注释",
+        "註釋",
+        "组装",
+        "組裝",
+        "bed",
+        "gene",
+        "anotación",
+        "anotazino",
+        "anotació"
+      ],
+      "view": "genomic",
+      "references": [
+        "gff3"
+      ],
+      "formula": "GFF3: 1-based closed [start, end]",
+      "title": {
+        "zh-Hans": "组装版本与基因注释",
+        "en": "Assembly and gene annotation",
+        "fr": "Assemblage et annotation génique",
+        "es": "Ensamblaje y anotación génica",
+        "eu-BI": "Mihiztadura eta gene-anotazinoa",
+        "ca": "Assemblatge i anotació gènica",
+        "zh-Hant": "組裝版本與基因註釋"
+      },
+      "text": {
+        "zh-Hans": "位点和注释须使用同一组装版本及对应序列名称。NCBI GFF3 坐标从 1 开始且包含两端；区间重叠表列出候选基因，并保留来源和坐标。",
+        "en": "Variants and annotations must share the assembly and matched sequence identifiers. NCBI GFF3 uses one-based inclusive coordinates. Interval overlaps list candidate genes with source and coordinate records.",
+        "fr": "Variants et annotations doivent partager l’assemblage et les identifiants de séquence. NCBI GFF3 utilise des coordonnées inclusives à partir de 1. Les chevauchements listent les gènes candidats avec leurs sources.",
+        "es": "Variantes y anotaciones deben compartir ensamblaje e identificadores de secuencia. NCBI GFF3 usa coordenadas inclusivas desde 1. Los solapamientos enumeran genes candidatos con sus fuentes y coordenadas.",
+        "eu-BI": "Aldaerek eta anotazinoek mihiztadura eta sekuentzia-identifikatzaile bateragarriak behar dabez. NCBI GFF3-k 1etik hasitako koordenatu inklusiboak darabilz. Gainjartzeek hautagai-geneak zerrendatzen dabez, iturria eta koordenatuakaz.",
+        "ca": "Variants i anotacions han de compartir assemblatge i identificadors de seqüència. NCBI GFF3 usa coordenades inclusives des d’1. Els solapaments enumeren gens candidats amb les fonts i coordenades.",
+        "zh-Hant": "位點和註釋須使用同一組裝版本及對應序列名稱。NCBI GFF3 座標從 1 開始且包含兩端；區間重疊表列出候選基因，並保留來源和座標。"
+      }
+    },
+    {
+      "id": "input",
+      "aliases": [
+        "matrix",
+        "矩阵",
+        "矩陣",
+        "input",
+        "输入",
+        "輸入",
+        "sample",
+        "样本",
+        "樣本",
+        "kinship",
+        "协变量",
+        "協變量",
+        "rMVP",
+        "GEMMA",
+        "PLINK",
+        "matrice",
+        "matriz",
+        "matrize",
+        "matriu"
+      ],
+      "view": "data",
+      "references": [
+        "plink_assoc",
+        "plink_format"
+      ],
+      "formula": "samples x traits ; samples x genetic features",
+      "title": {
+        "zh-Hans": "输入矩阵还是已有结果",
+        "en": "Matrices or existing results",
+        "fr": "Matrices ou résultats existants",
+        "es": "Matrices o resultados existentes",
+        "eu-BI": "Matrizeak edo lehengo emaitzak",
+        "ca": "Matrius o resultats existents",
+        "zh-Hant": "輸入矩陣還是已有結果"
+      },
+      "text": {
+        "zh-Hans": "样本矩阵用于本地关联分析：先按材料编号对齐表型、遗传特征及协变量。已有 GWAS 表从结果接入页导入，并保留原模型、效应等位基因、效应和标准误。",
+        "en": "Sample matrices support local association analysis: align traits, genetic features and covariates by sample ID. Import existing GWAS tables separately, retaining the original model, effect allele, effect and SE.",
+        "fr": "Les matrices servent à l’analyse locale : alignez caractères, variables génétiques et covariables par échantillon. Importez séparément les résultats GWAS, en conservant modèle, allèle d’effet, effet et SE.",
+        "es": "Las matrices permiten análisis local: alinee rasgos, variables genéticas y covariables por muestra. Importe resultados GWAS por separado y conserve modelo, alelo de efecto, efecto y SE.",
+        "eu-BI": "Lagin-matrizeek tokiko asoziazino-analisia ahalbidetzen dabe: lerrokatu ezaugarriak, aldagai genetikoak eta kobariableak lagin-IDaren arabera. GWAS emaitzak aparte inportatu, jatorrizko eredua, efektu-aleloa, efektua eta SE gordez.",
+        "ca": "Les matrius permeten anàlisi local: alineeu trets, variables genètiques i covariables per mostra. Importeu resultats GWAS separadament i conserveu model, al·lel d’efecte, efecte i SE.",
+        "zh-Hant": "樣本矩陣用於本地關聯分析：先按材料編號對齊表型、遺傳特徵及協變量。已有 GWAS 表從結果接入頁導入，並保留原模型、效應等位基因、效應和標準誤。"
+      }
+    },
+    {
+      "id": "ranking",
+      "aliases": [
+        "rank",
+        "ranking",
+        "排名",
+        "筛选",
+        "篩選",
+        "稳定",
+        "穩定",
+        "stability",
+        "priorité",
+        "prioridad",
+        "lehentasun",
+        "prioritat",
+        "候选",
+        "候選",
+        "candidate",
+        "candidate",
+        "candidato",
+        "hautagai",
+        "candidat"
+      ],
+      "view": "results",
+      "references": [
+        "workstation",
+        "mash"
+      ],
+      "formula": "effect | interval | target risk | sensitivity | sample support",
+      "title": {
+        "zh-Hans": "如何阅读候选排序",
+        "en": "Reading candidate priorities",
+        "fr": "Lire les priorités des candidats",
+        "es": "Interpretar las prioridades",
+        "eu-BI": "Hautagaien lehentasunak interpretatzea",
+        "ca": "Interpretar les prioritats",
+        "zh-Hant": "如何閱讀候選排序"
+      },
+      "text": {
+        "zh-Hans": "在同一表型与效应尺度内比较候选，合读后验效应、区间、目标风险、材料支持和删除敏感性。排序描述当前选择准则；各项指标保留独立列，便于复核。",
+        "en": "Compare candidates within the same trait and effect scale. Read posterior effects, intervals, target risk, sample support and deletion sensitivity together. Priority reflects the selection rule; keep each metric visible for review.",
+        "fr": "Comparez les candidats sur un même caractère et une même échelle. Lisez ensemble effets, intervalles, risque cible, support et sensibilité aux retraits. La priorité traduit la règle choisie ; conservez chaque indicateur.",
+        "es": "Compare candidatos en el mismo rasgo y escala. Lea conjuntamente efectos, intervalos, riesgo objetivo, respaldo y sensibilidad a exclusiones. La prioridad refleja la regla seleccionada; conserve cada indicador.",
+        "eu-BI": "Alderatu hautagaiak ezaugarri eta efektu-eskala berean. Irakurri batera efektuak, tarteak, helburu-arriskua, lagin-euskarria eta kentze-sentikortasuna. Lehentasunak aukeraketa-araua islatzen dau; adierazle bakotxa ikusgai mantendu.",
+        "ca": "Compareu candidats en el mateix tret i escala. Llegiu conjuntament efectes, intervals, risc objectiu, suport i sensibilitat a exclusions. La prioritat reflecteix la regla escollida; conserveu cada indicador.",
+        "zh-Hant": "在同一表型與效應尺度內比較候選，合讀後驗效應、區間、目標風險、材料支持和刪除敏感性。排序描述當前選擇準則；各項指標保留獨立列，便於複覈。"
+      }
+    },
+    {
+      "id": "direction",
+      "aliases": [
+        "direction",
+        "higher",
+        "lower",
+        "none",
+        "方向",
+        "有利",
+        "性状",
+        "性狀",
+        "trait",
+        "height",
+        "flowering",
+        "yield",
+        "株高",
+        "开花",
+        "開花",
+        "产量",
+        "產量",
+        "sens",
+        "dirección",
+        "norabide",
+        "direcció"
+      ],
+      "view": "workflow",
+      "references": [
+        "plink_format"
+      ],
+      "formula": "s = +1 (higher), -1 (lower) ; benefit = s * effect",
+      "title": {
+        "zh-Hans": "效应方向与研究目标",
+        "en": "Effect direction and study goal",
+        "fr": "Sens de l’effet et objectif",
+        "es": "Dirección del efecto y objetivo",
+        "eu-BI": "Efektuaren norabidea eta helburua",
+        "ca": "Direcció de l’efecte i objectiu",
+        "zh-Hant": "效應方向與研究目標"
+      },
+      "text": {
+        "zh-Hans": "按性状指定希望升高、降低或暂不指定方向。效应符号首先由编码决定；只有结合研究目标才能称为有利。不同单位的性状不直接比较效应幅度。",
+        "en": "Specify higher, lower or no preferred direction for each trait. Coding determines the effect sign; the study goal determines whether it is favourable. Do not directly compare magnitudes across different trait units.",
+        "fr": "Choisissez hausse, baisse ou aucune direction préférée par caractère. Le codage détermine le signe ; l’objectif détermine son intérêt. Évitez les comparaisons directes entre unités différentes.",
+        "es": "Elija aumentar, disminuir o sin dirección preferida por rasgo. La codificación determina el signo; el objetivo, si es favorable. Evite comparar directamente magnitudes con unidades distintas.",
+        "eu-BI": "Aukeratu handitzea, txikitzea edo norabide hobetsirik ez ezaugarri bakotxerako. Kodeketak zeinua zehazten dau; helburuak, mesedegarria dan. Ez alderatu zuzenean unitate desbardinetako magnitudeak.",
+        "ca": "Trieu augmentar, disminuir o cap direcció preferida per tret. La codificació determina el signe; l’objectiu, si és favorable. Eviteu comparar directament magnituds amb unitats diferents.",
+        "zh-Hant": "按性狀指定希望升高、降低或暫不指定方向。效應符號首先由編碼決定；只有結合研究目標才能稱爲有利。不同單位的性狀不直接比較效應幅度。"
+      }
+    },
+    {
+      "id": "bayesian_joint",
+      "aliases": [
+        "bayesian_joint",
+        "Bayesian ridge",
+        "joint shrinkage",
+        "联合收缩",
+        "聯合收縮",
+        "dense marker effects",
+        "联合贝叶斯收缩效应",
+        "聯合貝葉斯收縮效應",
+        "Joint Bayesian shrinkage effects",
+        "Effets conjoints avec rétrécissement bayésien",
+        "Efectos conjuntos con contracción bayesiana",
+        "Baterako efektuak, uzkurdura bayestarragaz",
+        "Efectes conjunts amb contracció bayesiana"
+      ],
+      "view": "method-library",
+      "references": [
+        "bayesian_joint_ref_1",
+        "bayesian_joint_ref_2",
+        "bayesian_joint_ref_3",
+        "oryvia_bayesian_extensions"
+      ],
+      "formula": "y=C\\gamma+Zb+u+\\varepsilon,\\quad b\\mid\\sigma^2\\sim N(0,\\sigma^2\\lambda^{-1}I),\\quad u\\mid\\sigma^2\\sim N(0,\\sigma^2hK),\\quad\\varepsilon\\mid\\sigma^2\\sim N(0,\\sigma^2(1-h)I)",
+      "title": {
+        "zh-Hans": "联合贝叶斯收缩效应",
+        "zh-Hant": "聯合貝葉斯收縮效應",
+        "en": "Joint Bayesian shrinkage effects",
+        "fr": "Effets conjoints avec rétrécissement bayésien",
+        "es": "Efectos conjuntos con contracción bayesiana",
+        "eu-BI": "Baterako efektuak, uzkurdura bayestarragaz",
+        "ca": "Efectes conjunts amb contracció bayesiana"
+      },
+      "text": {
+        "zh-Hans": "在研究方法库选择“联合贝叶斯收缩效应”。模型同时估计候选的调整关联系数，以原单位报告。完全同列的候选共享组效应。默认 REML 选择 λ 和 h，后验区间条件于该选择。也可手动指定 ridge_lambda>0 和允许范围内的 h（可取 0），或在训练折内调参。有限先验模式对预先指定的 λ/h 节点积分。如需偏差界置信区间，须在观察当前表型前固定设计和调参，并给出标准化组效应向量的 L2 范数上界和噪声方差上界。程序据此计算每组的偏差与噪声界。加法与有界正态两种半宽使用相同的高斯误差假设，均不能与有限先验混合同时启用。",
+        "zh-Hant": "在研究方法庫選擇「聯合貝葉斯收縮效應」。模型同時估計候選的調整關聯係數，以原單位報告。完全相同的欄共享組效應。預設以 REML 選擇 λ 和 h，後驗區間以此選擇為條件。亦可手動指定 ridge_lambda>0 與允許範圍內的 h（可取 0），或在訓練折內調參。有限先驗模式對預先指定的 λ/h 節點積分。使用偏差界信賴區間時，須在觀察目前表現型前固定設計與調參，並提供標準化組效應向量的 L2 範數上界與雜訊變異數上界。程式據此計算各組的偏差及雜訊界。加法與有界常態兩種半寬使用相同的高斯誤差假設，均不能與有限先驗混合併用。",
+        "en": "Choose Joint Bayesian shrinkage effects in Research method library. The model estimates adjusted associations jointly in original units. Identical columns share a group effect. REML selects λ and h by default, and the posterior interval conditions on that choice. You can specify ridge_lambda>0 and an admissible h, including zero, or tune within training folds. Finite-prior mode integrates over declared λ/h nodes. For bias-aware confidence intervals, fix the design and tuning before inspecting the outcomes. Supply external upper bounds on the L2 norm of the standardized group coefficients and on the noise variance. The program computes the bias and noise bounds for each group. Both the additive and bounded-normal rules assume Gaussian errors and exclude finite-prior mixing.",
+        "fr": "Dans les méthodes, choisissez « Effets conjoints avec rétrécissement bayésien ». Le modèle estime ensemble les associations ajustées dans les unités d’origine. Des colonnes identiques partagent un effet de groupe. Par défaut, les intervalles a posteriori sont conditionnels aux λ et h choisis par REML. Vous pouvez fixer ridge_lambda>0 et une valeur admissible de h, y compris 0, ou régler le modèle dans les plis d’apprentissage. Le mode à loi a priori finie intègre les nœuds λ/h déclarés. Pour les intervalles de confiance tenant compte du biais, fixez le plan et les réglages avant d’examiner les phénotypes. Fournissez deux bornes externes : l’une sur la norme L2 des coefficients de groupe standardisés, l’autre sur la variance du bruit. Le logiciel calcule les bornes de biais et de bruit par groupe. Les règles additive et normale bornée supposent des erreurs gaussiennes et excluent le mélange de lois a priori.",
+        "es": "En Métodos, elija «Efectos conjuntos con contracción bayesiana». El modelo estima asociaciones ajustadas en las unidades originales; las columnas idénticas comparten un efecto de grupo. Por defecto, los intervalos posteriores están condicionados a los valores λ y h elegidos por REML. Puede fijar ridge_lambda>0 y un h admisible, incluido 0, o ajustar en los pliegues de entrenamiento. El modo de distribución a priori finita integra los nodos λ/h declarados. Para los intervalos de confianza con sesgo acotado, fije el diseño y los ajustes antes de examinar los fenotipos. Proporcione cotas externas para la norma L2 de los coeficientes de grupo estandarizados y para la varianza del ruido. El programa calcula las cotas de sesgo y ruido por grupo. Tanto la regla aditiva como la normal acotada suponen errores gaussianos y excluyen la mezcla de distribuciones a priori.",
+        "eu-BI": "Ikerketa-metodoetan, aukeratu «Baterako efektuak, uzkurdura bayestarragaz». Ereduak asoziazio doituak jatorrizko unidadeetan batera estimetan dauz; zutabe berdinek talde-efektu bat partekatzen dabe. REMLek λ eta h aukeratzen dauz lehenespenez, eta ondoko tarteak aukeraketa horren baldintzapean dagoz. Eskuz ezarri daitekez ridge_lambda>0 eta onartutako h bat (0 barne), edo entrenamenduko azpimultzoetan doitu. Aurretiko banaketa finituak adierazitako λ/h nodoak integratzen dauz. Alborapena kontuan hartzeko konfiantza-tarteetarako, finkatu diseinua eta doikuntza fenotipoak aztertu aurretik. Emon kanpoko goi-mugak talde-koefiziente estandarizatuen L2 normarako eta zarataren bariantzarako. Programak talde bakoitzeko alborapen- eta zarata-mugak kalkuletan dauz. Arau gehigarriak eta normal mugatukoak errore gaussiarren hipotesi bera daukie, eta ez dira a priori nahasketagaz erabiltzen.",
+        "ca": "A Mètodes, trieu «Efectes conjunts amb contracció bayesiana». El model estima conjuntament les associacions ajustades en les unitats originals; les columnes idèntiques comparteixen un efecte de grup. Per defecte, els intervals posteriors estan condicionats als valors λ i h triats per REML. Podeu fixar ridge_lambda>0 i un h admissible, inclòs 0, o ajustar-los dins dels plecs d’entrenament. El mode de distribució a priori finita integra els nodes λ/h declarats. Per als intervals de confiança amb biaix acotat, fixeu el disseny i els paràmetres abans d’examinar els fenotips. Proporcioneu límits externs per a la norma L2 dels coeficients de grup estandarditzats i la variància del soroll. El programa calcula els límits de biaix i soroll per grup. Tant la regla additiva com la normal acotada pressuposen errors gaussians i exclouen la mescla de distribucions prèvies."
+      }
+    },
+    {
+      "id": "bayesian_sparse",
+      "aliases": [
+        "bayesian_sparse",
+        "SuSiE",
+        "susieR",
+        "IBSS",
+        "PIP",
+        "credible sets",
+        "稀疏贝叶斯",
+        "稀疏貝葉斯",
+        "稀疏贝叶斯候选组",
+        "稀疏貝葉斯候選組",
+        "Sparse Bayesian candidate groups",
+        "Groupes candidats bayésiens parcimonieux",
+        "Grupos candidatos bayesianos dispersos",
+        "Hautagai-talde bayestar urriak",
+        "Grups candidats bayesians dispersos"
+      ],
+      "view": "method-library",
+      "references": [
+        "bayesian_sparse_ref_1",
+        "bayesian_sparse_ref_2",
+        "bayesian_sparse_ref_3",
+        "oryvia_bayesian_extensions"
+      ],
+      "formula": "y^*=X^*\\sum_{l=1}^{L}b_l+\\epsilon,\\quad \\epsilon\\sim N(0,\\sigma^2 I),\\quad b_l=\\gamma_l\\theta_l,\\quad\\theta_l\\sim N(0,V_l)",
+      "title": {
+        "zh-Hans": "稀疏贝叶斯候选组",
+        "zh-Hant": "稀疏貝葉斯候選組",
+        "en": "Sparse Bayesian candidate groups",
+        "fr": "Groupes candidats bayésiens parcimonieux",
+        "es": "Grupos candidatos bayesianos dispersos",
+        "eu-BI": "Hautagai-talde bayestar urriak",
+        "ca": "Grups candidats bayesians dispersos"
+      },
+      "text": {
+        "zh-Hans": "打开研究方法库，选择“稀疏贝叶斯候选组”。 以原生 susieR IBSS 联合分析输入候选列，先做协方差白化和协变量正交消除。PIP 与可信集合表示条件统计候选，并保留相关列间的分配不确定性。 L 是单效应槽位上限，默认值不等于估计的信号数。手动先验与方差选项需明确设置；数据驱动 L 只用训练折验证。记录收敛、ELBO 和可信集纯度。 它联合使用设计列间的相关性；现有 mash 跨性状共享效应模式。可信集合不是已确认的因果基因清单。",
+        "zh-Hant": "開啟研究方法庫，選擇「稀疏貝葉斯候選組」。 原生 susieR IBSS 於共變異數白化與共變量正交消除後聯合分析候選列。PIP 與可信集合保留相關候選的分配不確定性，條件於指定模型與候選範圍。 L 是單效應槽位上限，預設值不等於估計信號數。資料驅動 L 僅用訓練折驗證；需檢視收斂、ELBO 與可信集純度。 它聯合使用設計欄間的相關性；既有 mash 跨性狀共享效應模式。可信集合並非已確認的因果基因清單。",
+        "en": "Open Research method library and choose “Sparse Bayesian candidate groups”. Native susieR IBSS on supplied individual-level candidate columns after covariance whitening and nuisance contrasts. PIPs and credible sets are conditional statistical candidates and retain uncertainty among correlated columns. L is an upper bound on single-effect slots; the default is not an inferred signal count. Manual priors and variance options are explicit; data-driven L uses training-only validation. Record convergence, ELBO and credible-set purity. It jointly uses correlations among design columns; existing mash shares effect patterns across traits. Credible sets are not lists of confirmed causal genes.",
+        "fr": "Ouvrez Bibliothèque de méthodes de recherche et choisissez « Groupes candidats bayésiens parcimonieux ». IBSS natif de susieR après blanchiment de la covariance et retrait orthogonal des covariables. Les PIP et ensembles crédibles conservent l’incertitude entre candidats corrélés, sous le modèle et l’univers de candidats fournis. L borne le nombre de composantes à effet unique ; sa valeur par défaut n’est pas un nombre de signaux estimé. Le choix de L par les données utilise une validation interne. Examiner convergence, ELBO et pureté des ensembles crédibles. Il utilise conjointement les corrélations entre colonnes ; mash partage les profils d’effets entre caractères. Les ensembles crédibles ne sont pas des listes de gènes causaux confirmés.",
+        "es": "Abra Biblioteca de métodos de investigación y elija «Grupos candidatos bayesianos dispersos». IBSS nativo de susieR tras blanquear la covarianza y eliminar ortogonalmente las covariables. Las PIP y los conjuntos creíbles conservan la incertidumbre entre candidatos correlacionados, condicionada al modelo y al panel proporcionados. L limita el número de componentes de efecto único; su valor por defecto no es una estimación del número de señales. La elección de L por los datos usa validación interna. Revisar convergencia, ELBO y pureza de los conjuntos creíbles. Utiliza conjuntamente las correlaciones entre columnas; mash comparte patrones de efectos entre caracteres. Los conjuntos creíbles no son listas de genes causales confirmados.",
+        "eu-BI": "Ireki Ikerketa-metodoen liburutegia eta aukeratu «Hautagai-talde bayestar urriak». Jatorrizko susieR IBSS erabiltzen da, kobariantza zuritu eta kobariableak ortogonalki kendu ostean. PIPek eta sinesgarritasun-multzoek hautagai korrelazionatuen ziurgabetasuna gordetzen dabe, emondako ereduaren eta hautagaien arabera. L efektu bakarreko osagaien goiko muga da; balio lehenetsia ez da seinale-kopuruaren estimazinoa. L datuen bidez aukeratzean barne-baliozkotzea erabiltzen da. Begiratu konbergentzia, ELBO eta multzoen purutasuna. Diseinu-zutabeen arteko korrelazinoak batera darabilz; mash-ek ezaugarrien arteko efektu-ereduak partekatzen dauz. Multzo sinesgarriak ez dira baieztatutako gene kausalen zerrendak.",
+        "ca": "Obriu Biblioteca de mètodes de recerca i trieu «Grups candidats bayesians dispersos». IBSS natiu de susieR després de blanquejar la covariància i eliminar ortogonalment les covariables. Les PIP i els conjunts creïbles preserven la incertesa entre candidats correlacionats, condicionada al model i al panell proporcionats. L limita el nombre de components d’efecte únic; el valor per defecte no estima el nombre de senyals. L’elecció de L a partir de les dades usa validació interna. Cal revisar convergència, ELBO i puresa dels conjunts creïbles. Utilitza conjuntament les correlacions entre columnes; mash comparteix patrons d’efectes entre caràcters. Els conjunts creïbles no són llistes de gens causals confirmats."
+      }
+    },
+    {
+      "id": "bayesian_causal_forest",
+      "aliases": [
+        "bayesian_causal_forest",
+        "BCF",
+        "Bayesian causal forest",
+        "因果森林",
+        "贝叶斯因果森林",
+        "貝葉斯因果森林",
+        "贝叶斯因果森林",
+        "貝葉斯因果森林",
+        "Bayesian causal forests",
+        "Forêts causales bayésiennes",
+        "Bosques causales bayesianos",
+        "Baso kausal bayestarrak",
+        "Boscos causals bayesians"
+      ],
+      "view": "method-library",
+      "references": [
+        "bayesian_causal_forest_ref_1",
+        "bayesian_causal_forest_ref_2",
+        "bayesian_causal_forest_ref_3",
+        "bayesian_causal_forest_ref_4",
+        "oryvia_bayesian_extensions"
+      ],
+      "formula": "Y_i=\\mu(C_i,\\hat\\pi_i)+A_i\\tau(C_i)+\\epsilon_i,\\quad\\epsilon_i\\sim N(0,\\sigma^2)",
+      "title": {
+        "zh-Hans": "贝叶斯因果森林",
+        "zh-Hant": "貝葉斯因果森林",
+        "en": "Bayesian causal forests",
+        "fr": "Forêts causales bayésiennes",
+        "es": "Bosques causales bayesianos",
+        "eu-BI": "Baso kausal bayestarrak",
+        "ca": "Boscos causals bayesians"
+      },
+      "text": {
+        "zh-Hans": "打开研究方法库，选择“贝叶斯因果森林”。 原生 BCF 分别拟合预后曲面与暴露异质性的贝叶斯树集合，并纳入倾向评分。因果解释要求一致性、可交换性和正值性；Hap 暴露本身不能识别基因干预。 自动倾向评分用不含结局的交叉拟合逻辑回归；外部模式需在完整数据中提供对齐向量。树数、预热、抽样和链数是明确的计算设置。R-hat/ESS 决定完整或部分完成状态。",
+        "zh-Hant": "開啟研究方法庫，選擇「貝葉斯因果森林」。 原生 BCF 分別擬合預後曲面與暴露效應異質性的貝葉斯樹集合，並納入傾向評分。因果解釋要求一致性、可交換性與正值性；Hap 暴露本身不能識別基因干預。 自動評分採用不含結局的交叉擬合邏輯迴歸；外部評分須在完整輸入中提供對齊向量。明確設定樹數、預熱、抽樣與鏈數；以 R-hat/ESS 報告抽樣品質。",
+        "en": "Open Research method library and choose “Bayesian causal forests”. Native BCF uses separate Bayesian tree ensembles for the prognostic surface and exposure heterogeneity, with propensity adjustment. Causal interpretation requires consistency, exchangeability and positivity; Hap exposure alone does not identify a gene intervention. Propensity auto mode cross-fits logistic regression without outcome information; supplied mode requires an aligned vector in the full payload. Tree counts, burn-in, draws and chains are explicit computational choices. R-hat/ESS diagnostics determine complete versus partial status.",
+        "fr": "Ouvrez Bibliothèque de méthodes de recherche et choisissez « Forêts causales bayésiennes ». BCF natif ajuste deux ensembles d’arbres pour le pronostic et l’hétérogénéité de l’effet, avec score de propension. Une lecture causale exige cohérence, échangeabilité et positivité ; une exposition Hap ne définit pas à elle seule une intervention génique. Le score automatique utilise une régression logistique à ajustement croisé sans résultat. Le mode fourni exige un vecteur aligné dans les données complètes. Arbres, chauffe, tirages et chaînes sont explicites ; R-hat et ESS décrivent la qualité MCMC.",
+        "es": "Abra Biblioteca de métodos de investigación y elija «Bosques causales bayesianos». BCF nativo ajusta conjuntos de árboles separados para el pronóstico y la heterogeneidad del efecto, con puntuación de propensión. La interpretación causal requiere consistencia, intercambiabilidad y positividad; una exposición Hap por sí sola no define una intervención génica. La puntuación automática usa regresión logística con ajuste cruzado sin el resultado. El modo externo exige un vector alineado en los datos completos. Árboles, calentamiento, muestras y cadenas son explícitos; R-hat y ESS describen la calidad MCMC.",
+        "eu-BI": "Ireki Ikerketa-metodoen liburutegia eta aukeratu «Baso kausal bayestarrak». Jatorrizko BCFk zuhaitz-multzo bereiziak doitzen dauz pronostikorako eta efektuaren heterogeneotasunerako, joera-puntuazioa erabilita. Interpretazino kausalak konsistentzia, trukagarritasuna eta positibotasuna eskatzen dauz; Hap esposizinoak berez ez dau gene-interbentzinoa definitzen. Joera automatikoak doikuntza gurutzatuko erregresio logistikoa erabiltzen dau, emaitzarik barik. Kanpoko moduak datu osoetan lerrokatutako bektorea behar dau. Zuhaitzak, beroketa, laginketak eta kateak esplizituak dira; R-hat eta ESSk MCMC kalidadea erakusten dabe.",
+        "ca": "Obriu Biblioteca de mètodes de recerca i trieu «Boscos causals bayesians». BCF natiu ajusta conjunts d’arbres separats per al pronòstic i l’heterogeneïtat de l’efecte, amb puntuació de propensió. La interpretació causal exigeix consistència, intercanviabilitat i positivitat; una exposició Hap tota sola no defineix una intervenció gènica. La puntuació automàtica usa regressió logística amb ajust creuat sense el resultat. El mode extern requereix un vector alineat en les dades completes. Arbres, escalfament, mostres i cadenes són explícits; R-hat i ESS descriuen la qualitat MCMC."
+      }
+    },
+    {
+      "id": "bayesian_phylogeny",
+      "aliases": [
+        "bayesian_phylogeny",
+        "Brownian tree",
+        "phylogenetic Bayesian trait evolution",
+        "给定树表型演化",
+        "給定樹表型演化",
+        "树条件贝叶斯表型演化",
+        "樹條件貝葉斯表型演化",
+        "Tree-conditioned Bayesian trait evolution",
+        "Évolution bayésienne conditionnelle à un arbre",
+        "Evolución bayesiana condicionada a un árbol",
+        "Zuhaitzaren baldintzapeko eboluzino bayestarra",
+        "Evolució bayesiana condicionada a un arbre"
+      ],
+      "view": "method-library",
+      "references": [
+        "bayesian_phylogeny_ref_1",
+        "bayesian_joint_ref_3",
+        "oryvia_bayesian_extensions"
+      ],
+      "formula": "y | mu,q,tree ~ Normal(mu*1, q*C); C_ij=shared rooted path length",
+      "title": {
+        "zh-Hans": "树条件贝叶斯表型演化",
+        "zh-Hant": "樹條件貝葉斯表現型演化",
+        "en": "Tree-conditioned Bayesian trait evolution",
+        "fr": "Évolution bayésienne conditionnelle à un arbre",
+        "es": "Evolución bayesiana condicionada a un árbol",
+        "eu-BI": "Zuhaitzaren baldintzapeko eboluzino bayestarra",
+        "ca": "Evolució bayesiana condicionada a un arbre"
+      },
+      "text": {
+        "zh-Hans": "在研究方法库选择“树条件贝叶斯表型演化”。输入有根树、枝长及末端材料的连续表型。固定拓扑和枝长后，布朗模型给出材料间的协方差；根节点表型值的后验为 Student t，演化速率的后验为逆伽马。credible_mass 指定可信区间的名义后验概率质量。这项分析以给定的树为条件；采用非正规参考先验，不计算树模型间的边际贝叶斯因子。",
+        "zh-Hant": "在研究方法庫選擇「樹條件貝葉斯表現型演化」。輸入有根樹、枝長及末端材料的連續表現型。固定拓撲與枝長後，布朗模型給出材料間的共變異數；根節點表現型值的後驗為 Student t，演化速率的後驗為逆伽瑪分布。credible_mass 指定可信區間的名義後驗機率質量。此分析以給定的樹為條件；採用非正規參考先驗，不計算樹模型間的邊際貝葉斯因子。",
+        "en": "Choose Tree-conditioned Bayesian trait evolution in Research method library. Supply a rooted tree with branch lengths and continuous phenotypes at its tips. With topology and lengths fixed, the Brownian model defines the covariance among tips. The root trait value has a Student t posterior and the evolutionary rate has an inverse-gamma posterior. credible_mass sets the nominal posterior probability mass of the credible interval. The improper reference prior precludes a marginal Bayes factor for comparing tree models.",
+        "fr": "Dans les méthodes, choisissez « Évolution bayésienne conditionnelle à un arbre ». Fournissez un arbre enraciné avec longueurs de branches et des phénotypes continus aux feuilles. Pour cette topologie et ces longueurs fixées, le modèle brownien détermine la covariance entre feuilles. La valeur du caractère à la racine suit une loi a posteriori de Student, et le taux d’évolution une loi gamma inverse. credible_mass fixe la masse de probabilité nominale de l’intervalle de crédibilité. La loi a priori de référence impropre ne permet pas de comparer les arbres par un facteur de Bayes marginal.",
+        "es": "En Métodos, elija «Evolución bayesiana condicionada a un árbol». Indique un árbol enraizado con longitudes de ramas y fenotipos continuos en las puntas. Con la topología y las longitudes fijas, el modelo browniano determina la covarianza entre puntas. El valor del carácter en la raíz tiene una distribución a posteriori t de Student y la tasa evolutiva una gamma inversa. credible_mass fija la masa de probabilidad posterior nominal del intervalo de credibilidad. La distribución a priori de referencia impropia impide comparar árboles mediante un factor de Bayes marginal.",
+        "eu-BI": "Ikerketa-metodoetan, aukeratu «Zuhaitzaren baldintzapeko eboluzino bayestarra». Emon zuhaitz errotua, adarren luzerak eta muturretako fenotipo jarraituak. Topologia eta luzerak finkotzat hartuta, eredu browniarrak muturren arteko kobariantza zehazten dau. Erroko ezaugarriaren balioak Student t ondoko banaketea dauka, eta eboluzino-tasak alderantzizko gamma banaketea. credible_mass parametroak tartearen ondoko probabilitate-masa nominala ezarten dau. Erreferentziazko a priori banaketa inpropioagaz ezin dira zuhaitzak Bayesen faktore marjinal baten bidez alderatu.",
+        "ca": "A Mètodes, trieu «Evolució bayesiana condicionada a un arbre». Indiqueu un arbre arrelat amb longituds de branques i fenotips continus als terminals. Amb la topologia i les longituds fixades, el model brownià determina la covariància entre terminals. El valor del caràcter a l’arrel té una distribució a posteriori t de Student i la taxa evolutiva, una gamma inversa. credible_mass fixa la massa de probabilitat posterior nominal de l’interval de credibilitat. La distribució a priori de referència impròpia impedeix comparar arbres amb un factor de Bayes marginal."
+      }
+    },
+    {
+      "id": "bayesian_selection",
+      "aliases": [
+        "bayesian_selection",
+        "Wright-Fisher",
+        "Wright Fisher",
+        "WF time series",
+        "temporal selection",
+        "时间序列选择",
+        "時間序列選擇",
+        "时间序列贝叶斯选择推断",
+        "時間序列貝葉斯選擇推斷",
+        "Bayesian temporal selection inference",
+        "Inférence bayésienne de sélection temporelle",
+        "Inferencia bayesiana de selección temporal",
+        "Denborako hautespenaren inferentzia bayestarra",
+        "Inferència bayesiana de selecció temporal"
+      ],
+      "view": "method-library",
+      "references": [
+        "bayesian_selection_ref_1",
+        "bayesian_selection_ref_2",
+        "bayesian_selection_ref_3",
+        "oryvia_bayesian_extensions"
+      ],
+      "formula": "w_aa=1; w_Aa=1+h*s; w_AA=1+s; p*= [p^2*(1+s)+p*(1-p)*(1+h*s)]/[p^2*(1+s)+2*p*(1-p)*(1+h*s)+(1-p)^2]",
+      "title": {
+        "zh-Hans": "时间序列贝叶斯选择推断",
+        "zh-Hant": "時間序列貝葉斯選擇推斷",
+        "en": "Bayesian temporal selection inference",
+        "fr": "Inférence bayésienne de sélection temporelle",
+        "es": "Inferencia bayesiana de selección temporal",
+        "eu-BI": "Denborako hautespenaren inferentzia bayestarra",
+        "ca": "Inferència bayesiana de selecció temporal"
+      },
+      "text": {
+        "zh-Hans": "打开研究方法库，选择“时间序列贝叶斯选择推断”。 精确有限状态 Wright-Fisher 隐马尔可夫模型对潜在拷贝数求和，并与明确的选择系数正规离散先验更新。横截面携带频率不能替代时间序列观测。 Ne 和显性参数 h 固定；s_grid 及先验权重是明确假设。输出包括边界标记和两套先验敏感性分析。不推断 Ne 不确定性或人口历史。",
+        "zh-Hant": "開啟研究方法庫，選擇「時間序列貝葉斯選擇推斷」。 精確有限狀態 Wright-Fisher 隱馬可夫模型對潛在等位基因拷貝數求和，並更新明確的正規離散選擇先驗。橫截面攜帶頻率不能替代時間觀測。 Ne 與顯性參數 h 固定；s_grid 和權重是明確先驗。需檢視網格邊界與兩套先驗敏感性結果；不推斷族群歷史或 Ne 不確定性。",
+        "en": "Open Research method library and choose “Bayesian temporal selection inference”. An exact small finite Wright-Fisher HMM sums latent allele counts and combines a declared proper discrete prior over selection coefficients. Cross-sectional carrier frequencies cannot substitute for temporal observations. Ne and dominance h are fixed; s_grid and its prior weights are declared assumptions. The output includes boundary flags and two prior sensitivity analyses. Ne uncertainty and demographic history are not inferred.",
+        "fr": "Ouvrez Bibliothèque de méthodes de recherche et choisissez « Inférence bayésienne de sélection temporelle ». Un HMM Wright-Fisher exact à petit espace fini somme les comptages alléliques latents et actualise un a priori discret propre de sélection. Les fréquences de portage transversales ne remplacent pas des observations temporelles. Ne et la dominance h sont fixes ; s_grid et ses poids définissent l’a priori. Examiner les limites de grille et deux analyses de sensibilité à l’a priori. L’histoire démographique et l’incertitude de Ne ne sont pas inférées.",
+        "es": "Abra Biblioteca de métodos de investigación y elija «Inferencia bayesiana de selección temporal». Un HMM Wright-Fisher exacto de estados finitos suma los recuentos alélicos latentes y actualiza un prior discreto propio de selección. Las frecuencias transversales de portadores no sustituyen observaciones temporales. Ne y la dominancia h son fijos; s_grid y sus pesos definen el prior. Revisar los límites de la cuadrícula y dos análisis de sensibilidad al prior. No se infieren la historia demográfica ni la incertidumbre de Ne.",
+        "eu-BI": "Ireki Ikerketa-metodoen liburutegia eta aukeratu «Denborako hautespenaren inferentzia bayestarra». Egoera finitu gutxiko Wright-Fisher HMM zehatzak alelo-kopia latenteak batzen dauz eta hautespenaren prior diskretu propioa eguneratzen dau. Zeharkako eramaile-maiztasunek ez dabez denborako behaketak ordezkatzen. Ne eta h dominantzia finkoak dira; s_grid eta pisuek priorra definitzen dabe. Begiratu sarearen mugak eta priorrarekiko bi sentikortasun-analisiak. Ez dira historia demografikoa edo Ne-ren ziurgabetasuna inferitzen.",
+        "ca": "Obriu Biblioteca de mètodes de recerca i trieu «Inferència bayesiana de selecció temporal». Un HMM Wright-Fisher exacte d’estats finits suma els recomptes al·lèlics latents i actualitza un prior discret propi de selecció. Les freqüències transversals de portadors no substitueixen observacions temporals. Ne i la dominància h són fixos; s_grid i els pesos defineixen el prior. Cal revisar els límits de la graella i dues anàlisis de sensibilitat al prior. No s’infereixen la història demogràfica ni la incertesa de Ne."
+      }
+    },
+    {
+      "id": "conditional_joint",
+      "aliases": [
+        "conditional_joint",
+        "MancCOJO",
+        "Manc-COJO",
+        "COJO",
+        "s41588-026-02799-1",
+        "conditional joint",
+        "条件联合",
+        "條件聯合",
+        "条件与联合独立关联",
+        "條件與聯合獨立關聯",
+        "Conditional and joint association",
+        "Associations conditionnelles et conjointes",
+        "Asociaciones condicionales y conjuntas",
+        "Baldintzapeko eta baterako asoziazinoak",
+        "Associacions condicionals i conjuntes"
+      ],
+      "view": "method-library",
+      "references": [
+        "conditional_joint_ref_1",
+        "conditional_joint_ref_2",
+        "conditional_joint_ref_3",
+        "conditional_joint_ref_4",
+        "conditional_joint_ref_5",
+        "oryvia_bayesian_extensions"
+      ],
+      "formula": "y=C\\gamma+X_S\\beta_S+e,\\quad e\\sim N(0,\\sigma^2\\Omega),\\quad \\Omega=(1-h)I+hK_0",
+      "title": {
+        "zh-Hans": "条件与联合独立关联",
+        "zh-Hant": "條件與聯合獨立關聯",
+        "en": "Conditional and joint association",
+        "fr": "Associations conditionnelles et conjointes",
+        "es": "Asociaciones condicionales y conjuntas",
+        "eu-BI": "Baldintzapeko eta baterako asoziazioak",
+        "ca": "Associacions condicionals i conjuntes"
+      },
+      "text": {
+        "zh-Hans": "处于连锁不平衡的标记可能指向同一个区域关联信号。条件关联检验问的是：在给定模型中，调整已选标记和协变量后，另一标记是否仍与表型相关。关联减弱与共同标记同一信号相容；仍有关联可能反映额外信号，也可能是已选标记未充分捕捉原信号。两种结果都不能确立因果关系。\n\n打开研究方法库，选择“条件与联合独立关联”。 借鉴 COJO 的个体层面观测设计 GLS，逐步条件检验并联合回拟合。该扩展采用频率学方法；官方多祖源摘要统计流程单独提供链接。 默认与手动模式以每步 alpha/可估计唯一列数作检验门；数据驱动模式按高斯 BIC 下降选择。选择后的 P 值与 BIC 均不保证选择推断误差控制。max_signals 为计算上限。 本实现读取个体层面的原始携带或剂量矩阵及表型，是条件分析适配，不是 Manc-COJO 多祖源摘要算法的复刻。原论文需要各祖源摘要统计与匹配 LD；这里用实际设计列的方差，不套用 HWE 的 2pq。条件独立关联不等于因果真值。",
+        "zh-Hant": "處於連鎖不平衡的標記可能指向同一個區域關聯訊號。條件關聯檢定問的是：在給定模型中，調整已選標記和共變項後，另一標記是否仍與表現型相關。關聯減弱與共同標記同一訊號相容；仍有關聯可能反映額外訊號，也可能是原訊號未被已選標記充分捕捉。兩種結果都不能確立因果關係。\n\n開啟研究方法庫，選擇「條件與聯合獨立關聯」。 借鑑 COJO 的個體層面 GLS，使用實際設計作逐步條件檢驗與聯合回擬合。此為頻率學擴充；官方多祖源摘要統計流程另附連結。 預設與手動模式以每步 alpha/可估計唯一列數作門檻；資料驅動模式要求高斯 BIC 下降。選擇後 P 值未作選擇校正；BIC 不保證多重檢定誤差控制。max_signals 是計算上限。 本實作讀取個體層面的原始攜帶或劑量矩陣與表現型，是條件分析適配，並非 Manc-COJO 多祖源摘要演算法的複刻。原論文需要各祖源摘要統計及匹配 LD；此處用實際設計欄變異，不套用 HWE 的 2pq。條件獨立關聯不等於因果真值。",
+        "en": "Markers in linkage disequilibrium can tag the same regional association signal. A conditional association test asks whether another marker is still associated with the phenotype after adjustment for the selected marker and covariates in the fitted model. Attenuation is consistent with shared tagging; a remaining association can reflect an additional signal or incomplete tagging of the original signal. Neither result establishes causation.\n\nOpen Research method library and choose “Conditional and joint association”. Individual-level observed-design GLS with forward conditional testing and backward joint refitting, inspired by COJO. It is a frequentist extension; the official multiancestry summary-statistics algorithm is linked separately. Default/manual modes use a per-step alpha/unique-estimable-column gate; data-driven mode follows decreasing Gaussian BIC. Neither post-selection P values nor BIC establishes selective error control. max_signals is a computational cap. This individual-level carrier/dosage adaptation is not a reproduction of the multiancestry Manc-COJO algorithm. The paper requires ancestry-specific summary statistics and matched LD. This module uses observed design variance rather than an HWE 2pq approximation. Conditional association does not establish a causal truth.",
+        "fr": "Ouvrez Bibliothèque de méthodes de recherche et choisissez « Associations conditionnelles et conjointes ». Extension individuelle fréquentiste inspirée de COJO : tests conditionnels progressifs et réajustement conjoint GLS sur le plan observé. La procédure officielle multiancestrale sur statistiques résumées est liée séparément. Modes par défaut et manuel : seuil par étape alpha/nombre de colonnes uniques estimables ; mode guidé par les données : baisse du BIC gaussien. Les P après sélection ne sont pas corrigés pour celle-ci ; le BIC ne contrôle pas la multiplicité. max_signals est un plafond de calcul. Cette adaptation individuelle de portage ou dosage ne reproduit pas Manc-COJO multiancestral. L’article exige des statistiques par ascendance et un LD correspondant. Le module utilise la variance observée du plan, sans approximation HWE 2pq. Une association conditionnelle ne prouve pas la causalité.",
+        "es": "Abra Biblioteca de métodos de investigación y elija «Asociaciones condicionales y conjuntas». Extensión frecuentista individual inspirada en COJO: pruebas condicionales progresivas y reajuste conjunto GLS con el diseño observado. El procedimiento oficial multiancestral con estadísticas resumidas se enlaza por separado. Los modos por defecto y manual usan alpha/número de columnas únicas estimables en cada paso; el modo basado en datos exige reducir el BIC gaussiano. Los valores P no corrigen la selección; el BIC no controla la multiplicidad. max_signals limita el cálculo. Esta adaptación individual de portadores o dosis no reproduce Manc-COJO multiancestral. El artículo requiere estadísticas por ascendencia y LD correspondiente. El módulo usa la varianza observada del diseño, sin aproximación HWE 2pq. La asociación condicional no establece causalidad.",
+        "eu-BI": "Ireki Ikerketa-metodoen liburutegia eta aukeratu «Baldintzapeko eta baterako asoziazioak». COJOn oinarritutako banako-mailako hedapen frekuentista: baldintzapeko proba mailakatuak eta baterako GLS birdoikuntza, behatutako diseinuagaz. Jatorri anitzeko laburpen-estatistiken jatorrizko prozedura aparte estekatuta dago. Lehenetsitako eta eskuzko moduek alpha/estimagarria dan zutabe bakarren kopurua erabiltzen dabe urratseko; datuek gidatutako moduak BIC gaussiarra jaistea eskatzen dau. P balioek ez dabe hautaketa zuzentzen; BICk ez dau proba anitzen errorea kontrolatzen. max_signals kalkulu-muga da. Banakoen eramaile edo dosi-datuen egokitzapen honek ez dau jatorri anitzeko Manc-COJO errepikatzen. Artikuluak jatorri bakotxeko laburpen-estatistikak eta LD egokia behar dauz. Moduluak behatutako diseinuaren bariantza darabil, HWE 2pq hurbilketarik barik. Baldintzapeko asoziazioak ez dau kausalidadea frogatzen.",
+        "ca": "Obriu Biblioteca de mètodes de recerca i trieu «Associacions condicionals i conjuntes». Extensió freqüentista individual inspirada en COJO: proves condicionals progressives i reajust conjunt GLS amb el disseny observat. El procediment oficial multiancestral amb estadístiques resumides s’enllaça per separat. Els modes per defecte i manual usen alpha/nombre de columnes úniques estimables a cada pas; el mode basat en dades exigeix reduir el BIC gaussià. Els valors P no corregeixen la selecció; el BIC no controla la multiplicitat. max_signals limita el càlcul. Aquesta adaptació individual de portadors o dosis no reprodueix Manc-COJO multiancestral. L’article requereix estadístiques per ascendència i LD corresponent. El mòdul utilitza la variància observada del disseny, sense aproximació HWE 2pq. L’associació condicional no estableix causalitat."
+      }
+    },
+    {
+      "id": "gxe_mixed",
+      "aliases": [
+        "gxe_mixed",
+        "GxE",
+        "G×E",
+        "genotype by environment",
+        "genotype-environment interaction",
+        "多环境互作",
+        "環境互作",
+        "G×E 联合混合模型",
+        "G×E 聯合混合模型",
+        "Joint G×E mixed model",
+        "Modèle mixte G×E conjoint",
+        "Modelo mixto G×E conjunto",
+        "G×E eredu misto bateratua",
+        "Model mixt G×E conjunt",
+        "哪些标记的效应随环境改变？",
+        "哪些標記的效應隨環境改變？",
+        "Which marker effects change across environments?",
+        "Quels effets changent selon l’environnement ?",
+        "¿Qué efectos cambian entre ambientes?",
+        "Zein efektu aldatzen dira inguruneen artean?",
+        "Quins efectes canvien entre ambients?"
+      ],
+      "view": "method-library",
+      "references": [
+        "gxe_mixed_ref_1",
+        "gxe_mixed_ref_2",
+        "gxe_mixed_ref_3",
+        "gxe_mixed_ref_4",
+        "gxe_mixed_ref_5",
+        "oryvia_complete_methods_20261022"
+      ],
+      "formula": "y=C\\gamma+H_j\\beta_j+\\epsilon,\\quad H_{j,re}=g_{s(r),j}1\\{e(r)=e\\},\\quad \\epsilon\\sim N(0,V)",
+      "title": {
+        "zh-Hans": "G×E 联合混合模型",
+        "zh-Hant": "G×E 聯合混合模型",
+        "en": "Joint G×E mixed linear model (MLM)",
+        "fr": "Modèle mixte G×E conjoint",
+        "es": "Modelo mixto G×E conjunto",
+        "eu-BI": "G×E eredu misto bateratua",
+        "ca": "Model mixt G×E conjunt"
+      },
+      "text": {
+        "zh-Hans": "打开研究方法库，选择“G×E 联合混合模型”。 环境固定效应、标记主效应及互作；按材料、亲缘和区组核拟合协方差，可对选定标记追加零模型模拟校准。 原始材料基因型、同一表型及单位的环境长表、材料与观测 ID；可选亲缘关系矩阵和区组。",
+        "zh-Hant": "開啟研究方法庫，選擇「G×E 聯合混合模型」。 環境固定效應、標記主效應及互作；依材料、親緣及區組核擬合共變異數，可對選定標記追加零模型模擬校準。 原始材料基因型、同一表現型及單位的環境長表、材料與觀測 ID；可選親緣關係矩陣及區組。",
+        "en": "Open Research method library and select “Joint G×E mixed linear model (MLM)”. Gaussian long-table REML with material, kinship and block kernels; main, interaction and joint tests, with optional fitted-null simulation calibration for selected markers. Original material genotypes, a same-phenotype/same-unit environment long table, material and observation IDs; optional kinship and blocks.",
+        "fr": "Ouvrez Bibliothèque de méthodes de recherche et choisissez « Modèle mixte G×E conjoint ». REML gaussien sur observations longues, noyaux de matériel, apparentement et blocs ; tests principal, interaction et conjoint, avec calibration simulée du modèle nul pour les marqueurs choisis. Génotypes originaux, table longue des environnements pour le même phénotype et la même unité, identifiants du matériel et des observations ; apparentement et blocs facultatifs.",
+        "es": "Abra Biblioteca de métodos de investigación y elija «Modelo mixto G×E conjunto». REML gaussiano en tabla larga con núcleos de material, parentesco y bloques; pruebas principal, interacción y conjunta, con calibración simulada del modelo nulo para marcadores elegidos. Genotipos originales, tabla larga de ambientes del mismo fenotipo y unidad, identificadores de materiales y observaciones; parentesco y bloques opcionales.",
+        "eu-BI": "Ireki Ikerketa-metodoen liburutegia eta aukeratu «G×E eredu misto bateratua». Taula luzeko REML gaussiarra, material, ahaidetasun eta bloke nukleoakaz; efektu nagusi, interakzino eta proba bateratuak, aukeratutako markatzaileen eredu nuluko simulazino bidezko kalibrazioagaz. Jatorrizko genotipoak, fenotipo eta unidade bereko inguruneen taula luzea, material eta behaketa IDak; aukerako ahaidetasuna eta blokeak.",
+        "ca": "Obriu Biblioteca de mètodes de recerca i trieu «Model mixt G×E conjunt». REML gaussià en taula llarga amb nuclis de material, parentiu i blocs; contrasts principal, interacció i conjunt, amb calibratge simulat del model nul per als marcadors triats. Genotips originals, taula llarga d’ambients del mateix fenotip i unitat, identificadors de materials i observacions; parentiu i blocs opcionals."
+      }
+    },
+    {
+      "id": "generalized_kinship",
+      "aliases": [
+        "generalized_kinship",
+        "MCMCglmm",
+        "non-Gaussian kinship",
+        "probit kinship",
+        "binary ordinal count mixed model",
+        "亲缘重复观测",
+        "親緣重複觀測",
+        "亲缘与重复观测广义模型",
+        "親緣與重複觀測廣義模型",
+        "Generalized kinship and repeat model",
+        "Modèle généralisé de parenté et répétitions",
+        "Modelo generalizado de parentesco y repeticiones",
+        "Ahaidetasun eta errepikapenen eredu orokortua",
+        "Model generalitzat de parentiu i repeticions",
+        "如何分析有亲缘和重复观测的二分类、等级与计数表型？",
+        "如何分析具親緣及重複觀測的二分類、等級與計數表型？",
+        "How are binary, ordered and count outcomes associated in related or repeated materials?",
+        "Comment analyser les phénotypes binaires, ordonnés et de comptage avec parenté ou répétitions ?",
+        "¿Cómo analizar fenotipos binarios, ordinales y de conteo con parentesco o repeticiones?",
+        "Zelan aztertu fenotipo bitarrak, ordenatuak eta zenbaketak ahaidetasunagaz edo errepikapenekin?",
+        "Com analitzar fenotips binaris, ordinals i de recompte amb parentiu o repeticions?"
+      ],
+      "view": "method-library",
+      "references": [
+        "generalized_kinship_ref_1",
+        "generalized_kinship_ref_2",
+        "generalized_kinship_ref_3",
+        "generalized_kinship_ref_4",
+        "oryvia_complete_methods_20261022"
+      ],
+      "formula": "\\eta_r=\\alpha+x_r^\\top\\beta+a_{s(r)}+u_{s(r)}+b_{j(r)},\\quad a\\sim N(0,\\sigma_a^2\\widetilde K),\\quad u\\sim N(0,\\sigma_u^2 I),\\quad b\\sim N(0,\\sigma_b^2 I)",
+      "title": {
+        "zh-Hans": "亲缘与重复观测广义模型",
+        "zh-Hant": "親緣與重複觀測廣義模型",
+        "en": "Generalized kinship and repeat model",
+        "fr": "Modèle généralisé d’apparentement et répétitions",
+        "es": "Modelo generalizado de parentesco y repeticiones",
+        "eu-BI": "Ahaidetasun eta errepikapenen eredu orokortua",
+        "ca": "Model generalitzat de parentiu i repeticions"
+      },
+      "text": {
+        "zh-Hans": "打开研究方法库，选择“亲缘与重复观测广义模型”。 原生 MCMCglmm：probit 二分类／等级及 Poisson-lognormal 计数；亲缘、材料重复与区组随机截距。 原始二分类、计数或有序观测，唯一观测 ID、材料 ID、有序表型的明确等级顺序、固定预测量及材料亲缘关系矩阵。",
+        "zh-Hant": "開啟研究方法庫，選擇「親緣與重複觀測廣義模型」。 原生 MCMCglmm：probit 二分類／等級及 Poisson-lognormal 計數；親緣、材料重複與區組隨機截距。 原始二分類、計數或有序觀測，唯一觀測 ID、材料 ID、有序表現型的明確等級順序、固定預測量及材料親緣關係矩陣。",
+        "en": "Open Research method library and select “Generalized kinship and repeat model”. Native MCMCglmm probit binary/ordinal and Poisson-lognormal counts, with kinship and declared repeat/block intercepts. Original binary, count or ordered observations, unique observation IDs, material IDs, declared category order for ordered outcomes, fixed predictors and material kinship.",
+        "fr": "Ouvrez Bibliothèque de méthodes de recherche et choisissez « Modèle généralisé d’apparentement et répétitions ». MCMCglmm natif : probit binaire/ordinal, comptages Poisson-lognormal, apparentement et intercepts aléatoires déclarés. Observations originales binaires, de comptage ou ordonnées, identifiants uniques des observations et du matériel, ordre des catégories pour les résultats ordonnés, prédicteurs fixes et apparentement.",
+        "es": "Abra Biblioteca de métodos de investigación y elija «Modelo generalizado de parentesco y repeticiones». MCMCglmm nativo: probit binario/ordinal, conteos Poisson-lognormal, parentesco e interceptos aleatorios declarados. Observaciones originales binarias, de conteo u ordenadas, identificadores únicos de observación y material, orden declarado para resultados ordenados, predictores fijos y parentesco.",
+        "eu-BI": "Ireki Ikerketa-metodoen liburutegia eta aukeratu «Ahaidetasun eta errepikapenen eredu orokortua». Jatorrizko MCMCglmm: probit bitar/ordinala, Poisson-lognormal zenbaketak, ahaidetasuna eta ausazko interzeptuak. Jatorrizko behaketa bitarrak, zenbaketak edo ordenatuak, behaketa ID bakarrak, material IDak, emaitza ordenatuen kategoria-ordena, iragarle finkoak eta ahaidetasuna.",
+        "ca": "Obriu Biblioteca de mètodes de recerca i trieu «Model generalitzat de parentiu i repeticions». MCMCglmm natiu: probit binari/ordinal, recomptes Poisson-lognormal, parentiu i interceptes aleatoris declarats. Observacions originals binàries, de recompte o ordenades, identificadors únics d’observació i material, ordre declarat per als resultats ordenats, predictors fixos i parentiu."
+      }
+    },
+    {
+      "id": "variant_set",
+      "aliases": [
+        "variant_set",
+        "burden SKAT",
+        "burden",
+        "SKAT",
+        "variant set",
+        "gene region test",
+        "变异集合",
+        "變異集合",
+        "变异集合检验",
+        "變異集合檢驗",
+        "Variant-set association",
+        "Association d’ensembles de variants",
+        "Asociación de conjuntos de variantes",
+        "Aldaera-multzoen elkarketa",
+        "Associació de conjunts de variants",
+        "一个基因或区间中的多个变异，整体上是否与表型有关？",
+        "同一基因或區間的多個變異，整體是否與表型有關？",
+        "Is a declared gene or region’s variant set associated with the phenotype?",
+        "Un ensemble de variants d’un gène ou d’une région est-il associé au phénotype ?",
+        "¿Se asocia un conjunto de variantes de un gen o región con el fenotipo?",
+        "Gene edo eskualde bateko aldaera-multzoa fenotipoarekin lotuta dago?",
+        "S’associa un conjunt de variants d’un gen o regió amb el fenotip?"
+      ],
+      "view": "method-library",
+      "references": [
+        "variant_set_ref_1",
+        "variant_set_ref_2",
+        "variant_set_ref_3",
+        "variant_set_ref_4",
+        "variant_set_ref_5",
+        "variant_set_ref_6",
+        "oryvia_complete_methods_20261022"
+      ],
+      "formula": "a_j=\\mathrm{BetaPDF}(\\mathrm{MAF}_j;1,25),\\quad Z_{ij}=a_jG_{ij},\\quad K_G=ZZ^T",
+      "title": {
+        "zh-Hans": "变异集合检验",
+        "zh-Hant": "變異集合檢驗",
+        "en": "Variant-set association",
+        "fr": "Association d’ensembles de variants",
+        "es": "Asociación de conjuntos de variantes",
+        "eu-BI": "Aldaera-multzoen elkarketa",
+        "ca": "Associació de conjunts de variants"
+      },
+      "text": {
+        "zh-Hans": "打开研究方法库，选择“变异集合检验”。 明确的二倍体 ALT 剂量与成员表；burden、SKAT 及统一检验族校正。 原始二倍体 ALT 剂量、REF／ALT 与基因组版本、明确变异集合、表型及材料 ID。",
+        "zh-Hant": "開啟研究方法庫，選擇「變異集合檢驗」。 明確二倍體 ALT 劑量及成員表；burden、SKAT 與統一檢驗族校正。 原始二倍體 ALT 劑量、REF／ALT 與基因組版本、明確變異集合、表現型及材料 ID。",
+        "en": "Open Research method library and select “Variant-set association”. Declared diploid ALT dosages and memberships; burden and SKAT with a shared testing family and numerical-tail diagnostics. Original diploid ALT dosages, REF/ALT and genome build, explicit variant sets, phenotype and material IDs.",
+        "fr": "Ouvrez Bibliothèque de méthodes de recherche et choisissez « Association d’ensembles de variants ». Dosages ALT diploïdes et membres explicites ; burden, SKAT, correction commune et diagnostic des queues. Dosages ALT diploïdes originaux, REF/ALT et version du génome, ensembles explicites de variants, phénotype et identifiants du matériel.",
+        "es": "Abra Biblioteca de métodos de investigación y elija «Asociación de conjuntos de variantes». Dosis ALT diploides y miembros explícitos; burden, SKAT, corrección conjunta y diagnóstico numérico de colas. Dosis ALT diploides originales, REF/ALT y versión del genoma, conjuntos explícitos de variantes, fenotipo e identificadores de materiales.",
+        "eu-BI": "Ireki Ikerketa-metodoen liburutegia eta aukeratu «Aldaera-multzoen elkarketa». ALT dosi diploideak eta kide esplizituak; burden, SKAT, zuzenketa bateratua eta isatsen diagnostikoa. Jatorrizko ALT dosi diploideak, REF/ALT eta genoma-bertsinoa, aldaera-multzo esplizituak, fenotipoa eta material IDak.",
+        "ca": "Obriu Biblioteca de mètodes de recerca i trieu «Associació de conjunts de variants». Dosis ALT diploides i membres explícits; burden, SKAT, correcció conjunta i diagnòstic numèric de cues. Dosis ALT diploides originals, REF/ALT i versió del genoma, conjunts explícits de variants, fenotip i identificadors de materials."
+      }
+    },
+    {
+      "id": "multitrait_set",
+      "aliases": [
+        "multitrait_set",
+        "multitrait set",
+        "multi-trait kernel",
+        "Multi-SKAT",
+        "MultiSKAT",
+        "multiple phenotype set",
+        "多性状集合",
+        "多表型集合",
+        "多表型集合关联",
+        "多表型集合關聯",
+        "Multi-phenotype set association",
+        "Association multi-phénotype par ensemble",
+        "Asociación multifenotipo por conjunto",
+        "Fenotipo anitzeko multzo-elkarketa",
+        "Associació multifenotípica per conjunt",
+        "一个候选集合是否共同影响多项表型的统计响应？",
+        "一個候選集合是否與多項表型的共同響應有關？",
+        "Is a declared candidate set jointly associated with several phenotypes?",
+        "Un ensemble de candidats est-il associé conjointement à plusieurs phénotypes ?",
+        "¿Se asocia un conjunto de candidatos con varios fenotipos conjuntamente?",
+        "Hautagai-multzo bat hainbat fenotiporekin batera lotuta dago?",
+        "S’associa un conjunt de candidats amb diversos fenotips conjuntament?"
+      ],
+      "view": "method-library",
+      "references": [
+        "multitrait_set_ref_1",
+        "multitrait_set_ref_2",
+        "multitrait_set_ref_3",
+        "multitrait_set_ref_4",
+        "oryvia_complete_methods_20261022"
+      ],
+      "formula": "Y=C\\Gamma+E,\\quad E\\sim\\mathrm{MN}_{n,t}(0,\\Omega,\\Sigma),\\quad\\Omega=(1-h)I+hK_0",
+      "title": {
+        "zh-Hans": "多表型集合关联",
+        "zh-Hant": "多表現型集合關聯",
+        "en": "Multi-phenotype set association",
+        "fr": "Association multi-phénotype par ensemble",
+        "es": "Asociación multifenotipo por conjunto",
+        "eu-BI": "Fenotipo anitzeko multzo-elkarketa",
+        "ca": "Associació multifenotípica per conjunt"
+      },
+      "text": {
+        "zh-Hans": "打开研究方法库，选择“多表型集合关联”。 多表型 Gaussian 核检验、共享空模拟及成员留一贡献；集合不要求 OG。 原始携带或剂量矩阵、多项连续表型、材料 ID 与明确集合成员；OG 可选。",
+        "zh-Hant": "開啟研究方法庫，選擇「多表現型集合關聯」。 多表現型 Gaussian 核檢驗、共享空模擬及成員留一貢獻；集合不要求 OG。 原始攜帶或劑量矩陣、多項連續表現型、材料 ID 與明確集合成員；OG 可選。",
+        "en": "Open Research method library and select “Multi-phenotype set association”. Multivariate Gaussian linear/burden kernels with shared-null omnibus calibration and descriptive member deletion; OG is optional. Original carrier or dosage matrix, several continuous phenotypes, material IDs and explicit set memberships; OG is optional.",
+        "fr": "Ouvrez Bibliothèque de méthodes de recherche et choisissez « Association multi-phénotype par ensemble ». Noyaux gaussiens multivariés et étalonnage global partagé ; retrait descriptif de membres, OG facultatif. Matrice originale de portage ou de dosage, plusieurs phénotypes continus, identifiants et appartenances explicites aux ensembles ; OG facultatif.",
+        "es": "Abra Biblioteca de métodos de investigación y elija «Asociación multifenotipo por conjunto». Núcleos gaussianos multivariados y calibración conjunta compartida; eliminación descriptiva de miembros, OG opcional. Matriz original de portadores o dosis, varios fenotipos continuos, identificadores y miembros explícitos de conjuntos; OG opcional.",
+        "eu-BI": "Ireki Ikerketa-metodoen liburutegia eta aukeratu «Fenotipo anitzeko multzo-elkarketa». Aldagai anitzeko nukleo gaussiarrak eta kalibrazio bateratua; kideen kentze deskriptiboa, OG aukerakoa. Jatorrizko eramaile- edo dosi-matrizea, hainbat fenotipo jarraitu, material IDak eta multzoetako kide esplizituak; OG aukerakoa da.",
+        "ca": "Obriu Biblioteca de mètodes de recerca i trieu «Associació multifenotípica per conjunt». Nuclis gaussians multivariats i calibratge conjunt compartit; retirada descriptiva de membres, OG opcional. Matriu original de portadors o dosi, diversos fenotips continus, identificadors i membres explícits dels conjunts; OG opcional."
+      }
+    },
+    {
+      "id": "bayesian_horseshoe",
+      "aliases": [
+        "bayesian_horseshoe",
+        "horseshoe",
+        "global-local shrinkage",
+        "horseshoe regression",
+        "全局局部收缩",
+        "全局局部收縮",
+        "全局—局部贝叶斯收缩",
+        "全域—局部貝葉斯收縮",
+        "Global–local Bayesian shrinkage",
+        "Régularisation bayésienne globale–locale",
+        "Regularización bayesiana global–local",
+        "Bayes erregularizazino global–lokala",
+        "Regularització bayesiana global–local",
+        "在稀疏信号下，哪些候选需要较少收缩？",
+        "稀疏訊號中，哪些候選需要較少收縮？",
+        "Which candidate effects escape global shrinkage under a sparse model?",
+        "Quels effets échappent à la régularisation globale sous un modèle parcimonieux ?",
+        "¿Qué efectos escapan a la regularización global en un modelo disperso?",
+        "Zein efektuk behar dabe erregularizazino txikiagoa eredu sakabanatuan?",
+        "Quins efectes escapen a la regularització global en un model dispers?"
+      ],
+      "view": "method-library",
+      "references": [
+        "bayesian_horseshoe_ref_1",
+        "bayesian_horseshoe_ref_2",
+        "bayesian_horseshoe_ref_3",
+        "bayesian_horseshoe_ref_4",
+        "bayesian_horseshoe_ref_5",
+        "oryvia_complete_methods_20261022"
+      ],
+      "formula": "y^*=X^*\\theta+\\epsilon,\\quad\\epsilon\\sim N(0,\\sigma^2I),\\quad\\theta_j\\mid\\lambda_j,\\tau,\\sigma\\sim N(0,\\sigma^2\\tau^2\\lambda_j^2),\\quad\\lambda_j\\sim C^+(0,1)",
+      "title": {
+        "zh-Hans": "全局—局部贝叶斯收缩",
+        "zh-Hant": "全域—局部貝葉斯收縮",
+        "en": "Global–local Bayesian shrinkage",
+        "fr": "Régularisation bayésienne globale–locale",
+        "es": "Regularización bayesiana global–local",
+        "eu-BI": "Bayes erregularizazino global–lokala",
+        "ca": "Regularització bayesiana global–local"
+      },
+      "text": {
+        "zh-Hans": "打开研究方法库，选择“全局—局部贝叶斯收缩”。 原生 horseshoe 全局—局部先验；GLS 对比空间中的联合效应及完整链诊断。 原始候选携带或剂量列、一个连续表型、材料 ID；可选协变量和亲缘关系矩阵。",
+        "zh-Hant": "開啟研究方法庫，選擇「全域—局部貝葉斯收縮」。 原生 horseshoe 全域—局部先驗；GLS 對比空間中的聯合效應與完整鏈診斷。 原始候選攜帶或劑量欄、一個連續表現型、材料 ID；可選共變量及親緣關係矩陣。",
+        "en": "Open Research method library and select “Global–local Bayesian shrinkage”. Native horseshoe global–local prior in GLS contrast space; original-unit joint coefficients and complete chain diagnostics. Original candidate carrier or dosage columns, one continuous phenotype and material IDs; optional covariates and kinship.",
+        "fr": "Ouvrez Bibliothèque de méthodes de recherche et choisissez « Régularisation bayésienne globale–locale ». Prior horseshoe natif en contrastes GLS ; effets joints en unités originales et diagnostics complets des chaînes. Colonnes originales de portage ou de dosage, un phénotype continu et identifiants ; covariables et apparentement facultatives.",
+        "es": "Abra Biblioteca de métodos de investigación y elija «Regularización bayesiana global–local». Previa horseshoe nativa en contrastes GLS; efectos conjuntos en unidades originales y diagnósticos de cadenas. Columnas originales de portadores o dosis, un fenotipo continuo e identificadores; covariables y parentesco opcionales.",
+        "eu-BI": "Ireki Ikerketa-metodoen liburutegia eta aukeratu «Bayes erregularizazino global–lokala». Jatorrizko horseshoe aurretikoa GLS kontrasteetan; baterako efektuak jatorrizko unitateetan eta kate-diagnostiko osoak. Jatorrizko hautagaien eramaile- edo dosi-zutabeak, fenotipo jarraitu bat eta material IDak; aukerako kobariableak eta ahaidetasuna.",
+        "ca": "Obriu Biblioteca de mètodes de recerca i trieu «Regularització bayesiana global–local». Prior horseshoe natiu en contrastos GLS; efectes conjunts en unitats originals i diagnòstics de cadenes. Columnes originals de portadors o dosi, un fenotip continu i identificadors; covariables i parentiu opcionals."
+      }
+    },
+    {
+      "id": "sparse_calibration",
+      "aliases": [
+        "sparse_calibration",
+        "coverage",
+        "interval coverage",
+        "sparse calibration",
+        "active coverage",
+        "覆盖率",
+        "覆蓋率",
+        "区间校准",
+        "區間校準",
+        "稀疏效应区间校准",
+        "稀疏效應區間校準",
+        "Sparse-effect interval calibration",
+        "Étalonnage des intervalles d’effets parcimonieux",
+        "Calibración de intervalos de efectos dispersos",
+        "Efektu sakabanatuen tarteen kalibrazinoa",
+        "Calibratge d’intervals d’efectes dispersos",
+        "已知真值的模拟中，区间覆盖、偏差和失败率如何？",
+        "已知真值模擬中，區間涵蓋率、偏差及失敗率如何？",
+        "How do interval coverage, bias and failure rates behave under declared benchmark truths?",
+        "Comment se comportent couverture, biais et échecs avec une vérité simulée déclarée ?",
+        "¿Cómo se comportan cobertura, sesgo y fallos con verdades simuladas declaradas?",
+        "Zelan jokatzen dabe estaldurak, alborapenak eta hutsegiteek egia simulatu zehaztuagaz?",
+        "Com es comporten cobertura, biaix i errors amb veritats simulades declarades?"
+      ],
+      "view": "method-library",
+      "references": [
+        "sparse_calibration_ref_1",
+        "sparse_calibration_ref_2",
+        "sparse_calibration_ref_3",
+        "sparse_calibration_ref_4",
+        "sparse_calibration_ref_5",
+        "oryvia_complete_methods_20261022"
+      ],
+      "formula": "y^{(r)}=\\alpha+C\\gamma+X_{\\mathrm{fixed}}\\beta^{\\mathrm{truth}}+\\epsilon^{(r)},\\quad\\epsilon^{(r)}\\sim N(0,\\sigma^2[(1-h)I+hK_0])",
+      "title": {
+        "zh-Hans": "稀疏效应区间校准",
+        "zh-Hant": "稀疏效應區間校準",
+        "en": "Sparse-effect interval calibration",
+        "fr": "Étalonnage des intervalles d’effets parcimonieux",
+        "es": "Calibración de intervalos de efectos dispersos",
+        "eu-BI": "Efektu sakabanatuen tarteen kalibrazioa",
+        "ca": "Calibratge d’intervals d’efectes dispersos"
+      },
+      "text": {
+        "zh-Hans": "打开研究方法库，选择“稀疏效应区间校准”。 固定设计与明确的模拟真值；分别报告活跃／零效应覆盖、蒙特卡洛误差和失败。 可预先声明 1–4 个方案，同一方法可比较不同区间来源；另报完整效应家族覆盖、区间评分与假设匹配状态。分量缺失不回退为条件区间，点态区间不自动具有家族覆盖保证。 固定原始基因型设计、材料 ID、预先声明的系数真值和噪声场景；不是从观测后验推断模拟真值。",
+        "zh-Hant": "開啟研究方法庫，選擇「稀疏效應區間校準」。 固定設計及明確模擬真值；分別報告活躍／零效應涵蓋率、蒙地卡羅誤差及失敗。 可預先聲明 1–4 個方案，同一方法可比較不同區間來源；另報完整效應家族覆蓋、區間評分與假設匹配狀態。分量缺失不回退為條件區間，點態區間不自動具有家族覆蓋保證。 固定原始基因型設計、材料 ID、預先聲明的係數真值及噪聲情境；不從觀測後驗推斷模擬真值。",
+        "en": "Open Research method library and choose “Sparse-effect interval calibration”. Fixed-design benchmark truths; compare 1–4 prespecified configurations, including multiple interval sources from the same method. Retain active/null, per-target and whole-family coverage, Monte Carlo uncertainty, interval score and failed fits. Assumption violations remain explicit misspecification scenarios; measured coverage is not an automatic coverage guarantee. Fixed original genotype design, material IDs and prespecified coefficient truth/noise scenarios; simulation truth is not inferred from an observed posterior.",
+        "fr": "Ouvrez Bibliothèque de méthodes de recherche et choisissez « Étalonnage des intervalles d’effets parcimonieux ». Vérités simulées sur plan fixe ; couverture active/nulle, erreur Monte-Carlo, biais et échecs séparés. Comparez 1 à 4 configurations prédéfinies, avec différentes sources pour une même méthode. Rapportez couverture de la famille entière, score d’intervalle et adéquation des hypothèses. Aucun remplacement implicite par un intervalle conditionnel ; les intervalles ponctuels ne garantissent pas la couverture familiale. Plan génotypique original fixé, identifiants et scénarios prédéfinis de coefficients vrais et de bruit ; la vérité simulée ne provient pas du posterior observé.",
+        "es": "Abra Biblioteca de métodos de investigación y elija «Calibración de intervalos de efectos dispersos». Verdades simuladas con diseño fijo; cobertura activa/nula, error Monte Carlo, sesgo y fallos separados. Compare de 1 a 4 configuraciones preespecificadas, con distintas fuentes dentro del mismo método. Informe cobertura de toda la familia, puntuación de intervalo y compatibilidad de supuestos. No hay sustitución implícita por intervalos condicionales ni garantía familiar automática para intervalos puntuales. Diseño genotípico original fijo, identificadores y escenarios predefinidos de coeficientes verdaderos y ruido; la verdad simulada no se infiere del posterior observado.",
+        "eu-BI": "Ireki Ikerketa-metodoen liburutegia eta aukeratu «Efektu sakabanatuen tarteen kalibrazioa». Diseinu finkoko egia simulatuak; efektu aktibo/nuluen estaldura, Monte Carlo errorea, alborapena eta hutsegiteak. Alderatu aurrez zehaztutako 1–4 konfigurazio, metodo bereko tarte-iturri desberdinak barne. Erakutsi familia osoaren estaldura, tartearen puntuazioa eta hipotesien bateragarritasuna. Ez dago baldintzatutako tarteetara ordezkapen automatikorik, ezta puntuz puntuko tarteentzako familia-bermerik ere. Jatorrizko genotipo-diseinu finkoa, material IDak eta aurrez zehaztutako benetako koefiziente eta zarata egoerak; simulazinoaren egia ez da behatutako posteriorretik ateraten.",
+        "ca": "Obriu Biblioteca de mètodes de recerca i trieu «Calibratge d’intervals d’efectes dispersos». Veritats simulades amb disseny fix; cobertura activa/nul·la, error Monte Carlo, biaix i fallades separats. Compareu d’1 a 4 configuracions preespecificades, amb fonts diferents dins del mateix mètode. Informeu de cobertura de tota la família, puntuació d’interval i compatibilitat dels supòsits. No hi ha substitució implícita per intervals condicionals ni garantia familiar automàtica per als intervals puntuals. Disseny genotípic original fix, identificadors i escenaris predefinits de coeficients veritables i soroll; la veritat simulada no s’infereix del posterior observat."
+      }
+    },
+    {
+      "id": "pipeline_validation",
+      "aliases": [
+        "pipeline_validation",
+        "pipeline validation",
+        "full-pipeline holdout",
+        "nested discovery pipeline",
+        "全流程留出",
+        "完整训练流程",
+        "完整訓練流程",
+        "全流程留出验证",
+        "全流程留出驗證",
+        "Full-pipeline holdout validation",
+        "Validation de toute la chaîne",
+        "Validación de todo el flujo",
+        "Prozesu osoaren balidazinoa",
+        "Validació de tot el flux",
+        "重新学习亲缘、先验和候选之后，能否预测留出的材料？",
+        "重新學習親緣、先驗及候選後，能否預測留出的材料？",
+        "Does the discovery pipeline predict held-out materials after relearning structure, priors and candidates?",
+        "La chaîne prédit-elle le matériel réservé après réapprentissage de la structure, des a priori et des candidats ?",
+        "¿Predice el flujo materiales reservados tras reaprender estructura, previas y candidatos?",
+        "Prozesuak gordetako materialak aurresaten dauz egitura, aurretikoak eta hautagaiak barriro ikasita?",
+        "Prediu el flux materials reservats després de reaprendre estructura, priors i candidats?"
+      ],
+      "view": "method-library",
+      "references": [
+        "pipeline_validation_ref_1",
+        "pipeline_validation_ref_2",
+        "pipeline_validation_ref_3",
+        "pipeline_validation_ref_4",
+        "pipeline_validation_ref_5",
+        "oryvia_complete_methods_20261022"
+      ],
+      "formula": "\\hat b_j\\mid b_j\\sim N(b_j,s_j^2),\\quad b_j\\sim\\sum_k\\pi_kN(0,\\tau_k^2)",
+      "title": {
+        "zh-Hans": "全流程留出验证",
+        "zh-Hant": "全流程留出驗證",
+        "en": "Full-pipeline holdout validation",
+        "fr": "Validation de toute la chaîne",
+        "es": "Validación de todo el flujo",
+        "eu-BI": "Prozesu osoaren balidazinoa",
+        "ca": "Validació de tot el flux"
+      },
+      "text": {
+        "zh-Hans": "本条说明全流程留出验证：每个训练折都重新学习 PCA、K、关联扫描、先验与候选，而不只是预处理和收缩参数。打开研究方法库，选择“全流程留出验证”。 每个内外训练折重新学习预处理、PCA、K、关联扫描、经验先验和候选，再评价留出预测。 未经本队列表型筛选的原始基因型面板、连续结局和材料 ID；群体留出另需明确分组。若只需在每个训练折内重新学习预处理与收缩参数，见「模型对留出的材料或群体，预测表现如何？」。",
+        "zh-Hant": "本條說明全流程留出驗證：每個訓練摺都重新學習 PCA、K、關聯掃描、先驗與候選，而不只是前處理和收縮參數。開啟研究方法庫，選擇「全流程留出驗證」。 各內外訓練折重新學習前處理、PCA、K、關聯掃描、經驗先驗及候選，再評估留出預測。 未經本隊列表現型篩選的原始基因型面板、連續結局及材料 ID；群體留出另需明確分組。若只需在每個訓練摺內重新學習前處理與收縮參數，見「模型對留出的材料或群體，預測表現如何？」。",
+        "en": "This entry covers full-pipeline holdout validation: every training split refits PCA, K, the association scan, the prior and the candidates, not only preprocessing and shrinkage. Open Research method library and select “Full-pipeline holdout validation”. Every inner and outer training split refits preprocessing, PCA, K, null scan, empirical prior and candidate selection before held-out evaluation. Original genotype panel not selected using this cohort’s outcome, continuous outcome and material IDs; group holdout also needs explicit groups. If only preprocessing and shrinkage need relearning in each fold, see “How well does the model predict held-out materials or groups?”.",
+        "fr": "Cette fiche couvre la validation de toute la chaîne sur données réservées : chaque pli réapprend l’ACP, K, le scan, l’a priori et les candidats, et pas seulement le prétraitement et le rétrécissement. Ouvrez Bibliothèque de méthodes de recherche et choisissez « Validation de toute la chaîne ». Chaque pli réapprend prétraitement, ACP, K, scan, a priori empirique et sélection avant l’évaluation réservée. Panel génotypique original non sélectionné avec le résultat de cette cohorte, résultat continu et identifiants ; groupes explicites pour la validation par groupe. Si seuls le prétraitement et le rétrécissement doivent être réappris dans chaque pli, voir « Le modèle prédit-il correctement le matériel ou les groupes réservés ? ».",
+        "es": "Esta entrada cubre la validación de todo el flujo con datos reservados: cada pliegue reaprende el PCA, K, el barrido, la distribución a priori y los candidatos, no solo el preprocesamiento y la contracción. Abra Biblioteca de métodos de investigación y elija «Validación de todo el flujo». Cada pliegue reaprende preprocesamiento, PCA, K, barrido, distribución a priori empírica y selección antes de evaluar reservas. Panel genotípico original no seleccionado con el resultado de esta cohorte, resultado continuo e identificadores; grupos explícitos para retención por grupo. Si basta con reaprender el preprocesamiento y la contracción en cada pliegue, véase «¿Cómo predice el modelo los materiales o grupos reservados?».",
+        "eu-BI": "Sarrera honek prozesu osoaren balidazioa azaltzen dau: prestakuntza-tolestura bakoitzak PCA, K, eskaneoa, aurretiko banaketa eta hautagaiak berriro ikasten dauz, aurreprozesua eta kontrakzioa bakarrik ez. Ireki Ikerketa-metodoen liburutegia eta aukeratu «Prozesu osoaren balidazinoa». Tolestura bakoitzak aurreprozesua, PCA, K, eskaneoa, aurretikoa eta hautaketa barriro ikasten dau balidatu aurretik. Kohorte honen emaitzagaz hautatu bako jatorrizko genotipo-panela, emaitza jarraitua eta material IDak; taldeka baliozkotzeko talde esplizituak behar dira. Pleguetan aurreprozesua eta kontrakzioa soilik berriro ikasi behar badira, ikus «Zelan aurresaten dau ereduak gordetako materialetan edo taldeetan?».",
+        "ca": "Aquesta fitxa explica la validació de tot el flux: cada plec reaprèn el PCA, K, l’escaneig, el prior i els candidats, no només el preprocessament i la contracció. Obriu Biblioteca de mètodes de recerca i trieu «Validació de tot el flux». Cada plec reaprèn preprocessament, PCA, K, escaneig, prior empíric i selecció abans d’avaluar reserves. Panell genotípic original no seleccionat amb el resultat d’aquesta cohort, resultat continu i identificadors; grups explícits per a la validació per grup. Si només cal reaprendre el preprocessament i la contracció a cada plec, vegeu «Com prediu el model els materials o grups reservats?»."
+      }
+    },
+    {
+      "id": "regulatory_network",
+      "aliases": [
+        "regulatory_network",
+        "GHS",
+        "graphical horseshoe",
+        "conditional network",
+        "conditional dependence",
+        "long-distance conditional association",
+        "条件关联网络",
+        "條件關聯網絡",
+        "条件关联网络",
+        "條件關聯網路",
+        "Conditional association network",
+        "Réseau d’associations conditionnelles",
+        "Red de asociaciones condicionales",
+        "Baldintzapeko elkarketa-sarea",
+        "Xarxa d’associacions condicionals",
+        "控制其他测量特征后，哪些基因或表型仍存在条件关联？",
+        "控制其他測量特徵後，哪些基因或表型仍有條件關聯？",
+        "Which measurements remain conditionally associated after accounting for other features?",
+        "Quelles mesures restent associées après ajustement des autres variables ?",
+        "¿Qué medidas siguen asociadas tras ajustar las demás variables?",
+        "Zein neurketek jarraitzen dabe lotuta beste ezaugarriak doituta?",
+        "Quines mesures continuen associades després d’ajustar les altres variables?"
+      ],
+      "view": "method-library",
+      "references": [
+        "regulatory_network_ref_1",
+        "regulatory_network_ref_2",
+        "regulatory_network_ref_3",
+        "oryvia_complete_methods_20261022"
+      ],
+      "formula": "Y^*=Q_2^TL^{-1}Y,\\quad S=Y^{*T}Y^*,\\quad p(\\Omega\\mid S)\\propto |\\Omega|^{(n-r)/2}\\exp[-\\mathrm{tr}(S\\Omega)/2]p(\\Omega)",
+      "title": {
+        "zh-Hans": "条件关联网络",
+        "zh-Hant": "條件關聯網路",
+        "en": "Conditional association network",
+        "fr": "Réseau d’associations conditionnelles",
+        "es": "Red de asociaciones condicionales",
+        "eu-BI": "Baldintzapeko elkarketa-sarea",
+        "ca": "Xarxa d’associacions condicionals"
+      },
+      "text": {
+        "zh-Hans": "打开研究方法库，选择“条件关联网络”。 原生 graphical horseshoe 连续测量条件网络；基因坐标只标记距离，不指定因果方向。 原始连续表达或表型测量、特征与材料 ID；距离标签另需坐标和基因组版本。",
+        "zh-Hant": "開啟研究方法庫，選擇「條件關聯網路」。 原生 graphical horseshoe 連續測量條件網路；基因座標僅標記距離，不指定因果方向。 原始連續表達或表現型測量、特徵與材料 ID；距離標籤另需座標及基因組版本。",
+        "en": "Open Research method library and select “Conditional association network”. Native graphical horseshoe for continuous measurements; genomic coordinates label distances, not causal directions. Original continuous expression or phenotype measurements, feature and material IDs; distance labels also require coordinates and genome build.",
+        "fr": "Ouvrez Bibliothèque de méthodes de recherche et choisissez « Réseau d’associations conditionnelles ». Graphical horseshoe natif pour mesures continues ; les coordonnées indiquent les distances, sans direction causale. Mesures originales continues d’expression ou de phénotype, identifiants des variables et du matériel ; coordonnées et version du génome pour les distances.",
+        "es": "Abra Biblioteca de métodos de investigación y elija «Red de asociaciones condicionales». Graphical horseshoe nativo para medidas continuas; las coordenadas indican distancias, sin dirección causal. Medidas originales continuas de expresión o fenotipo, identificadores de características y materiales; coordenadas y versión del genoma para distancias.",
+        "eu-BI": "Ireki Ikerketa-metodoen liburutegia eta aukeratu «Baldintzapeko elkarketa-sarea». Jatorrizko graphical horseshoe neurketa jarraituetarako; koordenatuek distantziak ematen dabez, ez norabide kausala. Jatorrizko adierazpen edo fenotipo neurketa jarraituak, ezaugarri eta material IDak; distantzia-etiketek koordenatuak eta genoma-bertsinoa behar dabez.",
+        "ca": "Obriu Biblioteca de mètodes de recerca i trieu «Xarxa d’associacions condicionals». Graphical horseshoe natiu per a mesures contínues; les coordenades indiquen distàncies, sense direcció causal. Mesures originals contínues d’expressió o fenotip, identificadors de característiques i materials; coordenades i versió del genoma per a les distàncies."
+      }
+    },
+    {
+      "id": "carrier_comparison",
+      "aliases": [
+        "carrier_comparison",
+        "carrier interaction",
+        "carrierinteraction",
+        "carrier pair product",
+        "Cliff delta",
+        "probability of superiority",
+        "携带者交互",
+        "攜帶者交互",
+        "等级优势",
+        "等級優勢",
+        "携带者交互与等级比较",
+        "攜帶者交互與等級比較",
+        "Carrier interactions and ordered contrasts",
+        "Interactions de porteurs et contrastes ordonnés",
+        "Interacciones de portadores y contrastes ordenados",
+        "Eroaleen interakzinoak eta kontraste ordenatuak",
+        "Interaccions de portadors i contrastos ordenats",
+        "两个携带状态是否存在交互？原始等级优势与调整后方向是否一致？",
+        "兩個攜帶狀態是否存在互作？原始等級優勢與調整後方向是否一致？",
+        "Do two carrier states interact, and do raw ordered contrasts agree with adjusted directions?",
+        "Deux états porteurs interagissent-ils, et les contrastes ordonnés concordent-ils avec les directions ajustées ?",
+        "¿Interactúan dos estados portadores y concuerdan los contrastes ordinales con las direcciones ajustadas?",
+        "Bi eroale-egoerek interakzinoa dabe, eta kontraste ordenatuak doitutako norabideekin bat datoz?",
+        "Interaccionen dos estats portadors i concorden els contrastos ordinals amb les direccions ajustades?"
+      ],
+      "view": "method-library",
+      "references": [
+        "carrier_comparison_ref_1",
+        "carrier_comparison_ref_2",
+        "carrier_comparison_ref_3",
+        "carrier_comparison_ref_4",
+        "carrier_comparison_ref_5",
+        "carrier_comparison_ref_6",
+        "oryvia_complete_methods_20261022"
+      ],
+      "formula": "y=C\\gamma+\\beta_Aa+\\beta_Bb+\\beta_{AB}ab+\\epsilon,\\quad\\epsilon\\sim N(0,\\sigma^2\\Omega)",
+      "title": {
+        "zh-Hans": "携带者交互与等级比较",
+        "zh-Hant": "攜帶者交互與等級比較",
+        "en": "Carrier interactions and ordered contrasts",
+        "fr": "Interactions de porteurs et contrastes ordonnés",
+        "es": "Interacciones de portadores y contrastes ordenados",
+        "eu-BI": "Eroaleen interakzinoak eta kontraste ordenatuak",
+        "ca": "Interaccions de portadors i contrastos ordenats"
+      },
+      "text": {
+        "zh-Hans": "打开研究方法库，选择“携带者交互与等级比较”。 原始 0/1 携带者四格交互、GLS 效应及材料删除；等级优势与明确量表的调整效应并列。 原始 0／1 携带列、表型与材料 ID，明确成对列或单个暴露；调整等级评分需显式给定。",
+        "zh-Hant": "開啟研究方法庫，選擇「攜帶者交互與等級比較」。 原始 0/1 攜帶者四格互作、GLS 效應及材料刪除；等級優勢與明確量表之調整效應並列。 原始 0／1 攜帶欄、表現型及材料 ID，明確成對欄或單一暴露；調整等級評分需明確給定。",
+        "en": "Open Research method library and select “Carrier interactions and ordered contrasts”. Original 0/1 four-state carrier interaction, GLS and material deletion; ordered superiority alongside explicitly scaled adjustment. Original 0/1 carrier columns, phenotype and material IDs, explicit pairs or one exposure; adjusted ordinal scores must be supplied explicitly.",
+        "fr": "Ouvrez Bibliothèque de méthodes de recherche et choisissez « Interactions de porteurs et contrastes ordonnés ». Interaction de quatre états 0/1, GLS et retrait de matériel ; supériorité ordonnée et ajustement sur échelle déclarée. Colonnes originales de portage 0/1, phénotype et identifiants, paires explicites ou une exposition ; scores ordinaux ajustés fournis explicitement.",
+        "es": "Abra Biblioteca de métodos de investigación y elija «Interacciones de portadores y contrastes ordenados». Interacción de cuatro estados 0/1, GLS y eliminación de materiales; superioridad ordinal y ajuste en escala declarada. Columnas originales de portadores 0/1, fenotipo e identificadores, pares explícitos o una exposición; puntuaciones ordinales ajustadas explícitas.",
+        "eu-BI": "Ireki Ikerketa-metodoen liburutegia eta aukeratu «Eroaleen interakzinoak eta kontraste ordenatuak». Jatorrizko lau 0/1 egoeren interakzinoa, GLS eta material-kentzea; nagusitasun ordenatua eta eskala esplizituko doikuntza. Jatorrizko 0/1 eramaile-zutabeak, fenotipoa eta material IDak, bikote esplizituak edo esposizino bat; doitutako puntuazino ordinalak berariaz emon behar dira.",
+        "ca": "Obriu Biblioteca de mètodes de recerca i trieu «Interaccions de portadors i contrastos ordenats». Interacció de quatre estats 0/1, GLS i retirada de materials; superioritat ordinal i ajust en escala declarada. Columnes originals de portadors 0/1, fenotip i identificadors, parelles explícites o una exposició; puntuacions ordinals ajustades explícites."
+      }
+    },
+    {
+      "id": "robust_loss",
+      "aliases": [
+        "robust_loss",
+        "Huber regression",
+        "Student-t regression",
+        "Cook distance",
+        "DFBETAS",
+        "稳健损失",
+        "穩健損失",
+        "材料影响",
+        "稳健损失与材料影响",
+        "穩健損失與材料影響",
+        "Robust loss and material influence",
+        "Pertes robustes et influence des individus",
+        "Pérdidas robustas e influencia de materiales",
+        "Galera sendoak eta materialen eragina",
+        "Pèrdues robustes i influència dels materials",
+        "效应是否由极端残差或少数材料主导？",
+        "效應是否由極端殘差或少數材料主導？",
+        "Are effects driven by extreme residuals or a few materials?",
+        "Les effets dépendent-ils de résidus extrêmes ou de quelques individus ?",
+        "¿Los efectos dependen de residuos extremos o de pocos materiales?",
+        "Hondar muturrekoek edo material gutxi batzuek gidatzen dabez efektuak?",
+        "Els efectes depenen de residus extrems o de pocs materials?"
+      ],
+      "view": "method-library",
+      "references": [
+        "robust_loss_ref_1",
+        "robust_loss_ref_2",
+        "robust_loss_ref_3",
+        "robust_loss_ref_4",
+        "robust_loss_ref_5",
+        "robust_loss_ref_6",
+        "robust_loss_guide"
+      ],
+      "formula": "\\widehat b=\\arg\\min_b\\sum_i\\rho_c((y_i-x_i^Tb)/s_0),\\quad\\rho_c(u)=\\begin{cases}u^2/2&|u|\\le c\\\\c|u|-c^2/2&|u|>c\\end{cases}",
+      "title": {
+        "zh-Hans": "稳健损失与材料影响",
+        "zh-Hant": "穩健損失與材料影響",
+        "en": "Robust loss and material influence",
+        "fr": "Pertes robustes et influence des individus",
+        "es": "Pérdidas robustas e influencia de materiales",
+        "eu-BI": "Galera sendoak eta materialen eragina",
+        "ca": "Pèrdues robustes i influència dels materials"
+      },
+      "text": {
+        "zh-Hans": "打开研究方法库，选择“稳健损失与材料影响”。 对同一候选比较 OLS、Huber 与 Student-t 回归，保留原单位系数、残差权重、收敛状态及 OLS 材料影响诊断。 独立材料 ID、连续表型、数值候选列和协变量；明确确认每行是独立材料。 默认、手动或按训练折 MAE 选择损失参数；不自动删材料。Huber 和 Student-t 不输出未经校准的 P 值或区间。",
+        "zh-Hant": "開啟研究方法庫，選擇「穩健損失與材料影響」。 對同一候選比較 OLS、Huber 與 Student-t 迴歸，保留原單位係數、殘差權重、收斂狀態及 OLS 材料影響診斷。 獨立材料 ID、連續表型、數值候選欄和共變量；明確確認每列為獨立材料。 選擇預設、手動或以訓練折 MAE 選擇損失參數；不自動刪除材料。Huber 和 Student-t 不輸出未校準的 P 值或區間。",
+        "en": "Open Research methods and select “Robust loss and material influence”. Compare OLS, Huber and Student-t regression for the same marker, retaining original-unit coefficients, residual weights, convergence and OLS material-influence diagnostics. Independent material IDs, continuous phenotype, numeric marker columns and covariates; explicitly confirm one independent material per row. Use defaults, manual parameters or training-fold MAE selection. Materials are not automatically deleted. Huber and Student-t return no uncalibrated P values or intervals.",
+        "fr": "Ouvrez Méthodes de recherche et choisissez « Pertes robustes et influence des individus ». Comparez OLS, Huber et Student-t pour un même marqueur ; conservez les coefficients dans leurs unités, les poids résiduels, la convergence et les diagnostics d’influence OLS. Identifiants indépendants, phénotype continu, marqueurs numériques et covariables ; confirmez un individu indépendant par ligne. Choisissez les valeurs par défaut, les paramètres manuels ou la MAE sur plis d’apprentissage. Aucun individu n’est supprimé automatiquement. Huber et Student-t ne produisent pas de valeurs P ni d’intervalles non calibrés.",
+        "es": "Abra Métodos de investigación y elija «Pérdidas robustas e influencia de materiales». Compare OLS, Huber y Student-t para el mismo marcador, conservando coeficientes en unidades originales, pesos residuales, convergencia y diagnósticos de influencia OLS. Identificadores independientes, fenotipo continuo, marcadores numéricos y covariables; confirme un material independiente por fila. Elija valores predeterminados, parámetros manuales o selección por MAE en particiones de entrenamiento. No se eliminan materiales automáticamente. Huber y Student-t no generan valores P ni intervalos sin calibrar.",
+        "eu-BI": "Ireki Ikerketa-metodoak eta aukeratu «Galera sendoak eta materialen eragina». Alderatu OLS, Huber eta Student-t markatzaile berean, jatorrizko unitateko koefizienteak, hondarren pisuak, konbergentzia eta OLS eragin-diagnostikoak gordeta. Material independenteen IDak, fenotipo jarraitua, markatzaile numerikoak eta kobariableak; baieztatu lerro bakoitza material independentea dala. Erabili lehenetsitako parametroak, eskuzkoak edo entrenamendu-zatien MAE hautaketa. Ez da materialik automatikoki kentzen. Huber eta Student-t metodoek ez dabe kalibratu bako P baliorik edo tarterik sortzen.",
+        "ca": "Obriu Mètodes de recerca i trieu «Pèrdues robustes i influència dels materials». Compareu OLS, Huber i Student-t per al mateix marcador, conservant coeficients en unitats originals, pesos residuals, convergència i diagnòstics d’influència OLS. Identificadors independents, fenotip continu, marcadors numèrics i covariables; confirmeu un material independent per fila. Trieu valors predeterminats, paràmetres manuals o selecció per MAE en particions d’entrenament. No s’eliminen materials automàticament. Huber i Student-t no generen valors P ni intervals sense calibrar."
+      }
+    },
+    {
+      "id": "distribution_shift",
+      "aliases": [
+        "distribution_shift",
+        "MMD",
+        "distribution shift",
+        "covariate shift",
+        "群体偏移",
+        "群體偏移",
+        "群体分布偏移",
+        "群體分布偏移",
+        "Cohort distribution shift",
+        "Décalage de distribution entre cohortes",
+        "Cambio de distribución entre cohortes",
+        "Kohorteen banaketa-aldaketa",
+        "Canvi de distribució entre cohorts",
+        "两个群体的测量分布改变了多少？",
+        "兩個群體的測量分布改變了多少？",
+        "How much do measurement distributions differ between two cohorts?",
+        "Dans quelle mesure les distributions diffèrent-elles entre deux cohortes ?",
+        "¿Cuánto difieren las distribuciones entre dos cohortes?",
+        "Zenbat aldatzen dira neurketen banaketak bi kohorteen artean?",
+        "Quant difereixen les distribucions entre dues cohorts?"
+      ],
+      "view": "method-library",
+      "references": [
+        "distribution_shift_ref_1",
+        "distribution_shift_ref_2",
+        "distribution_shift_ref_3",
+        "distribution_shift_ref_4",
+        "distribution_shift_guide"
+      ],
+      "formula": "\\mathrm{SMD}_j=\\frac{\\bar x_{1j}-\\bar x_{0j}}{\\sqrt{(s_{1j}^2+s_{0j}^2)/2}}",
+      "title": {
+        "zh-Hans": "群体分布偏移",
+        "zh-Hant": "群體分布偏移",
+        "en": "Cohort distribution shift",
+        "fr": "Décalage de distribution entre cohortes",
+        "es": "Cambio de distribución entre cohortes",
+        "eu-BI": "Kohorteen banaketa-aldaketa",
+        "ca": "Canvi de distribució entre cohorts"
+      },
+      "text": {
+        "zh-Hans": "打开研究方法库，选择“群体分布偏移”。 比较逐特征标准化均值差与高斯核 MMD；在明确独立性和可交换设计后，可作组内受限置换。 材料 ID、数值特征、两组标签和参考组；需要分层时提供可交换区组。 带宽默认采用不读取标签的合并样本距离规则，也可手动设置。检查用于诊断偏移，不修改表型、基因型或关联效应。",
+        "zh-Hant": "開啟研究方法庫，選擇「群體分布偏移」。 比較逐特徵標準化均值差與高斯核 MMD；明確獨立性及可交換設計後，可作分層內受限置換。 材料 ID、數值特徵、兩組標籤和參考組；需要分層時提供可交換區組。 帶寬預設採用不讀取標籤的合併樣本距離規則，也可手動設定。檢查用於診斷偏移，不修改表型、基因型或關聯效應。",
+        "en": "Open Research methods and select “Cohort distribution shift”. Compare feature-level standardized mean differences and Gaussian-kernel MMD; enable within-stratum permutations after confirming independence and exchangeability. Material IDs, numeric features, two group labels and a reference group; provide exchangeability strata when required. Bandwidth defaults to a label-blind pooled-distance rule and can be set manually. This diagnoses shift without editing phenotypes, genotypes or association effects.",
+        "fr": "Ouvrez Méthodes de recherche et choisissez « Décalage de distribution entre cohortes ». Comparez les différences moyennes standardisées et la MMD à noyau gaussien ; activez les permutations par strate après confirmation de l’indépendance et de l’échangeabilité. Identifiants, caractéristiques numériques, deux groupes et groupe de référence ; indiquez les strates d’échangeabilité si nécessaire. La largeur du noyau suit par défaut une règle de distance sans étiquettes ; un réglage manuel est possible. Le diagnostic ne modifie ni phénotypes, ni génotypes, ni effets d’association.",
+        "es": "Abra Métodos de investigación y elija «Cambio de distribución entre cohortes». Compare diferencias de medias estandarizadas y MMD con núcleo gaussiano; active permutaciones dentro de estratos tras confirmar independencia e intercambiabilidad. Identificadores, características numéricas, dos grupos y grupo de referencia; aporte estratos de intercambiabilidad si procede. El ancho del núcleo usa por defecto distancias conjuntas sin etiquetas y admite ajuste manual. El diagnóstico no modifica fenotipos, genotipos ni efectos de asociación.",
+        "eu-BI": "Ireki Ikerketa-metodoak eta aukeratu «Kohorteen banaketa-aldaketa». Alderatu ezaugarrien batezbesteko-alde estandarizatuak eta kernel gaussiarreko MMD; gaitu geruza barruko permutazinoak independentzia eta trukagarritasuna baieztatu ondoren. Materialen IDak, ezaugarri numerikoak, bi talde eta erreferentzia-taldea; emon trukagarritasun-geruzak behar diranean. Kernelaren zabalera etiketa bako distantzien bidez ezartzen da lehenespenez, edo eskuz. Diagnostikoak ez dau fenotiporik, genotiporik edo elkarketa-efekturik aldatzen.",
+        "ca": "Obriu Mètodes de recerca i trieu «Canvi de distribució entre cohorts». Compareu diferències de mitjanes estandarditzades i MMD amb nucli gaussià; activeu permutacions dins d’estrats després de confirmar independència i intercanviabilitat. Identificadors, característiques numèriques, dos grups i grup de referència; aporteu estrats d’intercanviabilitat si cal. L’amplada del nucli usa per defecte distàncies conjuntes sense etiquetes i admet ajust manual. El diagnòstic no modifica fenotips, genotips ni efectes d’associació."
+      }
+    },
+    {
+      "id": "diffusion_validation",
+      "aliases": [
+        "diffusion_validation",
+        "graph heat diffusion",
+        "held-out diffusion",
+        "diffusion validation",
+        "图扩散",
+        "圖擴散",
+        "图扩散留出验证",
+        "圖擴散留出驗證",
+        "Held-out graph diffusion validation",
+        "Validation réservée de diffusion sur graphe",
+        "Validación reservada de difusión en grafos",
+        "Grafoko difusinoaren erreserba-balidazinoa",
+        "Validació reservada de difusió en grafs",
+        "独立生物网络能否预测未参与拟合的测量？",
+        "獨立生物網路能否預測未參與擬合的測量？",
+        "Can an independent biological network predict measurements excluded from fitting?",
+        "Un réseau biologique indépendant prédit-il des mesures exclues de l’ajustement ?",
+        "¿Puede una red biológica independiente predecir mediciones excluidas del ajuste?",
+        "Sare biologiko independente batek doikuntzatik kanpoko neurketak aurresan ahal dauz?",
+        "Una xarxa biològica independent pot predir mesures excloses de l’ajust?"
+      ],
+      "view": "method-library",
+      "references": [
+        "diffusion_validation_ref_1",
+        "diffusion_validation_ref_2",
+        "diffusion_validation_ref_3",
+        "diffusion_validation_ref_4",
+        "diffusion_validation_ref_5",
+        "diffusion_validation_guide"
+      ],
+      "formula": "L=D-W,\\quad\\widetilde L=L/\\lambda_{\\max}(L),\\quad K_\\tau=\\exp(-\\tau\\widetilde L)",
+      "title": {
+        "zh-Hans": "图扩散留出验证",
+        "zh-Hant": "圖擴散留出驗證",
+        "en": "Held-out graph diffusion validation",
+        "fr": "Validation réservée de diffusion sur graphe",
+        "es": "Validación reservada de difusión en grafos",
+        "eu-BI": "Grafoko difusinoaren erreserba-balidazinoa",
+        "ca": "Validació reservada de difusió en grafs"
+      },
+      "text": {
+        "zh-Hans": "打开研究方法库，选择“图扩散留出验证”。 在外部图上构造热核，仅以训练节点信号预测预先留出的节点；与训练均值基线比较，调参只使用训练节点。 节点 ID、非负对称邻接矩阵、同尺度信号及留出节点；图必须独立于全部待分析信号，记录其来源。 可选固定扩散尺度或训练集内部交叉验证。预测值单独保存，不替换观测，也不作为新增独立材料；此处是图热扩散，不是生成式扩散模型。",
+        "zh-Hant": "開啟研究方法庫，選擇「圖擴散留出驗證」。 在外部圖上構造熱核，僅以訓練節點信號預測預先留出的節點；與訓練均值基線比較，調參只使用訓練節點。 節點 ID、非負對稱鄰接矩陣、同尺度信號及留出節點；圖必須獨立於全部待分析信號，記錄其來源。 可選固定擴散尺度或訓練集內交叉驗證。預測值另行保存，不替換觀測或充當新增獨立材料；此處為圖熱擴散，不是生成式擴散模型。",
+        "en": "Open Research methods and select “Held-out graph diffusion validation”. Construct a heat kernel on an external graph and predict prespecified held-out nodes using training-node signals only; compare with the training-mean baseline and tune only within training nodes. Node IDs, symmetric nonnegative adjacency, commensurate signals and held-out node IDs; the graph must be independent of all analyzed signals and its source recorded. Choose a fixed diffusion scale or inner training-only CV. Predictions remain separate from observations and are not new independent materials. This is graph heat diffusion, not generative diffusion.",
+        "fr": "Ouvrez Méthodes de recherche et choisissez « Validation réservée de diffusion sur graphe ». Construisez un noyau de chaleur sur un graphe externe et prédisez les nœuds réservés à partir des seuls signaux d’apprentissage ; comparez à la moyenne d’apprentissage, avec réglage interne. Identifiants des nœuds, matrice symétrique non négative, signaux comparables et nœuds réservés ; graphe indépendant de tous les signaux analysés et source documentée. Choisissez une échelle fixe ou une validation croisée interne. Les prédictions restent séparées des observations et ne constituent pas de nouveaux individus. Il s’agit de diffusion thermique sur graphe, pas de diffusion générative.",
+        "es": "Abra Métodos de investigación y elija «Validación reservada de difusión en grafos». Construya un núcleo de calor en un grafo externo y prediga nodos reservados usando solo señales de entrenamiento; compare con la media de entrenamiento y ajuste solo dentro de ese conjunto. Identificadores de nodos, adyacencia simétrica no negativa, señales comparables y nodos reservados; el grafo debe ser independiente de todas las señales analizadas y tener fuente documentada. Elija una escala fija o validación cruzada interna. Las predicciones se guardan separadas y no representan nuevos materiales independientes. Es difusión térmica en grafos, no difusión generativa.",
+        "eu-BI": "Ireki Ikerketa-metodoak eta aukeratu «Grafoko difusinoaren erreserba-balidazinoa». Eraiki bero-kernela kanpoko grafoan eta aurresan erreserbatutako nodoak entrenamenduko seinaleekin bakarrik; alderatu entrenamendu-batezbestekoarekin eta doitu parametroak entrenamenduaren barruan. Nodoen IDak, auzokidetasun simetriko ez-negatiboa, eskala bateragarriko seinaleak eta erreserbako nodoak; grafoa aztertutako seinale guztietatik independentea izan behar da, iturria adierazita. Aukeratu eskala finkoa edo barneko balidazino gurutzatua. Aurresanak behaketetatik bereiz gordeten dira eta ez dira material independente barriak. Grafoko bero-difusinoa da, ez difusino sortzailea.",
+        "ca": "Obriu Mètodes de recerca i trieu «Validació reservada de difusió en grafs». Construïu un nucli de calor en un graf extern i prediueu nodes reservats només amb senyals d’entrenament; compareu amb la mitjana d’entrenament i ajusteu dins d’aquest conjunt. Identificadors de nodes, adjacència simètrica no negativa, senyals comparables i nodes reservats; el graf ha de ser independent de tots els senyals analitzats i tenir una font documentada. Trieu una escala fixa o validació creuada interna. Les prediccions es desen separades i no són nous materials independents. És difusió tèrmica en grafs, no difusió generativa."
+      }
+    }
+  ],
+  "catalogue_endpoint": "/api/exploration-catalog",
+  "model_adapter": {
+    "enabled": false,
+    "model": null
+  },
+  "scope": "Terminology and navigation; no inference or result modification."
+}

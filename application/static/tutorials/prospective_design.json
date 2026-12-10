@@ -1,0 +1,98 @@
+{
+  "schema": "oryvia.research_task.v1",
+  "module": "method_library",
+  "request": {
+    "method_id": "observation_likelihood",
+    "synthetic": true,
+    "config": {
+      "kind": "prospective_design"
+    },
+    "payload": {
+      "provenance": {
+        "synthetic": true
+      },
+      "observation_design": {
+        "parameters": [
+          {
+            "id": "height_A",
+            "unit": "cm"
+          },
+          {
+            "id": "height_B",
+            "unit": "cm"
+          }
+        ],
+        "covariance": [
+          [
+            1,
+            "1/2"
+          ],
+          [
+            "1/2",
+            1
+          ]
+        ],
+        "covariance_source": "Synthetic externally specified covariance for the two calibrated height components; the conditioning model is held fixed.",
+        "parameter_law": "single_conditional_gaussian",
+        "contrast": {
+          "id": "A-minus-B",
+          "unit": "cm",
+          "coefficients": {
+            "height_A": 1,
+            "height_B": -1
+          },
+          "basis": "Difference in two synthetic height components specified before choosing a readout.",
+          "predeclared": true
+        },
+        "cost_unit": "instrument minute",
+        "candidates": [
+          {
+            "id": "difference",
+            "readout_unit": "cm",
+            "loadings": {
+              "height_A": 1,
+              "height_B": -1
+            },
+            "noise_variance": 1,
+            "operator_source": "Fixed synthetic readout calibration for difference.",
+            "noise_source": "Fixed synthetic repeat-readout variance for difference.",
+            "independence_basis": "Generated with independent Gaussian readout errors, conditional on the two latent heights.",
+            "independent_new_noise": true,
+            "cost": 10,
+            "cost_source": "Predeclared synthetic instrument-time schedule."
+          },
+          {
+            "id": "sum",
+            "readout_unit": "cm",
+            "loadings": {
+              "height_A": 1,
+              "height_B": 1
+            },
+            "noise_variance": "1/1000",
+            "operator_source": "Fixed synthetic readout calibration for sum.",
+            "noise_source": "Fixed synthetic repeat-readout variance for sum.",
+            "independence_basis": "Generated with independent Gaussian readout errors, conditional on the two latent heights.",
+            "independent_new_noise": true,
+            "cost": 2,
+            "cost_source": "Predeclared synthetic instrument-time schedule."
+          },
+          {
+            "id": "A-only",
+            "readout_unit": "cm",
+            "loadings": {
+              "height_A": 1,
+              "height_B": 0
+            },
+            "noise_variance": "1/4",
+            "operator_source": "Fixed synthetic readout calibration for A-only.",
+            "noise_source": "Fixed synthetic repeat-readout variance for A-only.",
+            "independence_basis": "Generated with independent Gaussian readout errors, conditional on the two latent heights.",
+            "independent_new_noise": true,
+            "cost": 1,
+            "cost_source": "Predeclared synthetic instrument-time schedule."
+          }
+        ]
+      }
+    }
+  }
+}

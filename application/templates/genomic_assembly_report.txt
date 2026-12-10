@@ -1,0 +1,5 @@
+# Assembly name: ORYVIA_synthetic_reference
+# RefSeq assembly accession: GCF_999999999.1
+# GenBank assembly accession: GCA_999999999.1
+# Sequence-Name	Sequence-Role	Assigned-Molecule	Assigned-Molecule-Location/Type	GenBank-Accn	Relationship	RefSeq-Accn	Assembly-Unit	Sequence-Length	UCSC-style-name
+1	assembled-molecule	1	Chromosome	CM999999.1	=	NC_999999.1	Primary Assembly	5000	chr1

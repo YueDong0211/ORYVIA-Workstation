@@ -1,0 +1,50 @@
+[
+  {
+    "source": "trait_1",
+    "target": "trait_2",
+    "weight": 0.12612596518107638,
+    "absolute_weight": 0.12612596518107638,
+    "sign": "positive",
+    "complete_row_n": 70
+  },
+  {
+    "source": "trait_1",
+    "target": "trait_3",
+    "weight": -0.044408163960921176,
+    "absolute_weight": 0.044408163960921176,
+    "sign": "negative",
+    "complete_row_n": 70
+  },
+  {
+    "source": "trait_1",
+    "target": "trait_4",
+    "weight": 0.07235570135885032,
+    "absolute_weight": 0.07235570135885032,
+    "sign": "positive",
+    "complete_row_n": 70
+  },
+  {
+    "source": "trait_2",
+    "target": "trait_3",
+    "weight": -0.028879129451923967,
+    "absolute_weight": 0.028879129451923967,
+    "sign": "negative",
+    "complete_row_n": 70
+  },
+  {
+    "source": "trait_2",
+    "target": "trait_4",
+    "weight": 0.27846652864847277,
+    "absolute_weight": 0.27846652864847277,
+    "sign": "positive",
+    "complete_row_n": 70
+  },
+  {
+    "source": "trait_3",
+    "target": "trait_4",
+    "weight": -0.0027549411996209876,
+    "absolute_weight": 0.0027549411996209876,
+    "sign": "negative",
+    "complete_row_n": 70
+  }
+]

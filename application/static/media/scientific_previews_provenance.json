@@ -1,0 +1,76 @@
+{
+  "schema": "ORYVIA_HOME_SCIENTIFIC_PREVIEWS_V1",
+  "updated_date": "2026-11-26",
+  "data_kind": "synthetic example; not a biological research result",
+  "locale": "en",
+  "source_run_id": "20261014T050842Z_0e8d02",
+  "source_result_relative": "examples/saved_runs/20261014T050842Z_0e8d02/results.json.gz",
+  "source_file_sha256": "3ac9cd7175cd7a0f1f886e1adfec2f79d7618876332417346e663a631f3f7969",
+  "model_fit_performed": false,
+  "new_posterior_created": false,
+  "source_file_unchanged": true,
+  "assets": [
+    {
+      "file": "workstation-effect-example.png",
+      "sha256": "60b115217eac9cdd80be324749ef23fb8e8ea066da6f23296491bf3dedf852ac",
+      "previous_sha256": "e237f65d5d7d2aead61e1c8959a817f90032103fa51f8ff5884a5b8b79636567",
+      "operation": "rerendered from packaged synthetic saved tables",
+      "settings": {
+        "layout": "forest_table",
+        "trait": "trait_1",
+        "fields": [
+          "hap",
+          "og",
+          "carriers",
+          "risk"
+        ],
+        "model": "conservative",
+        "limit": 10,
+        "width_mm": 183,
+        "dpi": 300,
+        "locale": "en",
+        "palette": "natural",
+        "renderer": "ORYVIA_PUBLICATION_V1",
+        "include_tiff": false,
+        "interval_caps": true,
+        "marker": "circle"
+      },
+      "preview_page": 1,
+      "full_rendered_pages": 4,
+      "preview_scope": "First automatically paginated page of the saved forest_table export. The complete export has 4 pages.",
+      "qa": {
+        "collision": "PASS",
+        "minimum_text_pt": 6.5,
+        "alignment": "PASS"
+      }
+    },
+    {
+      "file": "workstation-heatmap-example.png",
+      "sha256": "3ead09aa26deb29d8ff9cd821ec0215d20c8ddbcd4b75e6276d2946e53b65638",
+      "previous_sha256": "438e80dd48edd29fdace6707a189c7d471f2b5f2a989ce6d3de9e1bec9d91204",
+      "operation": "rerendered from packaged synthetic saved tables",
+      "settings": {
+        "layout": "response_heatmap",
+        "model": "conservative",
+        "fields": [],
+        "palette": "accessible",
+        "width_mm": 183,
+        "dpi": 300,
+        "limit": 10,
+        "locale": "en",
+        "title": "Saved response profiles · synthetic example",
+        "include_tiff": false,
+        "interval_caps": true,
+        "marker": "circle"
+      },
+      "preview_page": 1,
+      "full_rendered_pages": 2,
+      "preview_scope": "First automatically paginated page of the saved response_heatmap export. The complete export has 2 pages.",
+      "qa": {
+        "collision": "PASS",
+        "minimum_text_pt": 6.5,
+        "alignment": "NOT APPLICABLE"
+      }
+    }
+  ]
+}

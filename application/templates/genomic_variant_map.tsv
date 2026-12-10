@@ -1,0 +1,7 @@
+marker_id	chromosome	position	ref	alt
+SIM_LEAD	chr1	1000	A	G
+SIM_TAG1	chr1	1100	C	T
+SIM_LOW	chr1	1200	A	C
+SIM_TAG2	chr1	1400	G	T
+SIM_MONO	chr1	1800	A	T
+SIM_FAR	chr1	3000	C	G

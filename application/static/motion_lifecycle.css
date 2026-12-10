@@ -1,0 +1,24 @@
+/* One entrance layer; route changes animate only the new workspace. */
+/* Round 7: nothing is hidden while the workspace loads; the cover (index.html) is the first paint. */
+/* The bootstrap notice is fixed under the top bar, so it never moves the page. */
+#oryviaBootNotice{position:fixed;top:calc(var(--oryvia-header-height,54px) + 12px);left:50%;transform:translateX(-50%);z-index:1200;display:flex;align-items:center;gap:var(--space-3);width:max-content;max-width:calc(100vw - 32px);margin:0;box-shadow:var(--shadow-popover)}
+#oryviaBootNotice p{margin:0}
+#oryviaBootNotice{color:var(--color-text);background:var(--color-surface);border:1px solid var(--color-border-control);text-align:start;font-size:var(--text-base);line-height:1.45}
+#oryviaBootNotice button[hidden]{display:none}
+html.oryvia-intro-open{overflow:hidden}
+#oryviaIntro{z-index:2147483001;transition:opacity var(--duration-base) cubic-bezier(.22,.61,.36,1);transform:none;isolation:isolate}
+#oryviaIntro.intro-exit{opacity:0;transform:none;pointer-events:none}
+#oryviaIntro .intro-brand button{animation:none;opacity:1;min-height:44px;min-width:160px;font-size:var(--text-base);letter-spacing:.08em;cursor:pointer}
+#oryviaIntro .intro-wordmark,#oryviaIntro .intro-chinese,#oryviaIntro .intro-rule,#oryviaIntro .intro-brand p{animation:none;opacity:1;transform:none}
+#oryviaIntro .intro-brand img{animation:oryviaMarkArrive .65s cubic-bezier(.2,.65,.3,1) both;filter:none}
+#oryviaIntro .intro-brand button:focus-visible{outline:2px solid #dce8b9;outline-offset:5px}
+#oryviaIntro .intro-bottom{text-align:center;max-width:90vw;line-height:1.7}
+#oryviaIntro .intro-chinese{font-style:normal}
+#oryviaIntro .intro-brand p{max-width:85vw;text-align:center;line-height:1.9;letter-spacing:.12em}
+body.screen-transition .shell:after{display:none!important}
+#main.oryvia-page-rotate{animation:none!important;transform:none!important}
+body[data-view]:not(.oryvia-at-home) #natureStage{opacity:0!important}
+body.oryvia-background-suspended .cinematic-light,body.oryvia-background-suspended .cinematic-dust i{animation-play-state:paused!important}
+@keyframes oryviaMarkArrive{from{opacity:.65;transform:translateY(5px) scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#oryviaIntro{transition:none}#oryviaIntro *{animation:none!important}}
+@media(max-width:600px){#oryviaIntro .intro-brand p{font-size:11px;letter-spacing:.06em}#oryviaIntro .intro-bottom{font-size:8px;letter-spacing:.12em}}

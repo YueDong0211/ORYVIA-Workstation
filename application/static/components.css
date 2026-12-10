@@ -1,0 +1,600 @@
+/* Shared components (ui_quality_standard 2.1 to 2.4). Loaded before results.css and notice.css,
+   which come last in the cascade, so these rules hold for every page that uses the classes below.
+   Colour, size and spacing come from tokens.css only. No important flags here.
+
+   Stepper: numbered dots, the label beside each dot, a line that connects the steps, and a real gap
+   between them. Used by the new-analysis page; other pages adopt it through the same classes.
+   Buttons: three levels. Primary: one per view, filled. Secondary: outlined. Text: no border.
+   Every button label is 14 px or more.
+   Cards: one style. A card does not contain a card. */
+
+/* ---- Stepper ---- */
+body :is(.gs-stepnav, .oy-stepper) {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: var(--space-4) 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+  background: none;
+  border: 0;
+  position: static;
+}
+body :is(.gs-stepnav, .oy-stepper) > li {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  gap: var(--space-3);
+}
+body :is(.gs-stepnav, .oy-stepper) > li:last-child {
+  flex: 0 0 auto;
+}
+/* The connector: a 2 px rule between two dots; it takes the room the label leaves. */
+body :is(.gs-stepnav, .oy-stepper) > li:not(:last-child)::after {
+  content: "";
+  flex: 1 1 auto;
+  min-width: var(--space-6);
+  height: 2px;
+  margin: 0 var(--space-3);
+  background: var(--color-border-control);
+}
+body :is(.gs-stepnav, .oy-stepper) > li.is-on:not(:last-child)::after {
+  background: var(--color-accent);
+}
+body :is(.gs-stepnav, .oy-stepper) button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: auto;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-base);
+  line-height: var(--leading-tight);
+  text-align: start;
+  cursor: pointer;
+  white-space: nowrap;
+}
+body :is(.gs-stepnav, .oy-stepper) button > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-control);
+  background: var(--color-surface);
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-heading);
+}
+body :is(.gs-stepnav, .oy-stepper) li.is-on button {
+  color: var(--color-text);
+}
+body :is(.gs-stepnav, .oy-stepper) li.is-on button > span {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+body :is(.gs-stepnav, .oy-stepper) button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---- Buttons: primary, secondary, text. Labels never below 14 px. ---- */
+body .button,
+body .button.small,
+body .gs-btn {
+  font-size: var(--text-base);
+  line-height: var(--leading-tight);
+}
+body .gs-btn {
+  min-height: 40px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  color: var(--color-text-on-accent);
+  font-weight: var(--weight-heading);
+}
+body .gs-btn:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+body .gs-btn.gs-quiet {
+  background: var(--color-surface);
+  border-color: var(--color-border-control);
+  color: var(--color-accent);
+  font-weight: var(--weight-heading);
+}
+body .gs-btn.gs-quiet:hover:not(:disabled) {
+  background: var(--color-surface-subtle);
+}
+body .gs-btn:disabled {
+  opacity: 1;
+  color: var(--color-text-muted);
+  background: var(--color-surface-sunk);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+body .gs-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  font-size: var(--text-base);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* ---- Cards: one style, flat, no card inside a card ---- */
+body .gs-step {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+body .gs-step.is-locked {
+  background: var(--color-surface-subtle);
+}
+body .gs-step .gs-step {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* ---- New analysis (round 6): one column. The drop area is full width, the file list follows it, and
+   the type list sits behind one quiet control. Labels sit above their fields; hints sit under them. ---- */
+body .gs-intake {
+  display: block;
+  margin: 0;
+}
+body .gs-type-panel h4 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-heading);
+  line-height: 24px;
+}
+body .gs-tray {
+  width: 100%;
+  margin: 0 0 var(--space-3);
+}
+body .gs-field {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-3) 0;
+}
+body .gs-field > label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-heading);
+  color: var(--color-text-soft);
+}
+body .gs-field > select,
+body .gs-field > input {
+  max-width: 100%;
+  min-height: 36px;
+  justify-self: start;
+  min-width: min(100%, 320px);
+}
+body .gs-goal-field {
+  margin-top: var(--space-5);
+}
+
+/* One content column (round 6): the studio section fills the app column, so its left edge is the
+   same as the home page's (the app column itself), at every width. */
+body.workstation-shell .gs {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* The stepper has no underline: the connector line does that job, and the current step is the dark dot. */
+body :is(.gs-stepnav, .oy-stepper) > li {
+  border-bottom: 0;
+  padding: 0;
+  color: inherit;
+}
+body :is(.gs-stepnav, .oy-stepper) > li.is-on {
+  border-bottom-color: transparent;
+}
+body .gs-step .gs-small {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* ---- Rail: one grid (ui_quality_standard 2.2 and 2.1). Boxes start 12 px from the rail edge;
+   icons, group labels, the collapse control, the status and the foot links all start at 24 px. ---- */
+body.workstation-shell .sidebar nav button[data-view] {
+  margin-inline: 12px;
+  padding-inline-start: 12px;
+}
+body.workstation-shell .sidebar .workspace-nav-group {
+  margin-inline: 24px 12px;
+  padding: 0;
+}
+body.workstation-shell .sidebar button:has(> .nav-pin-label) {
+  margin-inline: 12px;
+  padding-inline-start: 12px;
+}
+body.workstation-shell .sidebar-bottom {
+  margin-inline: 12px;
+  padding-inline: 12px;
+}
+body.workstation-shell .sidebar-bottom .local-status {
+  padding-inline-start: 0;
+}
+body.workstation-shell .sidebar-bottom > button,
+body.workstation-shell .sidebar-bottom > a {
+  margin-inline: 0;
+  padding-inline: 0;
+}
+body.workstation-shell .sidebar-bottom {
+  margin-inline: 24px 12px;
+  padding-inline: 0;
+}
+body.workstation-shell .sidebar-bottom {
+  margin-inline: 17px 12px;
+}
+body.workstation-shell .sidebar .nav-pin-label {
+  margin-inline-start: 10px;
+}
+
+/* ---- Home start entries (round 7): a 2 x 2 grid at every width from 1024 up. Each card has a full
+   border and rounded corners; nothing is drawn under the grid; 16 px separates the subtitle from the
+   cards. The text is never cut: the cards grow to fit it. ---- */
+body.workstation-shell .atelier-home .home-entry-routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+body.workstation-shell .atelier-home .home-entry-route {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: var(--space-4);
+  box-shadow: none;
+}
+body.workstation-shell .atelier-home .home-entry-route:hover {
+  background: var(--color-surface-subtle);
+}
+body.workstation-shell .atelier-home .home-entry-route-copy {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  flex: 1;
+}
+body.workstation-shell .atelier-home .home-entry-route-copy > strong {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-snug);
+}
+body.workstation-shell .atelier-home .home-entry-route-copy > span {
+  display: block;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--color-text-muted);
+  overflow: visible;
+}
+body.workstation-shell .atelier-home .home-entry-route .home-entry-route-arrow {
+  flex: none;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--color-accent);
+}
+
+/* The page header has one rule: the tab row's own line. */
+body .gs-head {
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+
+/* Home question row: the field and its button sit 8 px apart; only the hero's first action is primary. */
+body #home-research .rc-home-row {
+  gap: var(--space-2);
+}
+body #home-research button,
+body .rc-page .rc-send {
+  background: var(--color-surface);
+  color: var(--color-accent);
+  border: 1px solid var(--color-border-control);
+}
+body #home-research button:hover,
+body .rc-page .rc-send:hover {
+  background: var(--color-surface-subtle);
+}
+
+/* The home entries' format lines are captions: 12 px, the smallest size in the scale. */
+body.workstation-shell .atelier-home .home-entry-route span,
+body.workstation-shell .atelier-home .home-entry-route small,
+body.workstation-shell .atelier-home .home-entry-route code {
+  font-size: var(--text-xs);
+}
+
+/* Every button label is at least 14 px, including buttons that inherit a smaller size from their parent. */
+body.workstation-shell button {
+  font-size: var(--text-base);
+}
+
+/* Links that act (in-app links with an href) read at the body size, 14 px, like buttons. */
+body.workstation-shell #app a[href] {
+  font-size: var(--text-base);
+}
+
+/* Chart labels on the new-analysis page (histogram ticks and captions) are at least 12 px. */
+body #gsBody svg text {
+  font-size: var(--text-xs);
+}
+
+/* Rail: 14 px labels make each item taller, so the items tighten their padding and the nav scrolls
+   inside its own box instead of running under the foot. */
+body.workstation-shell .sidebar nav button[data-view] {
+  min-height: 36px;
+  padding-block: 6px;
+}
+body.workstation-shell .sidebar nav {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Rail (round 6): eight destinations and no group labels. The other pages are still in the DOM
+   (hidden here) and are reached from the tools button, which searches all of them. */
+body.workstation-shell #navigation [data-view][data-primary-nav="false"] {
+  display: none;
+}
+body.workstation-shell #navigation #navcraftAllTools.is-current {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: var(--weight-heading);
+}
+/* Foot: settings and feedback only. The connection line and the second motion switch are hidden;
+   the motion pause is the settings dialog's motion choice. */
+body.workstation-shell .sidebar-bottom .local-status,
+body.workstation-shell .sidebar-bottom #motionToggle {
+  display: none;
+}
+
+/* Top bar and rail (round 7). The filled Tools button leaves the top bar: the tool library is the rail's
+   last item. The auto-collapse control is an icon at the foot of the rail; its name is its tooltip. */
+body.workstation-shell #openNavigator {
+  display: none;
+}
+body.workstation-shell #navigation #navcraftAllTools::after {
+  content: none;
+}
+body.workstation-shell #navigation #navcraftAllTools {
+  min-height: 36px;
+  margin-top: 0;
+}
+body.workstation-shell .sidebar-bottom #navigationPin {
+  align-self: flex-start;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+body.workstation-shell .sidebar-bottom #navigationPin .nav-pin-label {
+  display: none;
+}
+
+/* Location line: one typeface for the whole line; the page name is the only text on a top-level page. */
+body.workstation-shell .topbar .breadcrumbs {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+body.workstation-shell .topbar .breadcrumbs #viewTitle {
+  color: var(--color-text);
+  font-weight: var(--weight-heading);
+}
+body.workstation-shell .topbar .breadcrumbs .crumb-sep {
+  margin-inline: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+/* Home (round 6): three blocks, the hero, "continue" (only with recent analyses) and the start entries.
+   The task panel, the two collapsed sections and the scroll and jump cues leave the page; their
+   functions stay in the tools page, the new-analysis page and the ··· menu. */
+body.workstation-shell .atelier-home #appDock,
+body.workstation-shell .atelier-home #story1,
+body.workstation-shell .atelier-home #story2,
+body.workstation-shell .atelier-home .scroll-cue,
+body.workstation-shell .atelier-home .home-entry-jump {
+  display: none;
+}
+/* The start block: no rule above or below the heading; the subtitle sits flush above the grid's 16 px gap. */
+body.workstation-shell .atelier-home .home-entry-heading {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+body.workstation-shell .atelier-home .home-entry-heading p {
+  margin: 0;
+}
+body.workstation-shell .home-continue {
+  margin-top: var(--space-6);
+}
+body.workstation-shell .home-continue h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-heading);
+  color: var(--color-text);
+}
+body.workstation-shell .home-continue ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+body.workstation-shell .home-continue button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-base);
+  text-align: start;
+  cursor: pointer;
+}
+body.workstation-shell .home-continue button:hover {
+  background: var(--color-surface-subtle);
+}
+body.workstation-shell .home-continue-main {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+body.workstation-shell .home-continue-title {
+  font-weight: var(--weight-heading);
+  overflow-wrap: anywhere;
+}
+body.workstation-shell .home-continue-sub {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+body.workstation-shell .home-continue-meta {
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+/* New analysis (round 7): the drop zone carries its formats line; the other choices sit in one
+   "More options" disclosure, one type size (14 px) and a 16 px rhythm between rows. */
+body .gs-tray > strong {
+  font-size: var(--text-lg);
+}
+body .gs-tray .gs-formats {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+body .gs-more {
+  margin: var(--space-4) 0 0;
+}
+body .gs-more > summary {
+  cursor: pointer;
+  font-size: var(--text-base);
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+body .gs-more-body {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+body .gs-more-body .gs-field {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+body .gs-more-body .gs-field > label,
+body .gs-more-body .gs-label {
+  font-size: var(--text-base);
+  font-weight: var(--weight-heading);
+  color: var(--color-text-soft);
+}
+body .gs-more-body textarea {
+  font: inherit;
+  font-size: var(--text-base);
+}
+body .gs-more-body .gs-types {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+body .gs-more-body .gs-type-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+body .gs-more-body .gs-type-group > span {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+}
+
+/* The data-type list inside More options: two columns, each group under its own label. */
+body .gs-more-body .gs-types {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-4);
+}
+body .gs-more-body .gs-type-group {
+  display: contents;
+}
+body .gs-more-body .gs-type-group > span {
+  grid-column: 1 / -1;
+  margin-top: var(--space-2);
+  font-size: var(--text-base);
+  font-weight: var(--weight-heading);
+  color: var(--color-text-soft);
+}
+body .gs-more-body .gs-type {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-base);
+  text-align: start;
+  cursor: pointer;
+}
+body .gs-more-body .gs-type:hover {
+  background: var(--color-surface-subtle);
+}
+body .gs-more-body .gs-type.is-on {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* One type size inside More options: the disclosure and its containers take the body size. */
+body .gs-more,
+body .gs-more-body {
+  font-size: var(--text-base);
+}
+
+/* The collapsed resources section is hidden on home; its card pictures are not fetched while it is hidden. */
+body.workstation-shell .atelier-home #story2 .ws-resource-grid article::before {
+  content: none;
+  background-image: none;
+}

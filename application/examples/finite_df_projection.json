@@ -1,0 +1,301 @@
+{
+  "module": "method_library",
+  "request": {
+    "method_id": "finite_df_projection",
+    "synthetic": true,
+    "payload": {
+      "sample_ids": [
+        "SYN_1",
+        "SYN_2",
+        "SYN_3",
+        "SYN_4",
+        "SYN_5",
+        "SYN_6",
+        "SYN_7",
+        "SYN_8",
+        "SYN_9",
+        "SYN_10",
+        "SYN_11",
+        "SYN_12",
+        "SYN_13",
+        "SYN_14",
+        "SYN_15",
+        "SYN_16",
+        "SYN_17",
+        "SYN_18",
+        "SYN_19",
+        "SYN_20",
+        "SYN_21",
+        "SYN_22",
+        "SYN_23",
+        "SYN_24"
+      ],
+      "marker_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "genotype": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "phenotype": [
+        -0.97027804,
+        -0.66533928,
+        -0.11953738,
+        -0.31797275,
+        0.24396157,
+        -0.47820836,
+        -0.06125589,
+        -1.23158396,
+        1.78162454,
+        0.47879801,
+        -0.95317569,
+        0.97756137,
+        -0.39023025,
+        0.3910397,
+        0.85184906,
+        0.04773209,
+        0.6487218,
+        -0.96410887,
+        0.8326417,
+        -0.38533804,
+        0.54397426,
+        1.49332302,
+        -0.89098946,
+        -1.40689474
+      ],
+      "trait": "Synthetic trait",
+      "covariates": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "covariate_names": [
+        "batch_score"
+      ],
+      "panel_marker_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "target_marker_ids": [
+        "A",
+        "B"
+      ],
+      "encoding": "binary",
+      "provenance": {
+        "synthetic": true,
+        "private_study_data": false,
+        "seed": 52681
+      }
+    },
+    "config": {
+      "trait_unit": "synthetic trait units",
+      "panel_source": "Fixed synthetic research design, specified before generating outcomes",
+      "prior_source": "Illustrative externally specified synthetic prior, not a recommendation for study data",
+      "prior_scales": [
+        0.0,
+        0.12,
+        0.6
+      ],
+      "prior_weights": [
+        0.5,
+        0.35,
+        0.15
+      ],
+      "credible_mass": 0.9,
+      "fixed_panel_confirmed": true,
+      "panel_spans_mean_confirmed": true,
+      "iid_gaussian_confirmed": true,
+      "external_prior_confirmed": true
+    }
+  }
+}

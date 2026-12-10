@@ -1,0 +1,43 @@
+/* Annotation controls are distinct from the scientific canvas. */
+#oryviaFigureDIY{margin:16px 0;padding:16px 18px;border:1px solid #d8e2d9;border-radius:9px;background:#f8faf7;color:#2b4635;box-shadow:none;font-family:Arial,"Microsoft YaHei",sans-serif}
+#oryviaFigureDIY input[hidden]{display:none!important}
+#oryviaFigureDIY .figure-diy-heading{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+#oryviaFigureDIY h2{font-size:var(--text-md);margin:0;line-height:1.4;font-family:var(--font-sans);font-weight:var(--weight-heading)}
+#oryviaFigureDIY p{font-size:var(--text-xs);line-height:1.6;margin:5px 0;color:#728074}
+#oryviaFigureDIY .figure-diy-toolbar{display:grid;grid-template-columns:1.4fr 1.1fr 72px 1fr;gap:14px}
+#oryviaFigureDIY label{display:flex;flex-direction:column;gap:6px;margin:0;font-size:var(--text-xs);line-height:1.5}
+#oryviaFigureDIY :is(input:not([type=checkbox]),select,textarea){box-sizing:border-box;width:100%;min-width:0;min-height:40px;padding:8px 10px;margin:0;border:1px solid #c7d5c9;border-radius:5px;background:#fff;color:#2e4b37;font:13px/1.4 Arial,"Microsoft YaHei",sans-serif}
+#oryviaFigureDIY input[type=checkbox]{width:17px;height:17px;flex:0 0 17px;accent-color:#2c6548;margin:0}
+#oryviaFigureDIY .figure-diy-fieldline{display:flex;gap:16px;align-items:flex-start;padding:14px 0 4px}
+#oryviaFigureDIY .figure-diy-fieldline>b{font-size:var(--text-xs);white-space:nowrap;padding-top:3px;color:#607466}
+#oryviaFigureDIY .figure-diy-fields{display:flex;flex-wrap:wrap;gap:10px 16px}
+#oryviaFigureDIY .figure-diy-fields label,#oryviaFigureDIY label.figure-diy-check{flex-direction:row;align-items:center}
+#oryviaFigureDIY .unavailable{opacity:.45}
+#oryviaFigureDIY button{font:12px/1.4 Arial,"Microsoft YaHei",sans-serif;min-height:36px;border:1px solid #c6d6c8;background:white;color:#325640;padding:7px 10px;border-radius:5px;cursor:pointer}
+#oryviaFigureDIY button:hover{background:#edf4e9;border-color:#719b7d}
+#oryviaFigureDIY button[aria-pressed=true]{background:#2e664a;border-color:#2e664a;color:#fff}
+#oryviaFigureDIY :is(button,input,select,textarea,summary):focus-visible{outline:2px solid #407d58;outline-offset:3px}
+#oryviaFigureDIY .figure-diy-pages{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0;font-size:11px;color:#748377}
+#oryviaFigureDIY .figure-diy-pages button{min-height:30px;font-size:var(--text-base);padding:4px 9px}
+#oryviaFigureDIY .figure-diy-pages [hidden]{display:none!important}
+#oryviaFigureDIY .figure-diy-advanced{border-top:1px solid #dfe7de;padding-top:12px;margin-top:10px}
+#oryviaFigureDIY .figure-diy-more{border-top:1px solid #dfe7de;padding-top:10px;margin-top:12px}
+#oryviaFigureDIY summary{cursor:pointer;font-size:var(--text-xs);line-height:1.7;min-height:28px;color:#46664f}
+#oryviaFigureDIY .figure-diy-advanced-grid{display:grid;grid-template-columns:90px 1fr 1fr 1fr;gap:14px;align-items:center;margin-top:12px}
+#oryviaFigureDIY .figure-diy-texts{display:grid;grid-template-columns:1fr 1.3fr 85px;gap:14px;margin:16px 0}
+#oryviaFigureDIY textarea{resize:vertical}
+#oryviaFigureDIY .figure-diy-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+#oryviaFigureDIY .figure-diy-actions button{font-size:var(--text-base)}
+#oryviaFigureDIY .figure-diy-status{margin:10px 0!important;font-size:11px!important;font-weight:400}
+#oryviaFigureDIY .figure-diy-objects{border-top:1px solid #dfe7de;padding-top:11px;margin-top:11px}
+#oryviaFigureDIY .figure-diy-objects>div{display:flex;gap:6px;flex-wrap:wrap;max-height:180px;overflow:auto;margin:8px 0}
+#oryviaFigureDIY .figure-diy-objects button{max-width:100%;overflow-wrap:anywhere}
+#bioFigurePlot .oryvia-diy-object{cursor:pointer}
+#bioFigurePlot .oryvia-diy-object[data-diy-selected=true]{filter:none;stroke:#3b654b;stroke-width:1.2}
+#bioFigurePlot .oryvia-diy-object:hover,#bioFigurePlot .oryvia-diy-object:focus{filter:none;stroke:#ad843c;stroke-width:2;outline:none}
+#bioFigurePlot .oryvia-diy-label,#bioFigurePlot .oryvia-diy-label-text{touch-action:none}
+#bioFigurePlot .oryvia-diy-label-text{user-select:none}
+#bioFigurePlot .oryvia-diy-label-text:focus{outline:none;stroke:#e3eddc;stroke-width:4}
+#bioFigurePlot .oryvia-diy-table-cell{font-variant-numeric:tabular-nums;user-select:text}
+@media(max-width:850px){#oryviaFigureDIY .figure-diy-toolbar{grid-template-columns:1fr 1fr}#oryviaFigureDIY .figure-diy-advanced-grid{grid-template-columns:1fr 1fr}#oryviaFigureDIY .figure-diy-texts{grid-template-columns:1fr 1fr}#oryviaFigureDIY .figure-diy-letter{max-width:90px}}
+@media(max-width:540px){#oryviaFigureDIY{padding:13px}#oryviaFigureDIY .figure-diy-heading{align-items:flex-start}#oryviaFigureDIY .figure-diy-heading p{font-size:11px}#oryviaFigureDIY .figure-diy-heading button{max-width:125px}#oryviaFigureDIY .figure-diy-fieldline{display:block}#oryviaFigureDIY .figure-diy-fieldline>b{display:block;margin-bottom:10px}#oryviaFigureDIY .figure-diy-fields{gap:12px}#oryviaFigureDIY :is(input:not([type=checkbox]),select,textarea){font-size:16px;min-height:44px}#oryviaFigureDIY button{min-height:44px}#oryviaFigureDIY .figure-diy-pages button{min-height:36px}#oryviaFigureDIY .figure-diy-actions button{flex:1 1 40%}#oryviaFigureDIY .figure-diy-texts{grid-template-columns:1fr}}

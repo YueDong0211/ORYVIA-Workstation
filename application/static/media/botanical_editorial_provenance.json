@@ -1,0 +1,9 @@
+{
+  "asset": "oryvia-botanical-editorial.png",
+  "purpose": "Decorative botanical website hero; not experimental imagery or scientific data",
+  "generator": "built-in imagegen tool",
+  "generated": "2026-10-15",
+  "sha256": "8c34171de32c93c4c81e355e6bd2214e42f36ae234811c9efdf3b8bf3c1a50fd",
+  "prompt": "Premium editorial botanical photograph for ORYVIA, a general plant genetics and phenotype workstation. Wide 16:9, photoreal green and mature pale-golden rice panicles and slender leaves on the right, sparse elegant composition, macro botanical detail, soft side daylight, ivory/pale-sage studio background and clean negative space on the left. No text, logos, graphs, molecules or experimental data.",
+  "display_motion": "CSS background drift; respects reduced-motion and pause settings"
+}

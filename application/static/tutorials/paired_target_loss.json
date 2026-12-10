@@ -1,0 +1,205 @@
+{
+  "schema": "oryvia.research_task.v1",
+  "module": "method_library",
+  "request": {
+    "method_id": "multiobjective_loss",
+    "synthetic": true,
+    "payload": {
+      "candidate_ids": [
+        "reference",
+        "candidate"
+      ],
+      "rows": [
+        {
+          "sample_id": "S1",
+          "group": "B1",
+          "observed": 1,
+          "predictions": {
+            "reference": 1.65,
+            "candidate": 1.1
+          }
+        },
+        {
+          "sample_id": "S2",
+          "group": "B2",
+          "observed": 2,
+          "predictions": {
+            "reference": 2.65,
+            "candidate": 2.1
+          }
+        },
+        {
+          "sample_id": "S3",
+          "group": "B3",
+          "observed": 3,
+          "predictions": {
+            "reference": 3.65,
+            "candidate": 3.1
+          }
+        },
+        {
+          "sample_id": "S4",
+          "group": "B4",
+          "observed": 4,
+          "predictions": {
+            "reference": 4.65,
+            "candidate": 4.1
+          }
+        },
+        {
+          "sample_id": "S5",
+          "group": "B1",
+          "observed": 5,
+          "predictions": {
+            "reference": 5.65,
+            "candidate": 5.1
+          }
+        },
+        {
+          "sample_id": "S6",
+          "group": "B2",
+          "observed": 6,
+          "predictions": {
+            "reference": 6.65,
+            "candidate": 6.1
+          }
+        },
+        {
+          "sample_id": "S7",
+          "group": "B3",
+          "observed": 7,
+          "predictions": {
+            "reference": 7.65,
+            "candidate": 7.1
+          }
+        },
+        {
+          "sample_id": "S8",
+          "group": "B4",
+          "observed": 8,
+          "predictions": {
+            "reference": 8.65,
+            "candidate": 8.1
+          }
+        },
+        {
+          "sample_id": "S9",
+          "group": "B1",
+          "observed": 9,
+          "predictions": {
+            "reference": 9.65,
+            "candidate": 9.1
+          }
+        },
+        {
+          "sample_id": "S10",
+          "group": "B2",
+          "observed": 10,
+          "predictions": {
+            "reference": 10.65,
+            "candidate": 10.1
+          }
+        },
+        {
+          "sample_id": "S11",
+          "group": "B3",
+          "observed": 11,
+          "predictions": {
+            "reference": 11.65,
+            "candidate": 11.1
+          }
+        },
+        {
+          "sample_id": "S12",
+          "group": "B4",
+          "observed": 12,
+          "predictions": {
+            "reference": 12.65,
+            "candidate": 12.1
+          }
+        },
+        {
+          "sample_id": "S13",
+          "group": "B1",
+          "observed": 13,
+          "predictions": {
+            "reference": 13.65,
+            "candidate": 13.1
+          }
+        },
+        {
+          "sample_id": "S14",
+          "group": "B2",
+          "observed": 14,
+          "predictions": {
+            "reference": 14.65,
+            "candidate": 14.1
+          }
+        },
+        {
+          "sample_id": "S15",
+          "group": "B3",
+          "observed": 15,
+          "predictions": {
+            "reference": 15.65,
+            "candidate": 15.1
+          }
+        },
+        {
+          "sample_id": "S16",
+          "group": "B4",
+          "observed": 16,
+          "predictions": {
+            "reference": 16.65,
+            "candidate": 16.1
+          }
+        }
+      ],
+      "outcome_unit": "cm",
+      "evaluation_stage": "heldout_test",
+      "provenance": {
+        "synthetic": true
+      }
+    },
+    "config": {
+      "aggregation": "material",
+      "tilts": [
+        0
+      ],
+      "paired_comparison": {
+        "reference": "reference",
+        "candidate": "candidate",
+        "cap": 1,
+        "margin": 0.2,
+        "alpha": 0.05,
+        "design_source": "Simulated independent sample blocks; predictions, cm units, error cap, target weights and margin fixed before observing the simulated test outcomes.",
+        "predeclared": true,
+        "independent_holdout": true,
+        "block_unit": "sample_id",
+        "stratum_by_block": {
+          "S1": "site-A",
+          "S2": "site-A",
+          "S3": "site-A",
+          "S4": "site-A",
+          "S5": "site-A",
+          "S6": "site-A",
+          "S7": "site-A",
+          "S8": "site-A",
+          "S9": "site-B",
+          "S10": "site-B",
+          "S11": "site-B",
+          "S12": "site-B",
+          "S13": "site-B",
+          "S14": "site-B",
+          "S15": "site-B",
+          "S16": "site-B"
+        },
+        "target_weights": {
+          "site-A": 0.45,
+          "site-B": 0.45,
+          "site-C": 0.1
+        }
+      }
+    }
+  }
+}

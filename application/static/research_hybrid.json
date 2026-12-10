@@ -1,0 +1,34 @@
+{
+  "schema": "oryvia.hybrid-ranker.v1",
+  "rrf_k": 60,
+  "answer_threshold": {
+    "zh-Hans": 0.032459,
+    "zh-Hant": 0.031803,
+    "en": 0.032459,
+    "fr": 0.031475,
+    "es": 0.032459,
+    "eu-BI": 0.032459,
+    "ca": 0.031475
+  },
+  "margin": {
+    "zh-Hans": 0.02,
+    "zh-Hant": 0.02,
+    "en": 0.0,
+    "fr": 0.02,
+    "es": 0.02,
+    "eu-BI": 0.0,
+    "ca": 0.02
+  },
+  "clarify_bound": {
+    "zh-Hans": 0.03252247488101534,
+    "zh-Hant": 0.03278688524590164,
+    "en": 0.03252247488101534,
+    "fr": 0.03225806451612903,
+    "es": 0.03177805800756621,
+    "eu-BI": 0.03057889822595705,
+    "ca": 0.03252247488101534
+  },
+  "selected_by": "grouped cross-validation on the development set (question groups, five folds): answer threshold and margin maximise answered-right under answered-wrong <= 5% out of fold; clarify bound maximises clarified-right minus clarified-no-right on no-concept rows",
+  "manual_sha256": "7625f105f9f8c917b9ad664e9e33f7187e823df400ef69dce756fd1279adb634",
+  "model_sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88"
+}

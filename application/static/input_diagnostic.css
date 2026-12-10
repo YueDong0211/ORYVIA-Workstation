@@ -1,0 +1,46 @@
+.input-diagnostic {
+  box-sizing: border-box;
+  display: grid;
+  gap: .75rem;
+  min-width: 0;
+  margin-block: .8rem;
+  scroll-margin-block: 4.5rem 1rem;
+  padding: .85rem 1rem;
+  border: 1px solid #d5c7b5;
+  border-inline-start: .25rem solid #98632c;
+  border-radius: .55rem;
+  background: #fffcf6;
+  color: #382e26;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.input-diagnostic .od-main { min-width: 0; }
+.input-diagnostic h3 { margin: 0; color: inherit; font: inherit; font-weight: 650; }
+.input-diagnostic p { margin: .25rem 0 0; line-height: 1.5; color: inherit; }
+.input-diagnostic dl, .input-diagnostic .od-actions { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin: .45rem 0 0; }
+.input-diagnostic dl div { display: flex; gap: .35rem; min-width: 0; }
+.input-diagnostic dt { color: #695849; }
+.input-diagnostic dd { margin: 0; font-variant-numeric: tabular-nums; }
+.input-diagnostic details { margin-top: .5rem; border: 0; padding: 0; background: transparent; }
+.input-diagnostic summary { cursor: pointer; color: #64492f; font-size: .9em; }
+.input-diagnostic .od-actions { align-items: center; margin: 0; }
+.input-diagnostic button { max-width: 100%; min-height: 2.5rem; white-space: normal; text-align: start; font: inherit; cursor: pointer; }
+.input-diagnostic .od-link { padding: .25rem 0; border: 0; background: transparent; color: #375748; text-decoration: underline; text-underline-offset: .2em; }
+.input-diagnostic .od-action { padding: .3rem .65rem; border: 1px solid #b1aa98; border-radius: .35rem; background: transparent; color: inherit; }
+.gs-file > .input-diagnostic { grid-column: 1 / -1; }
+.gs-file .gs-id-choice { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; }
+.gs-id-choice select { max-width: 100%; }
+.input-diagnostic :focus-visible { outline: 2px solid #347563; outline-offset: 3px; }
+
+/* Keep notices compact inside intake panels with their own disclosure styling. */
+#main .input-diagnostic details, .input-diagnostic .od-main > details {
+  margin: .4rem 0 0;
+  padding: 0;
+  border: 0;
+}
+.input-diagnostic .od-main > details > summary {
+  display: list-item;
+  min-height: 0;
+  padding: .2rem 0;
+  line-height: 1.4;
+}

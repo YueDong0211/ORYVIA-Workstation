@@ -1,0 +1,24 @@
+.core-method-context{color:#203d34;background:#fffefb;border:1px solid #cbd8cd;border-radius:10px;padding:18px 22px;margin:20px 0;min-width:0;max-width:100%;color-scheme:light}
+.core-method-context h2{font-family:var(--font-sans);font-size:var(--text-lg);line-height:1.4;margin:0 0 8px;font-weight:var(--weight-heading)}
+#coreMethodContext p,#coreMethodContext li,#coreMethodContext dd{color:#39574a;font-size:.9rem;line-height:1.65;max-width:80ch;overflow-wrap:anywhere}
+.core-method-context details{border-top:1px solid #dce5da;margin-top:10px;padding-top:6px;min-width:0}
+.core-method-context>details:first-child{border-top:0;margin-top:0;padding-top:0}
+.core-method-context summary{cursor:pointer;padding:9px 0;font-size:.95rem;font-weight:600;color:#28563d;overflow-wrap:anywhere}
+.core-method-context summary:focus-visible,.core-method-context button:focus-visible,.core-method-context a:focus-visible,.core-method-context [tabindex]:focus-visible{outline:3px solid #689dbe;outline-offset:3px}
+.core-method-context dl{margin:8px 0;display:grid;gap:12px}
+.core-method-context dl>div{display:grid;grid-template-columns:minmax(125px,1fr) minmax(0,3fr);gap:16px;align-items:start}
+.core-method-context dt{font-weight:600;line-height:1.6;overflow-wrap:anywhere;min-width:0}
+.core-method-context dd{margin:0;min-width:0}
+.core-method-context dd p{margin:4px 0}
+.core-method-context code{font-size:.82rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.core-method-context summary code{display:inline;white-space:normal;word-break:break-word}
+.core-method-context pre{max-height:300px;max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;padding:12px;background:#f1f5ee;color:#203d34}
+#coreMethodContext .core-note{color:#5c7066;font-size:.82rem}
+.core-method-context .core-equation{max-width:100%;overflow:auto;margin:10px 0;padding:8px 0}
+.core-method-context .core-equation .katex-display{margin:.5em 0}
+.core-method-context article{padding:9px 0;border-top:1px solid #e0e7dd}
+.core-method-context .button{height:auto;white-space:normal;max-width:100%;line-height:1.5}
+.core-method-context .table-wrap{max-width:100%;overflow-x:auto;margin:12px 0}
+.core-method-context table{border-collapse:collapse;width:100%;min-width:540px;font-variant-numeric:tabular-nums}
+.core-method-context th,.core-method-context td{padding:9px 12px;border-bottom:1px solid var(--color-border);text-align:left;white-space:nowrap}
+@media(max-width:700px){.core-method-context{padding:14px}.core-method-context dl>div{grid-template-columns:minmax(0,1fr);gap:4px}.core-method-context summary{line-height:1.5}.core-method-context h2{font-size:var(--text-md);font-family:var(--font-sans);font-weight:var(--weight-heading)}}

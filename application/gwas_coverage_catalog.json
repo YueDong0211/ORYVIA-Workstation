@@ -1,0 +1,440 @@
+{
+  "schema": "oryvia.gwas_coverage.v1",
+  "reviewed_at": "2026-10-23",
+  "scope": "Source implementation audited on 2026-10-23. Entries distinguish executable calculations, external routes and uncompleted study validation; software availability does not establish validation on a user's data.",
+  "entries": [
+    {
+      "id": "table_intake",
+      "coverage": "implemented",
+      "requirement": "required",
+      "entrypoints": [
+        "table_intake.inspect_table",
+        "table_intake.normalize_table",
+        "io_tables.load_dataset"
+      ],
+      "features": [
+        "XLS/XLSX/CSV/TSV",
+        "sheet/header/ID/value mappings",
+        "transpose and long-table conversion",
+        "original upload and mapping retained"
+      ],
+      "limits": [
+        "Experimental repeat aggregation requires an explicit decision."
+      ]
+    },
+    {
+      "id": "genotype_input",
+      "coverage": "implemented",
+      "requirement": "required_for_raw_association",
+      "entrypoints": [
+        "genomic_annotation.parse_vcf",
+        "genomic_annotation.parse_dosage",
+        "generic_workflow.convert_plink"
+      ],
+      "features": [
+        "VCF/VCF.gz",
+        "PLINK BED/BIM/FAM and PGEN/PVAR/PSAM conversion",
+        "continuous diploid dosage plus coordinate map"
+      ],
+      "limits": [
+        "Native association: biallelic diploid dosage, at most 100000 eligible variants.",
+        "FASTA is a reference, not population genotypes."
+      ]
+    },
+    {
+      "id": "sample_alignment",
+      "coverage": "implemented",
+      "requirement": "required",
+      "entrypoints": [
+        "generic_workflow.run_workflow",
+        "io_tables.load_dataset"
+      ],
+      "features": [
+        "unique IDs",
+        "cohort intersections",
+        "covariate and kinship reordering",
+        "retained/excluded sample ledger"
+      ],
+      "limits": [
+        "Sample ID matching and observed genotype-profile agreement are reported separately."
+      ]
+    },
+    {
+      "id": "sample_identity",
+      "coverage": "implemented",
+      "requirement": "automatic_diagnostic_with_explicit_work_limits",
+      "entrypoints": [
+        "sample_identity.analyze_sample_identity",
+        "generic_workflow.run_workflow"
+      ],
+      "features": [
+        "full observed-profile groups across IDs",
+        "identical missingness masks and exact observed dosage equality",
+        "shared-observation dosage differences streamed to CSV",
+        "complete source and computation-status records"
+      ],
+      "limits": [
+        "Observed finite-panel agreement does not establish biological identity; no automatic merge or exclusion.",
+        "All-pairs work is skipped as a whole above explicit pair/comparison budgets; complete profile grouping is retained.",
+        "A single matrix must use consistent effect-allele coding within each marker."
+      ]
+    },
+    {
+      "id": "association_quality",
+      "coverage": "implemented",
+      "requirement": "required_review_optional_filters",
+      "entrypoints": [
+        "association_quality.filter_cohort",
+        "genomic_annotation.vcf_filter_policy"
+      ],
+      "features": [
+        "VCF FILTER choices",
+        "sample and variant missingness",
+        "MAF and MAC",
+        "exclusion order and reasons"
+      ],
+      "limits": [
+        "Thresholds are explicit study settings; source DP/GQ/INFO quality is not automatically optimized.",
+        "No universal HWE removal is imposed on selfing plant panels."
+      ]
+    },
+    {
+      "id": "reference_identity",
+      "coverage": "implemented",
+      "requirement": "required_for_coordinate_annotation",
+      "entrypoints": [
+        "assembly_audit.audit_reference_assembly",
+        "ncbi_reference.extract_ncbi_package",
+        "genomic_annotation.parse_annotation"
+      ],
+      "features": [
+        "assembly accession/version",
+        "GFF3/GTF/feature table",
+        "sequence aliases, lengths and hashes",
+        "custom reference declarations"
+      ],
+      "limits": [
+        "No implicit lift-over; explicit conflicts block annotation only."
+      ]
+    },
+    {
+      "id": "population_structure",
+      "coverage": "implemented",
+      "requirement": "conditional_on_design",
+      "entrypoints": [
+        "gwas_models.prepare_structure",
+        "structure_ld.prune",
+        "association_quality.loco_kinships"
+      ],
+      "features": [
+        "PCA and broken-stick suggestion",
+        "manual PC count",
+        "VanRaden K or uploaded K",
+        "optional structure LD thinning",
+        "native MLM LOCO"
+      ],
+      "limits": [
+        "Global PCs remain global in LOCO.",
+        "Structure QC and association QC are different universes."
+      ]
+    },
+    {
+      "id": "quantitative_association",
+      "coverage": "implemented",
+      "requirement": "required_for_raw_association",
+      "entrypoints": [
+        "generic_workflow.run_workflow",
+        "gwas_models.null_model_context",
+        "gwas_models.run_farmcpu"
+      ],
+      "features": [
+        "native covariate-adjusted OLS",
+        "native null-REML GLS",
+        "rMVP FarmCPU"
+      ],
+      "limits": [
+        "Separate quantitative-trait scans; not joint multi-trait GWAS.",
+        "Generalized binary/ordinal/Poisson-lognormal kinship models are available separately through generalized_kinship.analyze; this quantitative scan does not substitute their likelihoods.",
+        "Scalable genome-wide non-Gaussian mixed-model scans and polyploid association are not implemented."
+      ]
+    },
+    {
+      "id": "hap_association",
+      "coverage": "implemented",
+      "requirement": "optional_haplotype_route",
+      "entrypoints": [
+        "engine.run_analysis",
+        "mash_bridge.run_mash"
+      ],
+      "features": [
+        "Pattern equivalence mapping",
+        "covariate and kinship adjustment",
+        "single-trait normal-mixture EB",
+        "multitrait native mashr SIMPLE/EM"
+      ],
+      "limits": [
+        "Variant annotation does not create a haplotype effect.",
+        "OG is optional metadata."
+      ]
+    },
+    {
+      "id": "summary_import",
+      "coverage": "implemented",
+      "requirement": "alternative_entry",
+      "entrypoints": [
+        "gwas_adapter.normalize_gwas"
+      ],
+      "features": [
+        "rMVP/PLINK/GEMMA column conventions",
+        "manual mapping",
+        "allele, test and scale semantics",
+        "original values retained"
+      ],
+      "limits": [
+        "P-value-only tables do not reconstruct original-unit effects."
+      ]
+    },
+    {
+      "id": "testing_family",
+      "coverage": "implemented",
+      "requirement": "required_interpretation",
+      "entrypoints": [
+        "gwas_adapter.normalize_gwas",
+        "standard_gwas_figures.source_qc"
+      ],
+      "features": [
+        "BH within trait and source model",
+        "full-universe declarations",
+        "Bonferroni/BH plotting thresholds when eligible"
+      ],
+      "limits": [
+        "A selected subset is not a full genome-wide testing family.",
+        "Batch runs do not create an automatic pooled cross-trait discovery claim."
+      ]
+    },
+    {
+      "id": "null_diagnostics",
+      "coverage": "implemented",
+      "requirement": "required_review",
+      "entrypoints": [
+        "gwas_models.null_model_context",
+        "gwas_residual_diagnostics.analyze_null_context",
+        "gwas_residual_diagnostics.DiagnosticCollector"
+      ],
+      "features": [
+        "design rank and condition",
+        "REML paths and boundaries",
+        "original-scale marginal residuals",
+        "symmetric whitened residuals and leverage",
+        "three-panel source-bound exports"
+      ],
+      "limits": [
+        "Actual native null contexts only; not per-marker alternative-model residuals.",
+        "No automatic exclusions or change to effect/P/rank.",
+        "FarmCPU null diagnostics unavailable."
+      ]
+    },
+    {
+      "id": "posterior_ranking",
+      "coverage": "implemented",
+      "requirement": "optional_effect_route",
+      "entrypoints": [
+        "gwas_adapter.run_summary_posterior",
+        "engine.run_analysis"
+      ],
+      "features": [
+        "posterior favorable effects",
+        "mixture quantiles",
+        "threshold probabilities and lfsr",
+        "support and sensitivity as distinct evidence"
+      ],
+      "limits": [
+        "Conditional effect estimate, not guaranteed true or causal effect.",
+        "Related models are not independent replication votes."
+      ]
+    },
+    {
+      "id": "ld_candidate_genes",
+      "coverage": "implemented",
+      "requirement": "conditional_on_genotype_reference",
+      "entrypoints": [
+        "genomic_annotation.analyze_region"
+      ],
+      "features": [
+        "analysis-cohort dosage LD",
+        "explicit lead list or BH rule",
+        "LD threshold sensitivity",
+        "all overlapping annotation genes"
+      ],
+      "limits": [
+        "Positional candidates, not fine-mapped causal genes.",
+        "Posterior lead selection is currently explicit manual transfer."
+      ]
+    },
+    {
+      "id": "standard_figures",
+      "coverage": "implemented",
+      "requirement": "optional_outputs",
+      "entrypoints": [
+        "standard_gwas_figures.render_gwas_figures",
+        "publication_figures.render_publication"
+      ],
+      "features": [
+        "Manhattan",
+        "P-value QQ",
+        "effect-P",
+        "posterior effect-risk",
+        "forest/table",
+        "response heatmap",
+        "PDF/SVG/PNG and optional TIFF",
+        "exact plot data and rendered QA"
+      ],
+      "limits": [
+        "Saved posterior probabilities are not relabelled as frequentist P values."
+      ]
+    },
+    {
+      "id": "multi_environment",
+      "coverage": "implemented",
+      "requirement": "optional_design",
+      "entrypoints": [
+        "study_design.analyze_study_design",
+        "stress_response.analyze_stress",
+        "environment_structure.analyze_environment_structure",
+        "gxe_mixed.analyze"
+      ],
+      "features": [
+        "paired changes",
+        "observed-gradient reaction norms",
+        "double centering/SVD",
+        "measurement-perturbation sensitivity",
+        "Gaussian long-table GxE with material, kinship and block kernels",
+        "common, interaction and joint marker tests with environment-specific slopes"
+      ],
+      "limits": [
+        "Descriptive response decomposition and fitted GxE answer separate questions.",
+        "The GxE null covariance is fixed for marker tests; estimated-covariance F references are plug-in approximations.",
+        "Arbitrary spatial/temporal residual dependence and freely parameterized between-environment genetic covariance require another model."
+      ]
+    },
+    {
+      "id": "exploratory_biology",
+      "coverage": "implemented",
+      "requirement": "optional_question",
+      "entrypoints": [
+        "phenotype_graph.analyze",
+        "population_evolution.analyze_population",
+        "population_evolution.simulate_domestication",
+        "biology_extensions.joint_contrasts"
+      ],
+      "features": [
+        "graph Fourier/filtering",
+        "allele frequency and Hudson FST",
+        "dosage-distance neighbour joining",
+        "Wright-Fisher scenarios",
+        "matched joint posterior contrasts"
+      ],
+      "limits": [
+        "These modules answer different questions and are not a universal candidate score."
+      ]
+    },
+    {
+      "id": "batch_provenance",
+      "coverage": "implemented",
+      "requirement": "required_traceability_optional_batch",
+      "entrypoints": [
+        "research_extensions.run_batch",
+        "generic_workflow.run_workflow"
+      ],
+      "features": [
+        "per-trait/model jobs",
+        "complete/partial/failed ledger",
+        "input hashes",
+        "versions, parameters and source tables",
+        "reproducible figure sources"
+      ],
+      "limits": [
+        "Same-data model agreement is not independent validation."
+      ]
+    },
+    {
+      "id": "read_mapping",
+      "coverage": "implemented",
+      "requirement": "optional_raw_read_route",
+      "entrypoints": [
+        "read_mapping.run_mapping"
+      ],
+      "features": [
+        "Bowtie 2 single/paired short DNA reads",
+        "gzip and pair validation",
+        "reference-specific index reuse",
+        "SAM and logs"
+      ],
+      "limits": [
+        "Variant calling and population VCF generation are separate external steps."
+      ]
+    },
+    {
+      "id": "replicate_design",
+      "coverage": "implemented",
+      "requirement": "conditional_on_design",
+      "entrypoints": [
+        "gxe_mixed.analyze",
+        "generalized_kinship.analyze",
+        "research_extensions.catalog"
+      ],
+      "features": [
+        "Gaussian long-table GxE with explicit repeated-material, material-environment and block kernels",
+        "Native generalized kinship models with explicit material and block intercepts",
+        "sommer remains a separate external route for additional covariance structures"
+      ],
+      "limits": [
+        "Replicate labels retain observation provenance; the selected covariance kernels determine fitted dependence.",
+        "A general spatial/temporal design-adjusted BLUE/BLUP pipeline is not implemented."
+      ]
+    },
+    {
+      "id": "conditional_finemapping",
+      "coverage": "implemented",
+      "requirement": "optional_claim",
+      "entrypoints": [
+        "conditional_joint.analyze_conditional",
+        "bayesian_sparse.analyze_sparse",
+        "research_extensions.catalog"
+      ],
+      "features": [
+        "Individual-design conditional/joint GLS",
+        "Native susieR IBSS on supplied individual candidate columns with covariance whitening and nuisance contrasts",
+        "PIPs, credible sets, purity and convergence records"
+      ],
+      "limits": [
+        "General summary-statistic plus LD fine-mapping is not implemented.",
+        "PIPs and credible sets remain conditional statistical candidates; they do not allocate causal gene probabilities or establish empirical credible-set coverage."
+      ]
+    },
+    {
+      "id": "external_validation",
+      "coverage": "not_executed",
+      "requirement": "conditional_on_claim",
+      "entrypoints": [
+        "phenotype_validation.analyze",
+        "pipeline_validation.analyze",
+        "sparse_calibration.analyze"
+      ],
+      "features": [
+        "Separate baseline/ridge and complete Gaussian association-to-prediction validators",
+        "Nested material or whole-group splits; full-pipeline training folds relearn preprocessing, PCA, K, null covariance, EB prior and candidate selection",
+        "Explicit-truth interval-calibration benchmarks are separate from prediction validation"
+      ],
+      "limits": [
+        "No independent experimental-cohort replication is established by implementing these validators.",
+        "Full-pipeline validation currently covers GLM/MLM, finite normal-mixture EB selection and joint GLS ridge, not native mash, SuSiE, BCF or MR training procedures.",
+        "Prediction metrics do not establish coefficient-interval, PIP or causal calibration; sparse active-effect interval undercoverage remains a recorded benchmark finding."
+      ]
+    }
+  ],
+  "verification_receipts": [],
+  "documentation": [
+    "docs/INPUTS.md"
+  ]
+}

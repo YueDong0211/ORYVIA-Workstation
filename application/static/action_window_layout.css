@@ -1,0 +1,657 @@
+/* Operation windows share one reading surface, one scroll area and a visible action row. */
+.record-card [data-record-open-status] {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: .5rem 0 0;
+  border-top: 1px solid var(--desk-line, var(--color-border));
+  color: var(--desk-muted, var(--color-text-muted));
+  overflow-wrap: anywhere;
+}
+body.workstation-shell #dialogKicker:empty {display:none}
+body.workstation-shell #dialog[open] {overscroll-behavior:contain}
+body.workstation-shell #dialog #dialogBody {scroll-padding-block:1rem}
+body.workstation-shell #dialog:has(#pasteText,#longText) #dialogBody textarea {max-width:100%;resize:vertical}
+body.workstation-shell #dialog::backdrop {background:rgb(17 39 31 / 48%);backdrop-filter:none}
+@media(max-height:460px){
+  body.workstation-shell #dialog[open] > header {padding-block:4px;min-height:44px}
+}
+body.workstation-shell :is(#navigatorOverlay, #recordManager, #wbRecordDialog, #oryviaCommunityDialog, #dialog) {
+  --action-forest: var(--desk-pine, var(--color-link));
+  --action-ink: var(--desk-type, var(--color-text));
+  --action-muted: var(--desk-muted, var(--color-text-muted));
+  --action-rule: var(--desk-line, var(--color-border));
+  --action-paper: var(--desk-sheet, var(--color-surface));
+  --action-wash: #f0f2ea;
+  --action-heading: var(--desk-serif, Georgia, SimSun, serif);
+  --action-inset: clamp(16px, 2.3vw, 28px);
+}
+
+/* Keep workflow titles and their close affordance on the same paper as the page. */
+body.workstation-shell #dialog:has(#pasteText, #longText, #matrixEditorTable, #oryviaSettingsPanel, #oryviaMobilePanel, #oryviaEvidence, .exp-method-detail, .exp-detail) > header,
+body.workstation-shell #wbRecordDialog > header {
+  padding: 12px var(--action-inset);
+  border-bottom: 1px solid var(--action-rule);
+  background: var(--window-pine);
+  color: var(--window-heading);
+}
+body.workstation-shell #dialog:has(#pasteText, #longText, #matrixEditorTable, #oryviaSettingsPanel, #oryviaMobilePanel, #oryviaEvidence, .exp-method-detail, .exp-detail) > header h2,
+body.workstation-shell #wbRecordDialog > header h2 {
+  margin: 0;
+  color: var(--window-heading) !important;
+  font: 600 clamp(19px, 1.65vw, 24px)/1.25 var(--font-sans);
+}
+body.workstation-shell #dialog:has(#pasteText, #longText, #matrixEditorTable, #oryviaSettingsPanel, #oryviaMobilePanel, #oryviaEvidence, .exp-method-detail, .exp-detail) #dialogKicker { display: none; }
+body.workstation-shell #wbRecordDialog > header small { margin-bottom: 3px; color: var(--action-muted); }
+
+/* The search and view controls share a row above the category index and the results. */
+body.workstation-shell #navigatorOverlay { padding: 16px; }
+body.workstation-shell #navigatorOverlay .navigator-panel {
+  width: min(1080px, 100%);
+  height: min(790px, calc(100dvh - 32px));
+  max-height: calc(100dvh - 32px);
+  grid-template-columns: 156px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 0 18px;
+  padding: 0 !important;
+  border-color: #9cab9e !important;
+  background: var(--action-paper) !important;
+}
+body.workstation-shell #navigatorOverlay .navigator-head,
+body.workstation-shell #oryviaCommunityDialog .cc-dialog-head {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 17px var(--action-inset);
+  border: 0;
+  border-bottom: 1px solid var(--action-rule);
+  background: var(--action-paper);
+}
+body.workstation-shell #navigatorOverlay .navigator-head h2 {
+  color: var(--action-ink);
+  font: var(--weight-heading) var(--text-xl)/1.3 var(--font-sans);
+  margin: 0;font-family:var(--font-sans);font-weight:var(--weight-heading)}
+body.workstation-shell #navigatorOverlay .navigator-head p {
+  margin: 5px 0 0;
+  color: var(--action-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+body.workstation-shell #dialog:has(#pasteText, #longText, #matrixEditorTable, #oryviaSettingsPanel, #oryviaMobilePanel, #oryviaEvidence, .exp-method-detail, .exp-detail) #closeDialog,
+body.workstation-shell #wbRecordDialog [data-wb-close],
+body.workstation-shell #navigatorOverlay .navigator-close,
+body.workstation-shell #oryviaCommunityDialog .cc-close {
+  position: static;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--window-edge) !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--window-heading) !important;
+  font: 24px/1 system-ui, sans-serif;
+}
+body.workstation-shell #dialog:has(#pasteText, #longText, #matrixEditorTable, #oryviaSettingsPanel, #oryviaMobilePanel, #oryviaEvidence, .exp-method-detail, .exp-detail) #closeDialog:hover,
+body.workstation-shell #wbRecordDialog [data-wb-close]:hover,
+body.workstation-shell #navigatorOverlay .navigator-close:hover,
+body.workstation-shell #oryviaCommunityDialog .cc-close:hover { background: var(--color-window-hover) !important; }
+body.workstation-shell #navigatorOverlay .app-search {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  align-self: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 4px 0 12px;
+  margin: 13px 0 13px var(--action-inset);
+  border-color: var(--color-border-control) !important;
+  border-radius: 7px;
+}
+body.workstation-shell #navigatorOverlay .app-search input { min-width: 0; }
+body.workstation-shell #navigatorOverlay .app-search input::placeholder {
+  color: var(--color-text-muted) !important;
+  opacity: 1;
+}
+body.workstation-shell #navigatorOverlay .app-search:focus-within {
+  outline: 2px solid #387c64;
+  outline-offset: 1px;
+}
+body.workstation-shell #navigatorOverlay .navcraft-clear { width: 40px; height: 40px; }
+body.workstation-shell #navigatorOverlay [hidden] { display: none !important; }
+body.workstation-shell #navigatorOverlay .navcraft-toolbar {
+  grid-row: 2;
+  grid-column: 3;
+  margin: 0 var(--action-inset) 0 0;
+  padding: 0;
+  gap: 10px;
+  border: 0;
+}
+body.workstation-shell #navigatorOverlay .navcraft-toolbar button {
+  min-height: 40px;
+  padding: 7px 10px;
+  font-size:var(--text-base);
+  line-height: 1.4;
+}
+body.workstation-shell #navigatorOverlay .navcraft-views {
+  padding: 0 0 0 7px;
+  border: 0;
+  border-left: 1px solid var(--action-rule);
+  border-radius: 0;
+  background: none;
+}
+body.workstation-shell #navigatorOverlay .navcraft-views button {
+  min-width: 40px;
+  padding: 6px;
+}
+body.workstation-shell #navigatorOverlay .navcraft-views svg { display: block; }
+body.workstation-shell #navigatorOverlay .menu-categories {
+  grid-column: 1;
+  grid-row: 3;
+  padding: 16px 8px 14px 10px;
+  margin: 0;
+  gap: 2px;
+  background: var(--action-wash);
+  border: 0;
+  border-top: 1px solid var(--action-rule);
+  border-right: 1px solid var(--action-rule);
+}
+body.workstation-shell #navigatorOverlay .menu-categories button {
+  min-height: 44px;
+  border: 1px solid transparent;
+  font-size:var(--text-base);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+body.workstation-shell #navigatorOverlay .menu-categories button[aria-pressed=true] {
+  border-color: #c2d3c5;
+  background: #dde9df;
+  color: var(--action-forest);
+  box-shadow: inset 3px 0 var(--color-accent);
+}
+body.workstation-shell #navigatorOverlay .navigator-grid {
+  grid-column: 2 / -1;
+  grid-row: 3;
+  gap: 8px 12px !important;
+  padding: 16px var(--action-inset) 18px 0;
+  border-top: 1px solid var(--action-rule);
+  scrollbar-gutter: auto;
+}
+body.workstation-shell #navigatorOverlay .research-method-picker {
+  background: #f0f4ed;
+  border: 1px solid #c7d6c8;
+  border-radius: 7px;
+}
+body.workstation-shell #navigatorOverlay .research-method-picker > summary {
+  min-height: 45px;
+  padding: 11px 15px;
+  font-size: var(--text-base);
+  line-height: 1.55;
+}
+body.workstation-shell #navigatorOverlay .research-method-picker .rmp-fields {
+  gap: 10px 16px;
+  padding: 4px 15px 13px;
+}
+body.workstation-shell #navigatorOverlay .research-method-picker label span {
+  color: var(--action-muted);
+  font-weight: 550;
+}
+body.workstation-shell #navigatorOverlay .research-method-picker select {
+  min-height: 44px;
+  padding-inline: 8px;
+  font: inherit;
+  font-size: var(--text-base);
+  text-overflow: ellipsis;
+}
+body.workstation-shell #navigatorOverlay .research-method-picker .rmp-result {
+  margin: 0 15px 15px;
+  padding: 9px 12px;
+  border-color: #488067;
+  background: var(--color-surface);
+  font-size: var(--text-base);
+  line-height: 1.55;
+}
+body.workstation-shell #navigatorOverlay .research-method-picker [data-picker-open] {
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 7px 15px;
+  background: var(--action-forest);
+}
+body.workstation-shell #navigatorOverlay .atelier-tool-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0 2px;
+  color: #415b4d;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+body.workstation-shell #navigatorOverlay .atelier-tool-group::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--action-rule);
+}
+body.workstation-shell #navigatorOverlay .navigator-tile.navcraft-card {
+  min-height: 84px !important;
+  border: 0 !important;
+  border-block-end: 1px solid var(--action-rule) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+body.workstation-shell #navigatorOverlay .navcraft-open {
+  min-height: 84px !important;
+  padding: 13px 43px 13px 12px;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 4px 9px;
+}
+body.workstation-shell #navigatorOverlay .navcraft-card strong { font-size: var(--text-base) !important; }
+body.workstation-shell #navigatorOverlay .navcraft-card small { color: var(--action-muted) !important; }
+body.workstation-shell #navigatorOverlay .navcraft-card .application-icon {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+}
+body.workstation-shell #navigatorOverlay .navcraft-bookmark {
+  top: 3px; right: 1px;
+  width: 40px; height: 40px;
+}
+body.workstation-shell #navigatorOverlay [data-tool-layout=list] :is(.navcraft-card, .navcraft-open) {
+  min-height: 70px !important;
+}
+body.workstation-shell #navigatorOverlay .menu-empty {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  align-self: start;
+  margin: 2px 0;
+  padding: 18px;
+  background: var(--color-surface);
+}
+body.workstation-shell #navigatorOverlay .navigator-foot {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  margin: 0;
+  padding: 8px var(--action-inset);
+  gap: 12px;
+  background: var(--action-wash);
+}
+body.workstation-shell #navigatorOverlay .navigator-foot .button {
+  min-height: 40px;
+  padding: 7px 12px;
+}
+body.workstation-shell #navigatorOverlay .navcraft-count { color: var(--action-muted); }
+body.workstation-shell #navigatorOverlay :is(button, summary, select):focus-visible,
+body.workstation-shell #oryviaSettingsPanel :is(button, select, input):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -3px;
+}
+body.workstation-shell #dialog:has(#pasteText, #longText, #matrixEditorTable, #oryviaSettingsPanel, #oryviaMobilePanel, #oryviaEvidence, .exp-method-detail, .exp-detail) #closeDialog:focus-visible,
+body.workstation-shell #wbRecordDialog [data-wb-close]:focus-visible,
+body.workstation-shell #navigatorOverlay .navigator-close:focus-visible,
+body.workstation-shell #oryviaCommunityDialog .cc-close:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -4px;
+}
+@media (max-width: 850px) {
+  body.workstation-shell #navigatorOverlay { padding: 8px; }
+  body.workstation-shell #navigatorOverlay .navigator-panel {
+    height: min(790px, calc(100dvh - 16px));
+    max-height: calc(100dvh - 16px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
+    gap: 0;
+  }
+  body.workstation-shell #navigatorOverlay .app-search {
+    grid-column: 1; grid-row: 2;
+    margin: 10px var(--action-inset) 6px;
+  }
+  body.workstation-shell #navigatorOverlay .navcraft-toolbar {
+    grid-column: 1; grid-row: 3;
+    flex-wrap: wrap;
+    margin: 0 var(--action-inset) 8px;
+    gap: 4px;
+  }
+  body.workstation-shell #navigatorOverlay .navcraft-scopes { flex-wrap: wrap; }
+  body.workstation-shell #navigatorOverlay .navcraft-views { margin-inline-start: auto; }
+  body.workstation-shell #navigatorOverlay .menu-categories {
+    grid-column: 1; grid-row: 4;
+    flex-direction: row;
+    overflow-x: auto; overflow-y: hidden;
+    gap: 3px;
+    padding: 4px var(--action-inset);
+    border-right: 0;
+  }
+  body.workstation-shell #navigatorOverlay .menu-categories button {
+    flex: none;
+    width: auto;
+    white-space: nowrap;
+    text-align: center;
+  }
+  body.workstation-shell #navigatorOverlay .menu-categories button[aria-pressed=true] {
+    box-shadow: inset 0 -2px var(--color-accent);
+  }
+  body.workstation-shell #navigatorOverlay .navigator-grid {
+    grid-column: 1; grid-row: 5;
+    padding: 12px var(--action-inset);
+  }
+  body.workstation-shell #navigatorOverlay .navigator-foot { grid-row: 6; }
+}
+@media (max-width: 550px) {
+  body.workstation-shell #navigatorOverlay { --action-inset: 12px; }
+  body.workstation-shell #navigatorOverlay .navigator-head { padding-block: 11px; }
+  body.workstation-shell #navigatorOverlay .navigator-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  body.workstation-shell #navigatorOverlay .navcraft-toolbar button { min-height: 44px; padding: 6px 8px; }
+  body.workstation-shell #navigatorOverlay .navcraft-scopes svg { display: none; }
+  body.workstation-shell #navigatorOverlay .navcraft-views button { min-width: 40px; }
+  body.workstation-shell #navigatorOverlay .navigator-foot .button { min-height: 44px; }
+  body.workstation-shell #navigatorOverlay .navigator-foot > span { display: none; }
+}
+@media (max-width: 400px) {
+  body.workstation-shell #navigatorOverlay .navigator-head p { display: none; }
+}
+@media (max-height: 560px) {
+  body.workstation-shell #navigatorOverlay .navigator-panel {
+    display: block !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-gutter: auto;
+  }
+  body.workstation-shell #navigatorOverlay .app-search { margin: 9px var(--action-inset) 4px; }
+  body.workstation-shell #navigatorOverlay .navcraft-toolbar { margin: 0 var(--action-inset) 6px; }
+  body.workstation-shell #navigatorOverlay .menu-categories {
+    flex-direction: row;
+    overflow: auto hidden;
+    gap: 3px;
+    padding: 3px var(--action-inset);
+    border-right: none;
+  }
+  body.workstation-shell #navigatorOverlay .menu-categories button { flex: none; width: auto; }
+  body.workstation-shell #navigatorOverlay .navigator-grid {
+    overflow: visible;
+    max-height: none;
+    padding: 10px var(--action-inset);
+  }
+  body.workstation-shell #navigatorOverlay .navigator-foot { margin: 0; }
+}
+
+
+/* Matrix entry and conversion keep the editable table above their actions. */
+body.workstation-shell #dialog:has(#pasteText, #longText) { width: min(710px, calc(100% - 24px)); }
+body.workstation-shell #dialog:has(#pasteText, #longText, #oryviaSettingsPanel, #oryviaMobilePanel, #oryviaEvidence) #dialogBody {
+  padding: var(--action-inset);
+  color: var(--action-ink);
+  background: var(--action-paper);
+}
+body.workstation-shell #dialog :is(#pasteText, #longText) {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  height: clamp(9rem, 27dvh, 15rem);
+  min-height: 6rem;
+  max-height: 60dvh;
+  padding: 13px 15px;
+  margin: 12px 0 16px;
+  resize: vertical;
+  border: 1px solid #9aafa0;
+  border-radius: var(--radius-sm);
+  background: white;
+  color: var(--action-ink);
+  font: 14px/1.65 Consolas, "Microsoft YaHei", monospace;
+  tab-size: 5;
+}
+body.workstation-shell #dialog :is(#pasteText, #longText)::placeholder { color: #607065; opacity: 1; }
+body.workstation-shell #dialog .matrix-paste-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 13px;
+  border-top: 1px solid var(--action-rule);
+}
+body.workstation-shell #dialog :is(.matrix-paste-actions, #oryviaEvidence, #oryviaMobilePanel) .button,
+body.workstation-shell #dialog:has(#longText) .button { min-height: 44px; white-space: normal; }
+body.workstation-shell #dialog .matrix-paste-actions .button.primary,
+body.workstation-shell #dialog:has(#longText) .button.primary,
+body.workstation-shell #dialog #oryviaEvidence .button.primary {
+  color: white;
+  background: var(--action-forest);
+  border: 1px solid var(--action-forest);
+  box-shadow: none;
+}
+body.workstation-shell #dialog:has(#pasteText, #longText) .helper {
+  color: var(--action-muted); font-size: var(--text-base); line-height: 1.7;
+}
+body.workstation-shell #dialog:has(#longText) .field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+body.workstation-shell #dialog:has(#longText) .field-grid :is(input, select) {
+  width: 100%; min-width: 0; min-height: 44px;
+  background: white; color: var(--action-ink); border-color: var(--color-border-control);
+}
+body.workstation-shell #dialog:has(#longText) .field-grid label { min-width: 0; color: var(--action-muted); }
+
+/* All display preferences precede the optional local background and configuration files. */
+body.workstation-shell #dialog #oryviaSettingsPanel { padding: 0; }
+body.workstation-shell #dialog #oryviaSettingsPanel .settings-intro { margin: 0 0 17px; }
+body.workstation-shell #dialog #oryviaSettingsPanel .settings-grid { gap: 15px 24px; }
+body.workstation-shell #dialog #oryviaSettingsPanel .settings-control { gap: 6px; }
+body.workstation-shell #dialog #oryviaSettingsPanel select { border-radius: var(--radius-sm); }
+body.workstation-shell #dialog #oryviaSettingsPanel input[type=range] { min-height: 32px; box-shadow: none; background: none; }
+body.workstation-shell #dialog #oryviaSettingsPanel .settings-switches {
+  gap: 0;
+  margin: 16px 0;
+  border-top: 1px solid var(--action-rule);
+}
+body.workstation-shell #dialog #oryviaSettingsPanel .settings-upload {
+  margin: 0;
+  padding: 15px 18px;
+  background: var(--action-wash);
+}
+body.workstation-shell #dialog #oryviaSettingsPanel .settings-upload h3 { margin-top: 0;font-family:var(--font-sans);font-weight:var(--weight-heading)}
+body.workstation-shell #dialog #oryviaSettingsPanel .settings-status:empty { min-height: 0; margin: 0; }
+body.workstation-shell #dialog #oryviaSettingsPanel .settings-bottom { margin-top: 17px; }
+body.workstation-shell #dialog #oryviaSettingsPanel .settings-config-note { margin: 8px 0 0; }
+body.workstation-shell #dialog #oryviaMobilePanel .mobile-state,
+body.workstation-shell #dialog #oryviaMobilePanel .mobile-pairing {
+  background: var(--action-wash);
+  border-radius: 7px;
+  border-color: var(--action-rule);
+}
+body.workstation-shell #dialog #oryviaEvidence {
+  color: var(--action-ink);
+  font-size: var(--text-base);
+}
+body.workstation-shell #oryviaEvidence :is(.ev-source code, .ev-goal > span, .ev-goal p, .ev-status, .ev-intro, .ev-note, .ev-table th, .ev-settings summary, .ev-table summary, pre) {
+  color: var(--action-muted);
+}
+body.workstation-shell #oryviaEvidence :is(.ev-goal h3, .ev-table td) { color: var(--action-ink);font-family:var(--font-sans);font-weight:var(--weight-heading)}
+body.workstation-shell #oryviaEvidence .ev-goal { padding: 14px; border-radius: 7px; background: var(--color-surface); }
+body.workstation-shell #oryviaEvidence .ev-goal.selected { border-color: #86a893; background: var(--action-wash); }
+body.workstation-shell #oryviaEvidence .ev-error { color: #803f2c; border-color: #ab654d; background: #fbf1e9; }
+body.workstation-shell #oryviaEvidence .ev-badge { color: #575c42; border-color: #a3aa89; background: #f4f5eb; }
+body.workstation-shell #oryviaEvidence .ev-badge.complete { color: #315f44; border-color: #a0b8a3; background: #edf4ea; }
+body.workstation-shell #oryviaEvidence .ev-table-wrap { max-width: 100%; overflow: auto; }
+
+/* Saving and confirming share a stable footer. Each affected record stays readable. */
+body.workstation-shell #recordManager {
+  padding: 0;
+  width: min(540px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+}
+body.workstation-shell #recordManager form,
+body.workstation-shell #wbRecordDialog[open],
+body.workstation-shell #oryviaCommunityDialog[open] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(100dvh - 28px);
+  overflow: hidden;
+}
+body.workstation-shell #recordManager form > header {
+  margin: 0;
+  padding: 17px var(--action-inset);
+  background: var(--action-paper);
+  border: 0;
+  border-bottom: 1px solid var(--action-rule);
+}
+body.workstation-shell #recordManager h2,
+body.workstation-shell #oryviaCommunityDialog #ccCommunityTitle {
+  color: var(--action-ink) !important;font-family:var(--font-sans);
+  font-size:var(--text-xl) !important;font-weight:var(--weight-heading);
+  line-height: 1.35;
+  margin: 0 !important;
+  letter-spacing: 0 !important}
+body.workstation-shell :is(#recordManager .record-manager-body, #wbRecordDialog .wb-record-body, #oryviaCommunityDialog .cc-dialog-body) {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--action-inset);
+  background: var(--action-paper);
+}
+body.workstation-shell #recordManager .record-manager-body > p { margin: 0 0 12px; }
+body.workstation-shell #recordManager [role=alert]:empty { display: none; }
+body.workstation-shell #recordManager label:last-of-type { margin-bottom: 0; }
+body.workstation-shell #recordManager .record-confirm-list {
+  max-height: none;
+  margin: 0;
+  overflow: visible;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+body.workstation-shell #recordManager .record-manager-actions,
+body.workstation-shell #wbRecordDialog > footer {
+  position: static;
+  flex: none;
+  margin: 0;
+  padding: 11px var(--action-inset);
+  border-top: 1px solid var(--action-rule);
+  background: var(--action-wash);
+}
+body.workstation-shell #recordManager .record-manager-actions button,
+body.workstation-shell #dialog .matrix-paste-actions button {
+  padding: 9px 16px;
+  font-weight: 600;
+  font-family: inherit;
+  font-size: var(--text-base);
+  line-height: 1.45;
+  white-space: normal;
+}
+body.workstation-shell #recordManager [data-record-cancel] {
+  border: 1px solid #a8b9ac;
+  background: var(--color-surface);
+  color: var(--action-forest);
+  box-shadow: none;
+}
+body.workstation-shell #recordManager .record-manager-actions .primary { background: var(--action-forest); color: white; }
+body.workstation-shell #recordManager[data-record-action=trash] [data-record-confirm] {
+  border-color: #c59888;
+  background: #fcf1eb;
+  color: #823d2c;
+}
+body.workstation-shell #recordManager[data-record-action=purge] [data-record-confirm] {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+  color: white;
+}
+body.workstation-shell #wbRecordDialog { width: min(650px, calc(100% - 24px)); }
+body.workstation-shell #wbRecordDialog > header { position: static; }
+body.workstation-shell #wbRecordDialog .wb-record-note { margin: 0 0 12px; color: var(--action-muted); }
+body.workstation-shell #wbRecordDialog dl { padding: 0; }
+body.workstation-shell #wbRecordDialog dl > div {
+  padding: 10px 0;
+  border-color: #dce3d9;
+  font-size: var(--text-base);
+}
+body.workstation-shell #wbRecordDialog footer button { min-width: 44px; min-height: 44px; }
+body.workstation-shell #wbRecordDialog footer svg { width: 17px; height: 17px; flex: none; }
+body.workstation-shell #oryviaCommunityDialog .cc-dialog-head { flex: none; }
+body.workstation-shell #oryviaCommunityDialog .cc-topic { min-width: 0; padding: 13px !important; }
+body.workstation-shell #oryviaCommunityDialog .cc-dialog-body :is(a, p, strong, small) { overflow-wrap: anywhere; }
+body.workstation-shell #oryviaCommunityDialog .cc-copy,
+body.workstation-shell #oryviaCommunityDialog [data-cc-feedback] { min-height: 44px; }
+body.workstation-shell #oryviaCommunityDialog .cc-status:empty { display: none; }
+@media (max-width: 510px) {
+  body.workstation-shell #dialog:has(#longText) .field-grid { grid-template-columns: minmax(0, 1fr); }
+  body.workstation-shell #dialog #oryviaEvidence .ev-goals { grid-template-columns: minmax(0, 1fr); }
+  body.workstation-shell #wbRecordDialog dl > div { grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: 10px; }
+  body.workstation-shell #recordManager .record-manager-actions button { flex: 1 1 90px; }
+  body.workstation-shell #oryviaCommunityDialog .cc-topic > span { min-width: 0; }
+}
+@media (max-height: 360px) {
+  body.workstation-shell #wbRecordDialog > header,
+  body.workstation-shell #recordManager form > header,
+  body.workstation-shell #oryviaCommunityDialog .cc-dialog-head { padding-block: 7px; }
+  body.workstation-shell #wbRecordDialog > footer,
+  body.workstation-shell #recordManager .record-manager-actions { padding-block: 5px; }
+}
+
+
+/* Tool index and reading controls share the same instrument-window heading. */
+body.workstation-shell #navigatorOverlay .navigator-head,
+body.workstation-shell #oryviaCommunityDialog .cc-dialog-head {
+  color: var(--window-heading);
+  background: var(--window-pine);
+  padding-block: 12px;
+}
+body.workstation-shell #navigatorOverlay .navigator-head h2,
+body.workstation-shell #oryviaCommunityDialog .cc-dialog-head h2 {
+  color: var(--window-heading);
+  font-size: clamp(19px, 1.65vw, 24px);
+}
+body.workstation-shell #navigatorOverlay .navigator-head p,
+body.workstation-shell #oryviaCommunityDialog .cc-dialog-head .cc-eyebrow { color: var(--window-detail); }
+body.workstation-shell #navigatorOverlay .navigator-close:focus-visible,
+body.workstation-shell #dialog #closeDialog:focus-visible,
+body.workstation-shell #wbRecordDialog [data-wb-close]:focus-visible,
+body.workstation-shell #oryviaCommunityDialog .cc-close:focus-visible { outline: 2px solid var(--color-window-focus); outline-offset: 2px; }
+
+body.workstation-shell #dialog #oryviaSettingsPanel .settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--window-inset);
+}
+body.workstation-shell #oryviaSettingsPanel .settings-group {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 10px 0 0;
+  border: 0;
+  border-block-start: 2px solid var(--color-border-control);
+}
+body.workstation-shell #oryviaSettingsPanel .settings-group legend {
+  margin: 0;
+  padding: 0 9px 0 0;
+  color: var(--color-text);
+  font: 650 var(--text-md)/1.3 var(--font-sans);
+}
+body.workstation-shell #oryviaSettingsPanel .settings-group :is(label, select) { min-width: 0; width: 100%; }
+body.workstation-shell #dialog #oryviaSettingsPanel .settings-switches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  column-gap: var(--window-inset);
+  margin-block-start: 20px;
+}
+body.workstation-shell #dialog #oryviaSettingsPanel .settings-switch { align-items: flex-start; padding-block: 10px; }
+body.workstation-shell #dialog #oryviaSettingsPanel .settings-switch input { flex: none; margin-block-start: 3px; }
+body.workstation-shell #navigatorOverlay .navigator-tile.navcraft-card:hover,
+body.workstation-shell #navigatorOverlay .navigator-tile.navcraft-card:focus-within { background: var(--color-surface-subtle) !important; }
+body.workstation-shell #navigatorOverlay .navcraft-open { padding-inline-start: 6px; }
+@media (max-width: 620px) {
+  body.workstation-shell #dialog #oryviaSettingsPanel .settings-grid,
+  body.workstation-shell #dialog #oryviaSettingsPanel .settings-switches { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-height: 430px) {
+  body.workstation-shell #navigatorOverlay .navigator-head,
+  body.workstation-shell #oryviaCommunityDialog .cc-dialog-head,
+  body.workstation-shell #dialog:has(#oryviaSettingsPanel, #oryviaMobilePanel, #oryviaEvidence) > header { padding-block: 5px; }
+}

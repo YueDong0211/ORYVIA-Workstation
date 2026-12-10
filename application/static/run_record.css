@@ -1,0 +1,30 @@
+/* "What was run" record, Methods paragraph and figure-legend downloads (static/run_record.js).
+   Light result pages only; colours follow the GWAS studio palette. */
+.rr-panel{--rr-ink:var(--color-text);--rr-muted:#5c6f65;--rr-line:var(--color-border);--rr-tint:var(--color-surface-subtle);--rr-accent:var(--color-accent);
+  margin:18px 0;border:1px solid var(--rr-line);border-radius:var(--radius-md);background:var(--color-surface);color:var(--rr-ink);padding:0 14px}
+.rr-panel>summary{cursor:pointer;font-weight:600;font-size:16px;padding:12px 0;list-style-position:inside}
+.rr-panel>summary:focus-visible{outline:3px solid var(--color-highlight);outline-offset:2px;border-radius:4px}
+.rr-panel[open]>summary{border-bottom:1px solid var(--rr-line);margin-bottom:10px}
+.rr-small{font-size:var(--text-base);color:var(--rr-muted);margin:0 0 10px;max-width:76ch}
+.rr-grid{display:grid;grid-template-columns:minmax(150px,max-content) minmax(0,1fr);gap:4px 18px;margin:0 0 14px;font-size:var(--text-base)}
+.rr-row{display:contents}
+.rr-grid dt{color:var(--rr-muted);font-weight:600}
+.rr-grid dd{margin:0;overflow-wrap:anywhere}
+.rr-h{font-size:var(--text-md);font-weight:600;margin:14px 0 6px}
+.rr-scroll{overflow-x:auto;margin-bottom:6px}
+.rr-inputs{border-collapse:collapse;font-size:var(--text-sm);width:100%}
+.rr-inputs th,.rr-inputs td{border-bottom:1px solid var(--rr-line);padding:6px 10px;text-align:left;white-space:nowrap}
+.rr-inputs th{background:var(--rr-tint);font-weight:600}
+.rr-hash{font-size:var(--text-xs);user-select:all}
+.rr-methods{background:var(--rr-tint);border:1px solid var(--rr-line);border-radius:var(--radius-sm);padding:12px 14px;font-size:var(--text-base);line-height:1.6}
+.rr-methods p{margin:0 0 8px;max-width:none}
+.rr-refs-h{font-weight:600}
+.rr-refs{margin:0;padding-left:22px}
+.rr-refs li{margin-bottom:4px;overflow-wrap:anywhere}
+.rr-copy{font:inherit;font-size:var(--text-base);min-height:36px;padding:6px 14px;border-radius:var(--radius-sm);border:1px solid var(--rr-accent);background:#fff;color:var(--rr-accent);cursor:pointer}
+.rr-copy:focus-visible,.rr-svg:focus-visible{outline:3px solid var(--color-highlight);outline-offset:2px}
+.rr-svg{color:var(--color-accent)}
+@media (max-width:640px){.rr-grid{grid-template-columns:1fr}.rr-grid dt{margin-top:6px}}
+/* Effect estimation: the fit line above the candidate tabs (eb_run_record.js). */
+.eb-fit{margin:10px 0 12px;padding:10px 14px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface-subtle);color:var(--color-text);font-size:var(--text-base);line-height:1.5}
+.eb-fit-warn{background:var(--color-warning-bg);border-color:var(--color-highlight);color:#5c3b10;font-weight:500}

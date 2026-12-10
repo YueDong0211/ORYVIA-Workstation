@@ -1,0 +1,20 @@
+{
+  "method_id": "sparse_operator_recovery",
+  "synthetic": true,
+  "payload": {
+    "operator": [[1], [-1], [1], [-1], [1], [1], [-1], [1], [1], [-1]],
+    "measurements": [1, -1, 2, -2, 2, 4, -4, 4, 1.5, -1.5],
+    "feature_ids": ["region_A"],
+    "row_blocks": ["site_A", "site_A", "site_B", "site_B", "site_B",
+                   "site_C", "site_C", "site_C", "site_D", "site_D"],
+    "holdout_rows": [8, 9],
+    "measurement_unit": "cm"
+  },
+  "config": {
+    "lambda_selection": "blocked_cv",
+    "lambda_fractions": [1, 0.5, 0.25, 0.125, 0.0625],
+    "selection_rule": "minimum",
+    "tolerance": 1e-8,
+    "max_iterations": 500
+  }
+}

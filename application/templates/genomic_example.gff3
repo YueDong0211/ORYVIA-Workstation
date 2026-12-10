@@ -1,0 +1,10 @@
+##gff-version 3
+#!genome-build ORYVIA_synthetic_reference
+#!genome-build-accession NCBI_Assembly:GCF_999999999.1
+##sequence-region NC_999999.1 1 5000
+NC_999999.1	SIM	gene	900	1100	.	+	.	ID=SIM_GENE_A;Name=Gene_A;Dbxref=GeneID:SIM_A;gene_biotype=protein_coding
+NC_999999.1	SIM	mRNA	900	1100	.	+	.	ID=SIM_TX_A;Parent=SIM_GENE_A;product=Illustrative%20protein%20A
+NC_999999.1	SIM	CDS	920	1080	.	+	0	ID=SIM_CDS_A;Parent=SIM_TX_A;product=Illustrative%20protein%20A;Dbxref=RefSeq:SIM_PROTEIN_A
+NC_999999.1	SIM	gene	1150	1250	.	-	.	ID=SIM_GENE_B;Name=Gene_B;Dbxref=GeneID:SIM_B
+NC_999999.1	SIM	gene	1400	1700	.	+	.	ID=SIM_GENE_C;Name=Gene_C;Dbxref=GeneID:SIM_C
+NC_999999.1	SIM	gene	2000	2400	.	+	.	ID=SIM_GENE_D;Name=Gene_D;Dbxref=GeneID:SIM_D

@@ -1,0 +1,939 @@
+{
+  "schema": "oryvia.reference-presets.v1",
+  "verified_at": "2026-10-24",
+  "reference_files_required_for_gwas": false,
+  "presets": [
+    {
+      "id": "IRGSP-1.0",
+      "label": "IRGSP-1.0 · Nipponbare",
+      "assembly": "Os-Nipponbare-Reference-IRGSP-1.0",
+      "organism": "Oryza sativa Japonica Group",
+      "cultivar": "Nipponbare",
+      "description_zh": "日本晴 IRGSP-1.0 坐标；RAP-DB 与 MSU/RGAP 是不同的基因注释体系。请选择与数据一致的注释。",
+      "description_en": "Nipponbare IRGSP-1.0 coordinates. RAP-DB and MSU/RGAP provide different gene annotation sets; choose the set used by your data.",
+      "source_url": "https://rapdb.dna.naro.go.jp/download/irgsp1.html",
+      "files": [
+        {
+          "label": "IRGSP-1.0 FASTA · 12 chromosomes",
+          "type": "FASTA",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/irgsp1/IRGSP-1.0_genome.fasta.gz",
+          "access_checked_at": "2026-10-24",
+          "access_status": "reachable"
+        },
+        {
+          "label": "FASTA MD5",
+          "type": "checksum",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/irgsp1/IRGSP-1.0_genome.fasta.gz.md5",
+          "access_checked_at": "2026-10-24",
+          "access_status": "reachable"
+        }
+      ],
+      "accession": "GCA_001433935.1",
+      "assembly_status": "current",
+      "category": "Nipponbare",
+      "annotations": [
+        {
+          "id": "RAP-DB-2026-02-05",
+          "name": "RAP-DB representative gene models",
+          "release": "2026-02-05",
+          "provider": "RAP-DB / NARO",
+          "assembly_id": "IRGSP-1.0",
+          "source_url": "https://rapdb.dna.naro.go.jp/download/irgsp1.html",
+          "files": [
+            {
+              "label": "RAP-DB GFF archive · 2026-02-05",
+              "type": "GFF archive",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/irgsp1/IRGSP-1.0_representative_2026-02-05.tar.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "reachable"
+            },
+            {
+              "label": "RAP-DB functional annotation · 2026-02-05",
+              "type": "TSV",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/irgsp1/IRGSP-1.0_representative_annotation_2026-02-05.tsv.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "reachable"
+            },
+            {
+              "label": "RAP-DB GTF · 2026-02-05",
+              "type": "GTF",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/irgsp1/IRGSP-1.0_representative_transcript_exon_2026-02-05.gtf.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "reachable"
+            }
+          ]
+        },
+        {
+          "id": "MSU-RGAP7",
+          "name": "MSU / UGA Rice Genome Annotation Project",
+          "release": "Release 7 (files updated 2024-09-01)",
+          "provider": "MSU / UGA RGAP",
+          "assembly_id": "IRGSP-1.0",
+          "source_url": "https://rice.uga.edu/download_osa1r7.shtml",
+          "files": [
+            {
+              "label": "MSU/RGAP Release 7 · GFF3",
+              "type": "GFF3",
+              "url": "https://rice.uga.edu/osa1r7_download/osa1_r7.all_models.gff3.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "TLS verification unavailable"
+            },
+            {
+              "label": "MSU/RGAP Release 7 · source",
+              "type": "source",
+              "url": "https://rice.uga.edu/download_osa1r7.shtml",
+              "access_checked_at": "2026-10-24",
+              "access_status": "TLS verification unavailable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GCA_009914875.1",
+      "label": "OsIR64RS1 · IR64 (IRRI) · GCA_009914875.1",
+      "assembly": "OsIR64RS1",
+      "accession": "GCA_009914875.1",
+      "assembly_status": "current",
+      "organism": "Oryza sativa",
+      "cultivar": "IR64 (IRRI)",
+      "category": "NCBI rice assemblies",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_009914875.1/",
+      "description_zh": "保留 OsIR64RS1 / GCA_009914875.1 的原始坐标；注释单独选择。",
+      "description_en": "Keep the OsIR64RS1 / GCA_009914875.1 coordinates. Select the annotation set separately.",
+      "files": [
+        {
+          "label": "NCBI FASTA + sequence report ZIP",
+          "type": "FASTA package",
+          "url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCA_009914875.1/download?include_annotation_type=GENOME_FASTA&include_annotation_type=SEQUENCE_REPORT&hydrated=FULLY_HYDRATED",
+          "access_checked_at": "2026-10-24",
+          "access_status": "reachable"
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "GCA_009830595.1",
+      "label": "AzucenaRS1 · Azucena · GCA_009830595.1",
+      "assembly": "AzucenaRS1",
+      "accession": "GCA_009830595.1",
+      "assembly_status": "current",
+      "organism": "Oryza sativa Japonica Group",
+      "cultivar": "Azucena",
+      "category": "NCBI rice assemblies",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_009830595.1/",
+      "description_zh": "保留 AzucenaRS1 / GCA_009830595.1 的原始坐标；注释单独选择。",
+      "description_en": "Keep the AzucenaRS1 / GCA_009830595.1 coordinates. Select the annotation set separately.",
+      "files": [
+        {
+          "label": "NCBI FASTA + sequence report ZIP",
+          "type": "FASTA package",
+          "url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCA_009830595.1/download?include_annotation_type=GENOME_FASTA&include_annotation_type=SEQUENCE_REPORT&hydrated=FULLY_HYDRATED",
+          "access_checked_at": "2026-10-24",
+          "access_status": "reachable"
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "GCA_001623365.2",
+      "label": "MH63RS2 · Minghui 63 · GCA_001623365.2",
+      "assembly": "MH63RS2",
+      "accession": "GCA_001623365.2",
+      "assembly_status": "current",
+      "organism": "Oryza sativa Indica Group",
+      "cultivar": "Minghui 63",
+      "category": "NCBI rice assemblies",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_001623365.2/",
+      "description_zh": "保留 MH63RS2 / GCA_001623365.2 的原始坐标；注释单独选择。",
+      "description_en": "Keep the MH63RS2 / GCA_001623365.2 coordinates. Select the annotation set separately.",
+      "files": [
+        {
+          "label": "NCBI FASTA + sequence report ZIP",
+          "type": "FASTA package",
+          "url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCA_001623365.2/download?include_annotation_type=GENOME_FASTA&include_annotation_type=SEQUENCE_REPORT&hydrated=FULLY_HYDRATED",
+          "access_checked_at": "2026-10-24",
+          "access_status": "reachable"
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "GCF_034140825.1",
+      "label": "AGIS1.0 · Oryza sativa Japonica Group · GCF_034140825.1",
+      "assembly": "AGIS1.0",
+      "accession": "GCF_034140825.1",
+      "assembly_status": "current",
+      "organism": "Oryza sativa Japonica Group",
+      "cultivar": "",
+      "category": "NCBI rice assemblies",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_034140825.1/",
+      "description_zh": "保留 AGIS1.0 / GCF_034140825.1 的原始坐标；注释单独选择。",
+      "description_en": "Keep the AGIS1.0 / GCF_034140825.1 coordinates. Select the annotation set separately.",
+      "files": [
+        {
+          "label": "NCBI FASTA + sequence report ZIP",
+          "type": "FASTA package",
+          "url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCF_034140825.1/download?include_annotation_type=GENOME_FASTA&include_annotation_type=SEQUENCE_REPORT&hydrated=FULLY_HYDRATED",
+          "access_checked_at": "2026-10-24",
+          "access_status": "reachable"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "NCBI-GCF_034140825.1",
+          "name": "GCF_034140825.1-RS_2024_06",
+          "release": "2024-06-21",
+          "provider": "NCBI RefSeq",
+          "assembly_id": "GCF_034140825.1",
+          "source_url": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Oryza_sativa_Japonica_Group/GCF_034140825.1-RS_2024_06.html",
+          "files": [
+            {
+              "label": "NCBI GFF3 + sequence report ZIP",
+              "type": "GFF package",
+              "url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCF_034140825.1/download?include_annotation_type=GENOME_GFF&include_annotation_type=SEQUENCE_REPORT&hydrated=FULLY_HYDRATED",
+              "access_checked_at": "2026-10-24",
+              "access_status": "reachable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GCA_001623345.3",
+      "label": "ZS97RS3 · Zhenshan 97 · GCA_001623345.3",
+      "assembly": "ZS97RS3",
+      "accession": "GCA_001623345.3",
+      "assembly_status": "current",
+      "organism": "Oryza sativa Indica Group",
+      "cultivar": "Zhenshan 97",
+      "category": "NCBI rice assemblies",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_001623345.3/",
+      "description_zh": "保留 ZS97RS3 / GCA_001623345.3 的原始坐标；注释单独选择。",
+      "description_en": "Keep the ZS97RS3 / GCA_001623345.3 coordinates. Select the annotation set separately.",
+      "files": [
+        {
+          "label": "NCBI FASTA + sequence report ZIP",
+          "type": "FASTA package",
+          "url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCA_001623345.3/download?include_annotation_type=GENOME_FASTA&include_annotation_type=SEQUENCE_REPORT&hydrated=FULLY_HYDRATED",
+          "access_checked_at": "2026-10-24",
+          "access_status": "reachable"
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "GCA_009797565.1",
+      "label": "Osativa_Kitaake_v2.0 · Kitaake · GCA_009797565.1",
+      "assembly": "Osativa_Kitaake_v2.0",
+      "accession": "GCA_009797565.1",
+      "assembly_status": "current",
+      "organism": "Oryza sativa Japonica Group",
+      "cultivar": "Kitaake",
+      "category": "NCBI rice assemblies",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_009797565.1/",
+      "description_zh": "保留 Osativa_Kitaake_v2.0 / GCA_009797565.1 的原始坐标；注释单独选择。",
+      "description_en": "Keep the Osativa_Kitaake_v2.0 / GCA_009797565.1 coordinates. Select the annotation set separately.",
+      "files": [
+        {
+          "label": "NCBI FASTA + sequence report ZIP",
+          "type": "FASTA package",
+          "url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCA_009797565.1/download?include_annotation_type=GENOME_FASTA&include_annotation_type=SEQUENCE_REPORT&hydrated=FULLY_HYDRATED",
+          "access_checked_at": "2026-10-24",
+          "access_status": "reachable"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "NCBI-GCA_009797565.1",
+          "name": "Annotation submitted by DOE Joint Genome Institute",
+          "release": "2020-02-25",
+          "provider": "DOE Joint Genome Institute",
+          "assembly_id": "GCA_009797565.1",
+          "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_009797565.1/",
+          "files": [
+            {
+              "label": "NCBI GFF3 + sequence report ZIP",
+              "type": "GFF package",
+              "url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCA_009797565.1/download?include_annotation_type=GENOME_GFF&include_annotation_type=SEQUENCE_REPORT&hydrated=FULLY_HYDRATED",
+              "access_checked_at": "2026-10-24",
+              "access_status": "reachable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAP-Koshihikari_v1.0",
+      "label": "Koshihikari v1.0 · RAP-DB",
+      "assembly": "Koshihikari_v1.0",
+      "organism": "Oryza (see official source)",
+      "cultivar": "Koshihikari",
+      "category": "RAP-DB varieties",
+      "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+      "description_zh": "RAP-DB Koshihikari v1.0 组装及配套注释；与其他同品种组装分别保存。",
+      "description_en": "RAP-DB Koshihikari v1.0 assembly and its matched annotation. Distinct from other assemblies of the same cultivar.",
+      "files": [
+        {
+          "label": "Koshihikari v1.0 masked FASTA",
+          "type": "FASTA",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/Koshihikari_v1.0/Koshihikari_v1.0.genome.masked.fa.gz",
+          "access_checked_at": "2026-10-24",
+          "access_status": "reachable"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "RAP-Koshihikari_v1.0-genes",
+          "name": "RAP-DB Koshihikari gene models",
+          "release": "v1.0",
+          "provider": "RAP-DB / NARO",
+          "assembly_id": "RAP-Koshihikari_v1.0",
+          "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+          "files": [
+            {
+              "label": "Gene models GFF3",
+              "type": "GFF3",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/Koshihikari_v1.0/Koshihikari_v1.0.gene.gff3.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "reachable"
+            },
+            {
+              "label": "Functional annotation TSV",
+              "type": "TSV",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/Koshihikari_v1.0/Koshihikari_v1.0.annotation_info.tsv.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "reachable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAP-Takanari_v1.0",
+      "label": "Takanari v1.0 · RAP-DB",
+      "assembly": "Takanari_v1.0",
+      "organism": "Oryza (see official source)",
+      "cultivar": "Takanari",
+      "category": "RAP-DB varieties",
+      "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+      "description_zh": "RAP-DB Takanari v1.0 组装及配套注释；与其他同品种组装分别保存。",
+      "description_en": "RAP-DB Takanari v1.0 assembly and its matched annotation. Distinct from other assemblies of the same cultivar.",
+      "files": [
+        {
+          "label": "Takanari v1.0 masked FASTA",
+          "type": "FASTA",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/Takanari_v1.0/Takanari_v1.0.genome.masked.fa.gz",
+          "access_checked_at": "2026-10-24",
+          "access_status": "reachable"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "RAP-Takanari_v1.0-genes",
+          "name": "RAP-DB Takanari gene models",
+          "release": "v1.0",
+          "provider": "RAP-DB / NARO",
+          "assembly_id": "RAP-Takanari_v1.0",
+          "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+          "files": [
+            {
+              "label": "Gene models GFF3",
+              "type": "GFF3",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/Takanari_v1.0/Takanari_v1.0.gene.gff3.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "reachable"
+            },
+            {
+              "label": "Functional annotation TSV",
+              "type": "TSV",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/Takanari_v1.0/Takanari_v1.0.annotation_info.tsv.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "reachable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAP-Hokuriku193_v1.0",
+      "label": "Hokuriku 193 v1.0 · RAP-DB",
+      "assembly": "Hokuriku193_v1.0",
+      "organism": "Oryza (see official source)",
+      "cultivar": "Hokuriku 193",
+      "category": "RAP-DB varieties",
+      "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+      "description_zh": "RAP-DB Hokuriku 193 v1.0 组装及配套注释；与其他同品种组装分别保存。",
+      "description_en": "RAP-DB Hokuriku 193 v1.0 assembly and its matched annotation. Distinct from other assemblies of the same cultivar.",
+      "files": [
+        {
+          "label": "Hokuriku 193 v1.0 masked FASTA",
+          "type": "FASTA",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/Hokuriku193_v1.0/Hokuriku193_v1.0.genome.masked.fa.gz",
+          "access_checked_at": "2026-10-24",
+          "access_status": "reachable"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "RAP-Hokuriku193_v1.0-genes",
+          "name": "RAP-DB Hokuriku 193 gene models",
+          "release": "v1.0",
+          "provider": "RAP-DB / NARO",
+          "assembly_id": "RAP-Hokuriku193_v1.0",
+          "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+          "files": [
+            {
+              "label": "Gene models GFF3",
+              "type": "GFF3",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/Hokuriku193_v1.0/Hokuriku193_v1.0.gene.gff3.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "reachable"
+            },
+            {
+              "label": "Functional annotation TSV",
+              "type": "TSV",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/Hokuriku193_v1.0/Hokuriku193_v1.0.annotation_info.tsv.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "reachable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAP-KP_v1.0",
+      "label": "Kinandan Patong v1.0 · RAP-DB",
+      "assembly": "KP_v1.0",
+      "organism": "Oryza (see official source)",
+      "cultivar": "Kinandan Patong",
+      "category": "RAP-DB varieties",
+      "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+      "description_zh": "RAP-DB Kinandan Patong v1.0 组装及配套注释；与其他同品种组装分别保存。",
+      "description_en": "RAP-DB Kinandan Patong v1.0 assembly and its matched annotation. Distinct from other assemblies of the same cultivar.",
+      "files": [
+        {
+          "label": "Kinandan Patong v1.0 masked FASTA",
+          "type": "FASTA",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/KP_v1.0/KP_v1.0.genome.masked.fa.gz",
+          "access_checked_at": "2026-10-24",
+          "access_status": "HTTP 403"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "RAP-KP_v1.0-genes",
+          "name": "RAP-DB Kinandan Patong gene models",
+          "release": "v1.0",
+          "provider": "RAP-DB / NARO",
+          "assembly_id": "RAP-KP_v1.0",
+          "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+          "files": [
+            {
+              "label": "Gene models GFF3",
+              "type": "GFF3",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/KP_v1.0/KP_v1.0.gene.gff3.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            },
+            {
+              "label": "Functional annotation TSV",
+              "type": "TSV",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/KP_v1.0/KP_v1.0.annotation_info.tsv.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAP-IR64_v1.0",
+      "label": "IR64 v1.0 · RAP-DB",
+      "assembly": "IR64_v1.0",
+      "organism": "Oryza (see official source)",
+      "cultivar": "IR64",
+      "category": "RAP-DB varieties",
+      "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+      "description_zh": "RAP-DB IR64 v1.0 组装及配套注释；与其他同品种组装分别保存。",
+      "description_en": "RAP-DB IR64 v1.0 assembly and its matched annotation. Distinct from other assemblies of the same cultivar.",
+      "files": [
+        {
+          "label": "IR64 v1.0 masked FASTA",
+          "type": "FASTA",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/IR64_v1.0/IR64_v1.0.genome.masked.fa.gz",
+          "access_checked_at": "2026-10-24",
+          "access_status": "HTTP 403"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "RAP-IR64_v1.0-genes",
+          "name": "RAP-DB IR64 gene models",
+          "release": "v1.0",
+          "provider": "RAP-DB / NARO",
+          "assembly_id": "RAP-IR64_v1.0",
+          "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+          "files": [
+            {
+              "label": "Gene models GFF3",
+              "type": "GFF3",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/IR64_v1.0/IR64_v1.0.gene.gff3.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            },
+            {
+              "label": "Functional annotation TSV",
+              "type": "TSV",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/IR64_v1.0/IR64_v1.0.annotation_info.tsv.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAP-Kasalath_v1.0",
+      "label": "Kasalath v1.0 · RAP-DB",
+      "assembly": "Kasalath_v1.0",
+      "organism": "Oryza (see official source)",
+      "cultivar": "Kasalath",
+      "category": "RAP-DB varieties",
+      "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+      "description_zh": "RAP-DB Kasalath v1.0 组装及配套注释；与其他同品种组装分别保存。",
+      "description_en": "RAP-DB Kasalath v1.0 assembly and its matched annotation. Distinct from other assemblies of the same cultivar.",
+      "files": [
+        {
+          "label": "Kasalath v1.0 masked FASTA",
+          "type": "FASTA",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/Kasalath_v1.0/Kasalath_v1.0.genome.masked.fa.gz",
+          "access_checked_at": "2026-10-24",
+          "access_status": "HTTP 403"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "RAP-Kasalath_v1.0-genes",
+          "name": "RAP-DB Kasalath gene models",
+          "release": "v1.0",
+          "provider": "RAP-DB / NARO",
+          "assembly_id": "RAP-Kasalath_v1.0",
+          "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+          "files": [
+            {
+              "label": "Gene models GFF3",
+              "type": "GFF3",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/Kasalath_v1.0/Kasalath_v1.0.gene.gff3.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            },
+            {
+              "label": "Functional annotation TSV",
+              "type": "TSV",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/Kasalath_v1.0/Kasalath_v1.0.annotation_info.tsv.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAP-IRGC104814_v1.0",
+      "label": "IRGC104814 v1.0 · RAP-DB",
+      "assembly": "IRGC104814_v1.0",
+      "organism": "Oryza (see official source)",
+      "cultivar": "IRGC104814",
+      "category": "RAP-DB varieties",
+      "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+      "description_zh": "RAP-DB IRGC104814 v1.0 组装及配套注释；与其他同品种组装分别保存。",
+      "description_en": "RAP-DB IRGC104814 v1.0 assembly and its matched annotation. Distinct from other assemblies of the same cultivar.",
+      "files": [
+        {
+          "label": "IRGC104814 v1.0 masked FASTA",
+          "type": "FASTA",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/IRGC104814_v1.0/IRGC104814_v1.0.genome.masked.fa.gz",
+          "access_checked_at": "2026-10-24",
+          "access_status": "HTTP 403"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "RAP-IRGC104814_v1.0-genes",
+          "name": "RAP-DB IRGC104814 gene models",
+          "release": "v1.0",
+          "provider": "RAP-DB / NARO",
+          "assembly_id": "RAP-IRGC104814_v1.0",
+          "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+          "files": [
+            {
+              "label": "Gene models GFF3",
+              "type": "GFF3",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/IRGC104814_v1.0/IRGC104814_v1.0.gene.gff3.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            },
+            {
+              "label": "Functional annotation TSV",
+              "type": "TSV",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/IRGC104814_v1.0/IRGC104814_v1.0.annotation_info.tsv.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAP-JP223922_v1.0",
+      "label": "JP223922 v1.0 · RAP-DB",
+      "assembly": "JP223922_v1.0",
+      "organism": "Oryza (see official source)",
+      "cultivar": "JP223922",
+      "category": "RAP-DB varieties",
+      "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+      "description_zh": "RAP-DB JP223922 v1.0 组装及配套注释；与其他同品种组装分别保存。",
+      "description_en": "RAP-DB JP223922 v1.0 assembly and its matched annotation. Distinct from other assemblies of the same cultivar.",
+      "files": [
+        {
+          "label": "JP223922 v1.0 masked FASTA",
+          "type": "FASTA",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/JP223922_v1.0/JP223922_v1.0.genome.masked.fa.gz",
+          "access_checked_at": "2026-10-24",
+          "access_status": "HTTP 403"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "RAP-JP223922_v1.0-genes",
+          "name": "RAP-DB JP223922 gene models",
+          "release": "v1.0",
+          "provider": "RAP-DB / NARO",
+          "assembly_id": "RAP-JP223922_v1.0",
+          "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+          "files": [
+            {
+              "label": "Gene models GFF3",
+              "type": "GFF3",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/JP223922_v1.0/JP223922_v1.0.gene.gff3.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            },
+            {
+              "label": "Functional annotation TSV",
+              "type": "TSV",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/JP223922_v1.0/JP223922_v1.0.annotation_info.tsv.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAP-JP226069_v1.0",
+      "label": "JP226069 v1.0 · RAP-DB",
+      "assembly": "JP226069_v1.0",
+      "organism": "Oryza (see official source)",
+      "cultivar": "JP226069",
+      "category": "RAP-DB varieties",
+      "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+      "description_zh": "RAP-DB JP226069 v1.0 组装及配套注释；与其他同品种组装分别保存。",
+      "description_en": "RAP-DB JP226069 v1.0 assembly and its matched annotation. Distinct from other assemblies of the same cultivar.",
+      "files": [
+        {
+          "label": "JP226069 v1.0 masked FASTA",
+          "type": "FASTA",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/JP226069_v1.0/JP226069_v1.0.genome.masked.fa.gz",
+          "access_checked_at": "2026-10-24",
+          "access_status": "HTTP 403"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "RAP-JP226069_v1.0-genes",
+          "name": "RAP-DB JP226069 gene models",
+          "release": "v1.0",
+          "provider": "RAP-DB / NARO",
+          "assembly_id": "RAP-JP226069_v1.0",
+          "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+          "files": [
+            {
+              "label": "Gene models GFF3",
+              "type": "GFF3",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/JP226069_v1.0/JP226069_v1.0.gene.gff3.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            },
+            {
+              "label": "Functional annotation TSV",
+              "type": "TSV",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/JP226069_v1.0/JP226069_v1.0.annotation_info.tsv.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAP-IRGC101243_v1.0",
+      "label": "IRGC101243 v1.0 · RAP-DB",
+      "assembly": "IRGC101243_v1.0",
+      "organism": "Oryza (see official source)",
+      "cultivar": "IRGC101243",
+      "category": "RAP-DB varieties",
+      "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+      "description_zh": "RAP-DB IRGC101243 v1.0 组装及配套注释；与其他同品种组装分别保存。",
+      "description_en": "RAP-DB IRGC101243 v1.0 assembly and its matched annotation. Distinct from other assemblies of the same cultivar.",
+      "files": [
+        {
+          "label": "IRGC101243 v1.0 masked FASTA",
+          "type": "FASTA",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/IRGC101243_v1.0/IRGC101243_v1.0.genome.masked.fa.gz",
+          "access_checked_at": "2026-10-24",
+          "access_status": "HTTP 403"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "RAP-IRGC101243_v1.0-genes",
+          "name": "RAP-DB IRGC101243 gene models",
+          "release": "v1.0",
+          "provider": "RAP-DB / NARO",
+          "assembly_id": "RAP-IRGC101243_v1.0",
+          "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+          "files": [
+            {
+              "label": "Gene models GFF3",
+              "type": "GFF3",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/IRGC101243_v1.0/IRGC101243_v1.0.gene.gff3.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            },
+            {
+              "label": "Functional annotation TSV",
+              "type": "TSV",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/IRGC101243_v1.0/IRGC101243_v1.0.annotation_info.tsv.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RAP-IRGC104086_v1.0",
+      "label": "IRGC104086 v1.0 · RAP-DB",
+      "assembly": "IRGC104086_v1.0",
+      "organism": "Oryza (see official source)",
+      "cultivar": "IRGC104086",
+      "category": "RAP-DB varieties",
+      "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+      "description_zh": "RAP-DB IRGC104086 v1.0 组装及配套注释；与其他同品种组装分别保存。",
+      "description_en": "RAP-DB IRGC104086 v1.0 assembly and its matched annotation. Distinct from other assemblies of the same cultivar.",
+      "files": [
+        {
+          "label": "IRGC104086 v1.0 masked FASTA",
+          "type": "FASTA",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/IRGC104086_v1.0/IRGC104086_v1.0.genome.masked.fa.gz",
+          "access_checked_at": "2026-10-24",
+          "access_status": "HTTP 403"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "RAP-IRGC104086_v1.0-genes",
+          "name": "RAP-DB IRGC104086 gene models",
+          "release": "v1.0",
+          "provider": "RAP-DB / NARO",
+          "assembly_id": "RAP-IRGC104086_v1.0",
+          "source_url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+          "files": [
+            {
+              "label": "Gene models GFF3",
+              "type": "GFF3",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/IRGC104086_v1.0/IRGC104086_v1.0.gene.gff3.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            },
+            {
+              "label": "Functional annotation TSV",
+              "type": "TSV",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/OtherGenomeAnnot/IRGC104086_v1.0/IRGC104086_v1.0.annotation_info.tsv.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "HTTP 403"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IRGSP-build3",
+      "label": "IRGSP build 3 · legacy",
+      "assembly": "IRGSP build 3",
+      "source_url": "https://rapdb.dna.naro.go.jp/download/build3.html",
+      "description_zh": "旧版坐标。请使用该版本的配套注释，不能直接套用 IRGSP-1.0 注释。",
+      "description_en": "Legacy coordinates. Use matching annotations rather than assigning IRGSP-1.0 coordinates.",
+      "files": [
+        {
+          "label": "IRGSP build 3 genome",
+          "type": "FASTA archive",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/build3/IRGSP_masked.zip",
+          "access_checked_at": "2026-10-24",
+          "access_status": "reachable"
+        }
+      ],
+      "category": "Legacy Nipponbare",
+      "organism": "Oryza sativa Japonica Group",
+      "cultivar": "Nipponbare",
+      "assembly_status": "legacy",
+      "annotations": [
+        {
+          "id": "IRGSP-build3-RAP",
+          "name": "RAP build3 gene models",
+          "release": "build3",
+          "provider": "RAP-DB",
+          "assembly_id": "IRGSP-build3",
+          "source_url": "https://rapdb.dna.naro.go.jp/download/build3.html",
+          "files": [
+            {
+              "label": "Matching build3 GFF archive",
+              "type": "GFF archive",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/build3/GFF_forDL_20060830.tar.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "reachable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IRGSP-build4",
+      "label": "IRGSP build 4 · legacy",
+      "assembly": "IRGSP build 4",
+      "source_url": "https://rapdb.dna.naro.go.jp/download/build4.html",
+      "description_zh": "旧版坐标。保留原始组装名称，并使用配套注释。",
+      "description_en": "Legacy coordinates. Keep the original assembly name and matching annotations.",
+      "files": [
+        {
+          "label": "IRGSP build 4 genome",
+          "type": "FASTA archive",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/build4/OsGenome_RAP2.tar.gz",
+          "access_checked_at": "2026-10-24",
+          "access_status": "reachable"
+        }
+      ],
+      "category": "Legacy Nipponbare",
+      "organism": "Oryza sativa Japonica Group",
+      "cultivar": "Nipponbare",
+      "assembly_status": "legacy",
+      "annotations": [
+        {
+          "id": "IRGSP-build4-RAP",
+          "name": "RAP build4 gene models",
+          "release": "build4",
+          "provider": "RAP-DB",
+          "assembly_id": "IRGSP-build4",
+          "source_url": "https://rapdb.dna.naro.go.jp/download/build4.html",
+          "files": [
+            {
+              "label": "Matching build4 GFF archive",
+              "type": "GFF archive",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/build4/gff_RAP2.tar.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "reachable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IRGSP-build5",
+      "label": "IRGSP build 5 · legacy",
+      "assembly": "IRGSP build 5",
+      "source_url": "https://rapdb.dna.naro.go.jp/download/build5.html",
+      "description_zh": "旧版坐标。保留原始组装名称，并使用配套注释。",
+      "description_en": "Legacy coordinates. Keep the original assembly name and matching annotations.",
+      "files": [
+        {
+          "label": "IRGSP build 5 genome",
+          "type": "FASTA",
+          "url": "https://rapdb.dna.naro.go.jp/download/archive/build5/IRGSPb5.fa.masked.gz",
+          "access_checked_at": "2026-10-24",
+          "access_status": "reachable"
+        }
+      ],
+      "category": "Legacy Nipponbare",
+      "organism": "Oryza sativa Japonica Group",
+      "cultivar": "Nipponbare",
+      "assembly_status": "legacy",
+      "annotations": [
+        {
+          "id": "IRGSP-build5-RAP",
+          "name": "RAP build5 gene models",
+          "release": "build5",
+          "provider": "RAP-DB",
+          "assembly_id": "IRGSP-build5",
+          "source_url": "https://rapdb.dna.naro.go.jp/download/build5.html",
+          "files": [
+            {
+              "label": "Matching build5 GFF archive",
+              "type": "GFF archive",
+              "url": "https://rapdb.dna.naro.go.jp/download/archive/build5/GFF3_representative.tar.gz",
+              "access_checked_at": "2026-10-24",
+              "access_status": "reachable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "label": "Other assembly / custom label",
+      "assembly": null,
+      "description_zh": "填写自己的物种、品种与组装版本；关联分析不要求先上传参考 FASTA 或注释。",
+      "description_en": "Enter your species, cultivar and assembly version. Association analysis does not require reference FASTA or annotation files.",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/?taxon=4527",
+      "files": []
+    },
+    {
+      "id": "no_coordinates",
+      "label": "Haplotype / pattern without physical coordinates",
+      "assembly": null,
+      "description_zh": "没有物理坐标也能估计效应和排序。基因定位与曼哈顿图需要后续补充坐标。",
+      "description_en": "Estimate effects and rank markers without physical positions. Gene mapping and Manhattan plots require coordinates.",
+      "files": []
+    }
+  ],
+  "catalogues": [
+    {
+      "label": "NCBI · Oryza",
+      "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/?taxon=4527"
+    },
+    {
+      "label": "RAP-DB · Other rice varieties",
+      "url": "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html"
+    }
+  ],
+  "coordinate_policy": "Assembly coordinates and annotation releases are separate. No automatic coordinate conversion.",
+  "ncbi_search": {
+    "taxon": "Oryza",
+    "tax_id": 4527,
+    "assembly_version": "all",
+    "source": "all",
+    "pagination": true
+  },
+  "verification_sources": [
+    "https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/command-line/datasets/summary/genome/",
+    "https://rapdb.dna.naro.go.jp/download/other_rice_varieties.html",
+    "https://rapdb.dna.naro.go.jp/download/irgsp1.html",
+    "https://rice.uga.edu/download_osa1r7.shtml"
+  ],
+  "download_verification": {
+    "checked_at": "2026-10-24",
+    "scope": "Endpoint availability only. No full archive integrity or coordinate compatibility assertion.",
+    "official_links_preserved": true
+  }
+}

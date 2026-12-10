@@ -1,0 +1,38 @@
+/* Responsive presentation layer. Scientific preview sources remain downloadable. */
+(()=>{'use strict';
+const languages=['zh-Hans','zh-Hant','en','fr','es','eu-BI','ca'];
+const copy={
+title:['从关联到效应','從關聯到效應','From associations to effects','Des associations aux effets','De asociaciones a efectos','Asoziazinoetatik efektuetara','De les associacions als efectes'],
+subtitle:['同一组数据，不同的观察角度。','同一組資料，不同的觀察角度。','Different views of the same data.','Plusieurs lectures des mêmes données.','Distintas perspectivas de los mismos datos.','Datu berak, ikuspegi desbardinak.','Diferents perspectives de les mateixes dades.'],
+effect:['效应与区间','效應與區間','Effects and intervals','Effets et intervalles','Efectos e intervalos','Efektuak eta tarteak','Efectes i intervals'],
+association:['关联与校准','關聯與校準','Associations and calibration','Associations et calibration','Asociaciones y calibración','Asoziazinoak eta kalibrazinoa','Associacions i calibratge'],
+trait_correlation:['性状间的联系','性狀間的聯繫','Relationships among traits','Relations entre caractères','Relaciones entre caracteres','Ezaugarrien arteko loturak','Relacions entre caràcters'],
+effectInfo:['后验均值与区间并列展示，保留效应方向和原始尺度。','後驗均值與區間並列展示，保留效應方向與原始尺度。','Posterior means and intervals retain the effect direction and original scale.','Moyennes et intervalles a posteriori, avec direction et échelle originales.','Medias e intervalos posteriores, con dirección y escala originales.','Batezbesteko posteriorrak eta tarteak, jatorrizko norabide eta eskalagaz.','Mitjanes i intervals posteriors amb la direcció i l’escala originals.'],
+associationInfo:['曼哈顿图定位关联信号；QQ 图显示检验统计量的整体分布。','曼哈頓圖定位關聯訊號；QQ 圖顯示檢驗統計量的整體分布。','Manhattan plots locate association signals; QQ plots show the distribution of test statistics.','Le graphique Manhattan situe les associations ; le QQ montre la distribution des statistiques de test.','Manhattan localiza asociaciones; QQ muestra la distribución de los estadísticos de prueba.','Manhattan irudiak asoziazinoak kokatzen dauz; QQ irudiak estatistikoen banaketa erakusten dau.','Manhattan situa les associacions; QQ mostra la distribució dels estadístics de prova.'],
+trait_correlationInfo:['相关矩阵展示性状间的共同变化，为后续多性状分析提供线索。','相關矩陣展示性狀間的共同變化，為後續多性狀分析提供線索。','The correlation matrix describes shared variation and informs multivariate analysis.','La matrice de corrélation décrit les variations communes et guide l’analyse multivariée.','La matriz de correlación describe la variación compartida y orienta el análisis multivariante.','Korrelazino-matrizeak aldakuntza partekatua azaltzen dau eta aldagai anitzeko analisia gidatzen dau.','La matriu de correlació descriu la variació compartida i orienta l’anàlisi multivariant.'],
+example:['合成数据 · 可复现示例','合成資料 · 可重現範例','Synthetic data · reproducible example','Données synthétiques · exemple reproductible','Datos sintéticos · ejemplo reproducible','Datu sintetikoak · adibide erreproduzigarria','Dades sintètiques · exemple reproduïble'],
+sources:['图形来源','圖形來源','Figure sources','Sources des figures','Fuentes de las figuras','Irudien iturriak','Fonts de les figures'],
+enlarge:['放大查看','放大檢視','Enlarge figure','Agrandir','Ampliar','Handitu irudia','Amplia la figura'],
+make:['绘制自己的结果','繪製自己的結果','Plot your results','Tracer vos résultats','Representar sus resultados','Marraztu zure emaitzak','Representa els resultats'],
+reference:['参考基因组','參考基因體','Reference genomes','Génomes de référence','Genomas de referencia','Erreferentzia-genomak','Genomes de referència'],
+referenceInfo:['查找 NCBI 水稻组装、版本和注释，或使用自己的参考。','查找 NCBI 水稻組裝、版本及註解，或使用自己的參考。','Find NCBI rice assemblies, versions and annotations, or use your own reference.','Consulter assemblages, versions et annotations du riz, ou importer une référence.','Consulte ensamblajes, versiones y anotaciones de arroz, o importe su referencia.','Bilatu NCBIko arrozaren muntaketak, bertsinoak eta anotazinoak, edo erabili zeurea.','Consulteu assemblatges, versions i anotacions d’arròs, o importeu una referència.'],
+reads:['从测序读段开始','從定序讀段開始','Start with sequencing reads','Partir des lectures','Empezar con lecturas','Hasi sekuentzia-irakurketekin','Comença amb lectures'],
+readsInfo:['上传短读长 DNA 的 FASTQ，与选定参考进行比对。','上傳短讀長 DNA 的 FASTQ，與選定參考進行比對。','Align short-read DNA FASTQ files to a selected reference.','Aligner des lectures courtes d’ADN FASTQ sur une référence.','Alinear lecturas cortas de ADN FASTQ con una referencia.','Lerrokatu DNA-irakurketa laburrak FASTQ formatuan erreferentziagaz.','Alinea lectures curtes d’ADN FASTQ amb una referència.'],
+environment:['跨环境响应','跨環境反應','Responses across environments','Réponses entre environnements','Respuestas entre ambientes','Inguruneen arteko erantzunak','Respostes entre ambients'],
+environmentInfo:['区分材料平均表现、环境变化和交互响应。','區分材料平均表現、環境變化及交互反應。','Separate accession means, environmental variation and interaction structure.','Distinguer moyennes des accessions, variation environnementale et interactions.','Separar medias de accesiones, variación ambiental e interacciones.','Bereizi laginen batezbestekoak, ingurune-aldakuntza eta interakzinoak.','Separa mitjanes d’accessions, variació ambiental i interaccions.']};
+const t=k=>copy[k]?.[Math.max(0,languages.indexOf(window.OryviaI18n?.locale))]||k;
+const keys=['effect','association','trait_correlation'];let selected='effect';
+function gallery(){const node=document.querySelector('.editorial-gallery');if(node)window.OryviaExampleView.mount(node)}
+const original=homeView;
+function refresh(){original();const root=document.querySelector('.oryvia-home');if(!root)return;root.classList.add('editorial-home');
+root.querySelector('.ws-hero-foot')?.remove();
+const old=root.querySelector('.ws-gallery');if(old){old.className='editorial-gallery';gallery()}
+const cards=document.createElement('div');cards.className='editorial-extension-cards';cards.innerHTML=[['reference','reference-library'],['reads','read-mapping'],['environment','environment-structure']].map(([k,view])=>`<button data-view="${view}"><strong>${esc(t(k))} <i>→</i></strong><p>${esc(t(k+'Info'))}</p></button>`).join('');root.querySelector('.ws-resource-grid')?.after(cards);
+window.OryviaChapters?.refresh?.();}
+homeView=refresh;window.OryviaEditorial={render:refresh,t};
+window.addEventListener('oryvia-language-changed',()=>queueMicrotask(()=>{if(S.view==='home'){const top=scrollY;refresh();window.scrollTo({top,behavior:'instant'})}}));
+document.addEventListener('click',event=>{const tab=event.target.closest('[data-preview-tab]');if(tab){selected=tab.dataset.previewTab;gallery();document.querySelector('#editorial-tab-'+selected)?.focus({preventScroll:true})}if(event.target.closest('[data-preview-enlarge]'))openDialog(t(selected),`<img style="display:block;width:100%;height:auto" src="media/scientific_previews/${selected}.png" alt="${esc(t(selected))}"><p>${esc(t(selected+'Info'))}</p><a class="button" href="media/scientific_previews/${selected}.png" target="_blank" rel="noopener">${esc(t('enlarge'))} ↗</a>`,t('example'))});
+document.addEventListener('keydown',event=>{const tab=event.target.closest('[data-preview-tab]');if(!tab||!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();let i=keys.indexOf(selected);i=event.key==='Home'?0:event.key==='End'?2:(i+(event.key==='ArrowRight'?1:2))%3;selected=keys[i];gallery();document.querySelector('#editorial-tab-'+selected)?.focus()});
+const header=document.querySelector('.topbar');if(header){const measure=()=>document.documentElement.style.setProperty('--oryvia-header-height',header.getBoundingClientRect().height+'px');new ResizeObserver(measure).observe(header);measure()}
+if(S.view==='home')refresh();
+})();

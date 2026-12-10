@@ -1,0 +1,532 @@
+/* Shared paper, ink and rules for figures and equations. Figure files, plotted
+   marks, legends and type inside the scientific artwork retain their own styles. */
+body.workstation-shell {
+  --plate-paper: #fbfaf5;
+  --plate-board: #f1f1e9;
+  --plate-rule: #cfd3c7;
+  --plate-ink: #222e29;
+  --plate-note: var(--color-text-muted);
+  --plate-pine: #214a3d;
+  --plate-selection: #e6ece4;
+  --plate-serif: Georgia, "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+}
+
+/* A plate sits inside the frame. The figure's source, paging, scale and
+   accompanying material have fixed places as the selected image changes. */
+body.workstation-shell dialog#figureWelcomeDialog,
+body.workstation-shell dialog#figurePreflight {
+  width: min(1220px, calc(100% - 48px));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--plate-rule);
+  border-radius: 9px;
+  color: var(--plate-ink);
+  background: var(--plate-paper);
+  box-shadow: 0 20px 72px #15271d35;
+  color-scheme: light;
+}
+body.workstation-shell dialog#figureWelcomeDialog::backdrop,
+body.workstation-shell dialog#figurePreflight::backdrop {
+  background: #17271f94;
+  backdrop-filter: blur(2px);
+}
+body.workstation-shell #figureWelcomeDialog { height: min(820px, calc(100dvh - 56px)); }
+#figureWelcomeDialog .figure-reader-head,
+body.workstation-shell dialog#figurePreflight > header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 16px clamp(16px, 2vw, 28px);
+  background: var(--plate-paper);
+  color: var(--plate-ink);
+  border: 0;
+  border-bottom: 1px solid var(--plate-rule);
+}
+#figureWelcomeDialog .figure-reader-heading > span {
+  margin: 0 0 4px;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  color: var(--plate-note);
+}
+#figureWelcomeDialog .figure-reader-heading h2,
+body.workstation-shell #figurePreflight header h2 {
+  margin: 0;
+  color: var(--plate-ink);
+  font: 600 clamp(22px, 2.3vw, 33px)/1.27 var(--plate-serif);
+  overflow-wrap: anywhere;font-family:var(--font-sans);font-weight:var(--weight-heading)}
+#figureWelcomeDialog .figure-reader-navigation {
+  gap: 4px;
+  padding-inline-end: 14px;
+  border-inline-end: 1px solid var(--plate-rule);
+}
+#figureWelcomeDialog .figure-reader-navigation output {
+  min-width: 5ch;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--plate-ink);
+}
+#figureWelcomeDialog .figure-reader-head button,
+body.workstation-shell #figurePreflight [data-fp-close] {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  padding: 0;
+  color: var(--plate-pine);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font: 25px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+#figureWelcomeDialog .figure-reader-head .figure-reader-close,
+body.workstation-shell #figurePreflight [data-fp-close] { border-color: var(--plate-rule); }
+#figureWelcomeDialog .figure-reader-head button:hover,
+body.workstation-shell #figurePreflight [data-fp-close]:hover { background: var(--plate-selection); }
+body.workstation-shell #figureWelcomeDialog .figure-reader-head :focus-visible,
+body.workstation-shell #figurePreflight :focus-visible { outline: 2px solid #27654d; outline-offset: 2px; }
+
+#figureWelcomeDialog .figure-reader-layout {
+  grid-template-columns: minmax(0, 1fr) clamp(230px, 23%, 295px);
+}
+#figureWelcomeDialog .figure-reader-workspace {
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+  padding: 12px clamp(12px, 1.7vw, 24px) clamp(12px, 1.7vw, 24px);
+  background: var(--plate-board);
+}
+#figureWelcomeDialog .figure-welcome-dialog-toolbar {
+  justify-self: stretch;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+#figureWelcomeDialog .figure-welcome-dialog-toolbar > span {
+  margin-inline-end: auto;
+  color: var(--plate-note);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+#figureWelcomeDialog .figure-welcome-dialog-toolbar button {
+  min-height: 36px;
+  padding: 5px 13px;
+  color: var(--plate-pine);
+  background: transparent;
+  border-radius: 4px;
+}
+#figureWelcomeDialog .figure-welcome-dialog-toolbar button:hover { background: #e0e5db; }
+#figureWelcomeDialog .figure-welcome-dialog-toolbar button[aria-pressed=true] {
+  background: var(--plate-pine);
+  color: white;
+}
+#figureWelcomeDialog .figure-welcome-dialog-image {
+  border-color: var(--plate-rule);
+  scrollbar-color: #819386 var(--plate-board);
+}
+@supports (height: 1cqh) {
+  #figureWelcomeDialog .figure-welcome-dialog-image:not(.is-detail) {
+    display: grid;
+    place-items: center;
+    container-type: size;
+    border: 0;
+    background: transparent;
+  }
+  #figureWelcomeDialog .figure-welcome-dialog-image:not(.is-detail) img {
+    width: min(100cqw, calc(100cqh * var(--figure-reader-ratio, 1)));
+    height: auto;
+    max-height: 100cqh;
+    background: white;
+    outline: 1px solid var(--plate-rule);
+    outline-offset: -1px;
+  }
+}
+#figureWelcomeDialog .figure-reader-notes {
+  padding: clamp(16px, 2vw, 26px);
+  border-color: var(--plate-rule);
+  background: var(--plate-paper);
+}
+#figureWelcomeDialog .figure-reader-notes h3 {
+  margin: 0 0 10px;
+  color: var(--plate-ink);font-family:var(--font-sans);font-size:var(--text-base);font-weight:var(--weight-heading);
+  line-height: 1.45}
+#figureWelcomeDialog .figure-reader-notes p {
+  color: var(--plate-note);
+  font-size: var(--text-md);
+  line-height: 1.72;
+}
+#figureWelcomeDialog .figure-reader-notes section { margin-top: 23px; border-color: var(--plate-rule); }
+#figureWelcomeDialog .figure-reader-sources:not(:empty) { margin-top: 13px; }
+#figureWelcomeDialog .figure-reader-notes a { color: var(--plate-pine); }
+#figureWelcomeDialog .figure-reader-formats a {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-color: var(--plate-rule);
+  border-radius: 4px;
+  background: white;
+}
+#figureWelcomeDialog .figure-reader-support a {
+  border-bottom: 1px dotted var(--plate-rule);
+  min-height: 40px;
+}
+#figureWelcomeDialog .figure-reader-support small { color: var(--plate-note); }
+
+/* The example index and paper reproductions share a quiet margin around
+   each white plate. Keep the native mobile select for long translated titles. */
+body.workstation-shell #figureWelcome {
+  border-color: var(--plate-rule);
+  border-radius: 7px;
+  background: var(--plate-paper);
+}
+#figureWelcome .figure-welcome-start { padding: 18px clamp(15px, 2.1vw, 28px); background: var(--plate-paper); border-color: var(--plate-rule); }
+#figureWelcome .figure-welcome-start strong { color: var(--plate-ink); }
+#figureWelcome .figure-welcome-start p,
+#figureWelcome .figure-welcome-caption p { color: var(--plate-note); }
+#figureWelcome .figure-welcome-heading { background: var(--plate-board); border-color: var(--plate-rule); padding-block: 9px; }
+#figureWelcome .figure-welcome-layout { grid-template-columns: clamp(175px, 17%, 212px) minmax(0, 1fr); }
+#figureWelcome .figure-welcome-tabs {
+  padding: 16px 8px;
+  gap: 2px;
+  border-color: var(--plate-rule);
+  background: var(--plate-paper);
+}
+#figureWelcome .figure-welcome-tabs button {
+  gap: 8px;
+  color: var(--plate-note);
+  border-color: transparent;
+  border-radius: 4px;
+  min-height: 44px;
+}
+#figureWelcome .figure-welcome-tabs button[aria-selected=true] {
+  color: var(--plate-pine);
+  background: var(--plate-selection);
+  border-color: transparent;
+  box-shadow: inset 3px 0 var(--plate-pine);
+}
+#figureWelcome .figure-welcome-tabs button:hover { background: var(--plate-selection); }
+#figureWelcome .figure-welcome-panel { padding: 19px clamp(12px, 1.8vw, 26px) 0; background: var(--plate-board); }
+#figureWelcome .figure-welcome-number { color: var(--plate-note); margin: 0 0 5px; }
+#figureWelcome .figure-welcome-caption { padding-bottom: 14px; }
+#figureWelcome .figure-welcome-caption h2 {
+  margin: 0 0 5px !important;
+  color: var(--plate-ink) !important;
+  font: 600 clamp(22px, 2.1vw, 30px)/1.3 var(--plate-serif) !important;font-family:var(--font-sans);font-weight:var(--weight-heading)}
+#figureWelcome .figure-welcome-image { background: white; border: 1px solid var(--plate-rule); }
+#figureWelcome .figure-welcome-image img { max-height: clamp(288px, 53dvh, 580px); }
+#figureWelcome .figure-welcome-downloads { margin: 0; padding-block: 14px; border: 0; }
+#figureWelcome .figure-welcome-downloads a,
+#figureWelcome .figure-welcome-expand { border-radius: 4px; border-color: var(--plate-rule); background: white; color: var(--plate-pine); }
+
+body.workstation-shell .figure-source-hub .figure-paper-example {
+  padding: 0;
+  margin: 10px 0;
+  background: var(--plate-paper);
+  border: 1px solid var(--plate-rule);
+  border-radius: 5px;
+}
+.figure-source-hub .figure-paper-example > summary {
+  padding: 13px 16px;
+  color: var(--plate-ink);
+}
+.figure-source-hub .figure-paper-example[open] > summary { border-bottom: 1px solid var(--plate-rule); }
+.figure-source-hub .figure-paper-example[open] > :not(summary) { margin-inline: 16px; }
+.figure-source-hub .figure-paper-example > nav { margin-block: 10px 15px; }
+.figure-source-hub .figure-paper-example .figure-paper-reader-link {
+  border-color: var(--plate-rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.figure-source-hub .figure-paper-reader-link > span { color: var(--plate-pine); background: var(--plate-board); }
+.figure-source-hub .figure-paper-example select { max-width: calc(100% - 32px); }
+.figure-source-hub .figure-paper-example figcaption { color: var(--plate-note); }
+.figure-source-hub .figure-paper-example nav a { padding-block: 5px; text-underline-offset: 3px; }
+.figure-source-hub .figure-paper-switch button[aria-pressed=true] { background: var(--plate-pine); }
+
+/* Export inspection keeps the title visible while the measurements scroll. */
+body.workstation-shell dialog#figurePreflight[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 48px);
+  overflow: hidden;
+}
+body.workstation-shell dialog#figurePreflight > header { position: static; flex: none; }
+body.workstation-shell #figurePreflight header .fp-intro {
+  margin: 4px 0 0;
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--plate-note);
+}
+#figurePreflight .fp-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px clamp(14px, 2vw, 28px) 20px;
+}
+#figurePreflight .fp-actions { margin: 0 0 15px; }
+#figurePreflight .fp-grid { grid-template-columns: minmax(0, 1fr) clamp(220px, 24%, 285px); gap: clamp(16px, 2vw, 28px); align-items: start; }
+#figurePreflight .fp-preview { border-color: var(--plate-rule); border-radius: 4px; }
+#figurePreflight .fp-preview-toolbar { padding: 8px 12px; background: var(--plate-board); border-color: var(--plate-rule); }
+body.workstation-shell #figurePreflight .fp-paper { min-height: 246px; padding: clamp(8px, 1.35vw, 18px); background: var(--plate-board); }
+#figurePreflight .fp-paper img { width: 100%; max-height: max(315px, calc(100dvh - 320px)); background: white; border: 1px solid var(--plate-rule); box-shadow: none; }
+#figurePreflight .fp-settings > label { color: var(--plate-ink); }
+#figurePreflight :is(.fp-metrics dt, .fp-settings > small) { color: var(--plate-note); }
+#figurePreflight .fp-metrics dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+#figurePreflight .fp-metrics dl > div { padding: 9px 0; border-color: var(--plate-rule); min-width: 0; overflow-wrap: anywhere; }
+#figurePreflight .fp-metrics dd { font-size: var(--text-lg); line-height: 1.4; color: var(--plate-ink); }
+#figurePreflight .fp-width-presets { flex-wrap: wrap; }
+#figurePreflight .fp-preview-toolbar button[aria-pressed=true],
+#figurePreflight .fp-width-presets button[aria-pressed=true] { color: white; background: var(--plate-pine); border-color: var(--plate-pine); }
+#figurePreflight footer { margin-top: 18px; padding-top: 12px; color: var(--plate-note); border-color: var(--plate-rule); }
+
+/* Legacy interactive and original-file panels still use the main dialog. */
+body.workstation-shell #dialog:is([data-workstation-figure=true], :has(.example-expanded, .example-original, .example-source, #dialogBody > img[src*="scientific_previews"])) {
+  width: min(1140px, calc(100% - 32px));
+  border-radius: var(--radius-md);
+}
+body.workstation-shell #dialog:has(.example-expanded, .example-original, .ws-expanded-figure, .example-source, #dialogBody > img[src*="scientific_previews"]) > header {
+  background: var(--plate-paper);
+  border-bottom: 1px solid var(--plate-rule);
+}
+body.workstation-shell #dialog:has(.example-expanded, .example-original, .ws-expanded-figure, .example-source, #dialogBody > img[src*="scientific_previews"]) > header h2 {
+  color: var(--plate-ink) !important;font-family:var(--font-sans);font-weight:var(--weight-heading)}
+body.workstation-shell #dialog:has(.example-expanded, .example-original, .ws-expanded-figure, .example-source, #dialogBody > img[src*="scientific_previews"]) > header :is(small, button) { color: var(--plate-pine); }
+body.workstation-shell #dialog:has(.example-expanded, .example-original, .ws-expanded-figure, .example-source, #dialogBody > img[src*="scientific_previews"]) > header button:hover { background: var(--plate-selection); }
+body.workstation-shell #dialog #dialogBody:has(.example-expanded, .example-original, .ws-expanded-figure, > img[src*="scientific_previews"]) {
+  padding: clamp(10px, 1.65vw, 22px);
+  background: var(--plate-board);
+}
+#dialog .example-expanded {
+  grid-template-columns: minmax(0, 1fr) minmax(195px, 23%);
+  align-items: start;
+  gap: 14px 20px;
+  padding: clamp(12px, 1.8vw, 24px);
+  background: white;
+  color: var(--plate-ink);
+  border: 1px solid var(--plate-rule);
+  border-radius: 3px;
+}
+#dialog .example-expanded .example-expanded-plot { min-width: 0; }
+#dialog .example-expanded > .example-inspector {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  padding: 0 0 0 16px;
+  background: transparent;
+  border: 0;
+  border-inline-start: 1px solid var(--plate-rule);
+  border-radius: 0;
+}
+#dialog .example-expanded > .example-inspector dl { grid-template-columns: 1fr; }
+#dialog .example-expanded > p { margin: 0; color: var(--plate-note); line-height: 1.6; }
+#dialog .example-original,
+#dialog .ws-expanded-figure { max-width: 100%; margin: 0 0 12px; background: white; border: 1px solid var(--plate-rule); }
+#dialog .example-original img { width: 100%; max-height: 65dvh; object-fit: contain; }
+#dialog .example-original figcaption { margin: 0; color: var(--plate-note); border-top: 1px solid var(--plate-rule); padding: 9px 14px; }
+#dialog .example-source { max-width: 75ch; line-height: 1.7; }
+#dialog .legacy-figure-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: flex-end;
+  padding: 6px 10px;
+  background: var(--plate-paper);
+  border-bottom: 1px solid var(--plate-rule);
+}
+#dialog .legacy-figure-tools button {
+  min-height: 40px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  font-size:var(--text-base);
+  color: var(--plate-pine);
+  background: transparent;
+  cursor: pointer;
+}
+#dialog .legacy-figure-tools button[aria-pressed=true] { color: white; background: var(--plate-pine); }
+#dialog .legacy-figure-image { min-width: 0; max-height: 65dvh; overflow: auto; overscroll-behavior: contain; }
+body.workstation-shell #dialog .legacy-figure-image.is-detail img {
+  display: block;
+  width: max(150%, 1120px) !important;
+  max-width: none;
+  height: auto;
+  max-height: none;
+}
+
+body.workstation-shell .atelier-home .example-studio {
+  border-color: var(--plate-rule);
+  border-radius: 7px;
+  background: var(--plate-paper);
+}
+body.workstation-shell .atelier-home .example-studio .example-header h2 { color: var(--plate-ink);font-family:var(--font-sans);font-weight:var(--weight-heading)}
+body.workstation-shell .atelier-home .example-studio :is(.example-toolbar, .example-mode-bar) { background: var(--plate-board); }
+body.workstation-shell .atelier-home .example-studio .example-inspector { background: var(--plate-paper); border-color: var(--plate-rule); }
+body.workstation-shell .atelier-home .example-studio .example-followups { background: var(--plate-board); }
+body.workstation-shell .atelier-home .example-studio .example-mode-bar button[aria-pressed=true] { color: white; background: var(--plate-pine); box-shadow: none; }
+
+body.workstation-shell #publicationStudio .pub-paper,
+body.workstation-shell .gwasfig-results article,
+body.workstation-shell .record-gallery article { background: white; border: 1px solid var(--plate-rule); border-radius: 4px; box-shadow: none; }
+body.workstation-shell #publicationStudio .pub-preview-tools,
+body.workstation-shell .gwasfig-preview-toolbar { padding: 10px 12px; background: var(--plate-board); border: 1px solid var(--plate-rule); border-radius: 4px; }
+body.workstation-shell .record-gallery article img { object-fit: contain; background: white; }
+body.workstation-shell .gwasfig-results .gwasfig-caption h4,
+body.workstation-shell .record-gallery article h2 {font-family:var(--font-sans); color: var(--plate-ink);font-weight:var(--weight-heading)}
+
+/* Typesetting remains KaTeX's responsibility. The equation alone scrolls;
+   the meaning, units, conditions and source remain within the column. */
+body.workstation-shell.workspace-refined #app .ml-formulas article[data-ml-formula] {
+  padding: 0 0 17px;
+  margin: 0 0 18px;
+  border-bottom: 1px solid var(--plate-rule);
+  min-width: 0;
+}
+body.workstation-shell.workspace-refined #app .ml-formulas .ml-equation,
+body.workstation-shell.craft-workspace #app :is(.method-card .formula, .core-method-context .core-equation, .bio-equation, .cross-formula, .es-formula, .pg-equation, .rx-formula, .rb-formula, .pop-model-equation) {
+  max-width: 100%;
+  min-width: 0;
+  margin-block: 6px 12px;
+  padding: 14px clamp(12px, 1.7vw, 24px);
+  color: var(--plate-ink);
+  background: var(--plate-paper);
+  border: 1px solid var(--plate-rule);
+  border-inline-start: 3px solid var(--plate-pine);
+  border-radius: 3px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  box-shadow: none;
+}
+body.workstation-shell.workspace-refined #app .ml-equation .katex-display { margin-block: .6em; }
+body.workstation-shell #app .ml-formulas :is(.ml-symbols, .ml-definition-sources) summary {
+  color: var(--plate-pine);
+  min-height: 34px;
+  padding-block: 6px;
+  cursor: pointer;
+}
+body.workstation-shell #app .ml-formulas :is(.ml-symbol-definitions, .ml-formula-conditions, article > p) {
+  color: var(--plate-ink);
+  line-height: 1.7;
+}
+body.workstation-shell #app .ml-formulas .ml-symbol-definitions > div { border-color: var(--plate-rule); }
+
+@media (max-width: 760px) {
+  #figureWelcome .figure-welcome-mobile { background: var(--plate-paper); border-color: var(--plate-rule); }
+  #figureWelcome .figure-welcome-downloads a { min-height: 44px; }
+  #dialog .example-expanded { grid-template-columns: minmax(0, 1fr); }
+  #dialog .example-expanded > .example-inspector {
+    grid-column: auto;
+    grid-row: auto;
+    padding: 14px 0 0;
+    border-inline-start: 0;
+    border-top: 1px solid var(--plate-rule);
+  }
+  #dialog .example-expanded > .example-inspector dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #figurePreflight .fp-grid { grid-template-columns: minmax(0, 1fr); }
+  #figurePreflight .fp-paper img { max-height: 48dvh; }
+}
+@media (max-width: 680px) {
+  body.workstation-shell dialog#figureWelcomeDialog,
+  body.workstation-shell dialog#figurePreflight,
+  body.workstation-shell #dialog:has(.example-expanded, .example-original, .ws-expanded-figure, .example-source) {
+    width: calc(100% - 12px);
+    max-width: none;
+    max-height: calc(100dvh - 12px);
+  }
+  body.workstation-shell dialog#figureWelcomeDialog { height: fit-content; }
+  #figureWelcomeDialog .figure-reader-head, body.workstation-shell dialog#figurePreflight > header { padding: 12px; gap: 6px; }
+  #figureWelcomeDialog .figure-reader-heading h2, body.workstation-shell #figurePreflight header h2 {font-size:var(--text-lg);font-family:var(--font-sans);font-weight:var(--weight-heading)}
+  #figureWelcomeDialog .figure-reader-navigation { padding-inline-end: 5px; gap: 0; }
+  #figureWelcomeDialog .figure-reader-workspace { padding: 9px 10px 12px; grid-template-rows: auto auto; gap: 7px; }
+  #figureWelcomeDialog .figure-reader-head button, #figureWelcomeDialog .figure-welcome-dialog-toolbar button { min-height: 44px; }
+  #figureWelcomeDialog .figure-reader-notes { padding: 17px; }
+  #figureWelcomeDialog .figure-reader-formats a, #figureWelcomeDialog .figure-reader-support a { min-height: 44px; }
+  #figurePreflight .fp-body { padding: 10px 12px 16px; }
+  #figurePreflight :is(.fp-actions .button, .fp-width-presets button, .fp-preview-toolbar button) { min-height: 44px; }
+}
+@media (min-width: 681px) and (max-height: 560px) {
+  body.workstation-shell dialog#figureWelcomeDialog,
+  body.workstation-shell dialog#figurePreflight { height: calc(100dvh - 12px); max-height: calc(100dvh - 12px); }
+  #figureWelcomeDialog .figure-reader-head, body.workstation-shell dialog#figurePreflight > header { padding-block: 7px; }
+  #figureWelcomeDialog .figure-reader-heading h2, body.workstation-shell #figurePreflight header h2 {font-size:var(--text-lg);font-family:var(--font-sans);font-weight:var(--weight-heading)}
+  #figureWelcomeDialog .figure-reader-layout { grid-auto-rows: max-content; }
+  #figureWelcomeDialog .figure-reader-workspace { padding-block: 8px 12px; gap: 6px; }
+  #figureWelcomeDialog .figure-welcome-dialog-image { height: max(200px, calc(100dvh - 168px)); }
+  #figureWelcomeDialog .figure-reader-notes { overflow: visible; }
+}
+@media (max-width: 400px) {
+  #figureWelcomeDialog .figure-reader-navigation { gap: 0; }
+  #figureWelcomeDialog .figure-reader-navigation button { width: 34px; }
+  #figurePreflight .fp-settings { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* Compare the same published panel at a common display width. Both retain
+   their intrinsic aspect ratio; the reader opens the original-sized artwork. */
+#app .figure-paper-example .figure-paper-comparison {margin:0 0 .85rem;padding:.45rem 0;border-block:1px solid var(--plate-rule)}
+#app .figure-paper-comparison > summary {cursor:pointer;width:fit-content;padding:.45rem .15rem;font-size:.95rem;color:var(--plate-pine)}
+#app .figure-paper-pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+#app .figure-paper-example .figure-paper-pair figure {display:flex;flex-direction:column;align-items:stretch;min-width:0;margin:0;padding:0}
+#app .figure-paper-example .figure-paper-pair figcaption {padding:.4rem 0;font-weight:600}
+#app .figure-paper-example .figure-paper-pair img {display:block;width:100%;height:auto;max-height:none;object-fit:contain;background:white}
+
+/* Keep the plate, its working controls and its original caption on separate planes. */
+body.workstation-shell #figureWelcomeDialog .figure-reader-head,
+body.workstation-shell dialog#figurePreflight > header {
+  padding: 9px var(--window-inset);
+  color: var(--window-heading);
+  background: var(--window-pine);
+  border-block-end: 1px solid #16362d;
+}
+body.workstation-shell #figureWelcomeDialog .figure-reader-heading > span {
+  margin-block-end: 2px;
+  color: var(--window-detail);
+}
+body.workstation-shell #figureWelcomeDialog .figure-reader-heading h2,
+body.workstation-shell #figurePreflight header h2 {
+  color: var(--window-heading);
+  font: 600 clamp(20px, 1.8vw, 27px)/1.2 var(--font-sans);
+}
+body.workstation-shell #figureWelcomeDialog .figure-reader-navigation { border-color: var(--color-border-control); }
+body.workstation-shell #figureWelcomeDialog .figure-reader-navigation output,
+body.workstation-shell #figureWelcomeDialog .figure-reader-head button,
+body.workstation-shell #figurePreflight [data-fp-close] { color: var(--window-heading); }
+body.workstation-shell #figureWelcomeDialog .figure-reader-close,
+body.workstation-shell #figurePreflight [data-fp-close] { border-color: var(--window-edge); }
+body.workstation-shell #figureWelcomeDialog .figure-reader-head button:hover,
+body.workstation-shell #figurePreflight [data-fp-close]:hover { background: var(--color-window-hover); }
+body.workstation-shell #figureWelcomeDialog .figure-reader-head :focus-visible,
+body.workstation-shell #figurePreflight header :focus-visible { outline: 2px solid var(--color-window-focus); outline-offset: 2px; }
+body.workstation-shell #figureWelcomeDialog .figure-reader-workspace {
+  padding: 6px clamp(8px, 1vw, 14px) 9px;
+  gap: 5px;
+  background: var(--color-surface-sunk);
+}
+body.workstation-shell #figureWelcomeDialog .figure-reader-notes {
+  padding: clamp(14px, 1.4vw, 20px);
+  border-inline-start: 1px solid var(--color-border);
+  background: var(--window-sheet);
+}
+@media (min-width: 681px) and (min-height: 431px) {
+  body.workstation-shell dialog#figureWelcomeDialog {
+    width: min(1380px, calc(100% - 40px));
+    height: min(920px, calc(100dvh - 26px));
+  }
+  body.workstation-shell #figureWelcomeDialog .figure-reader-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 22%, 272px);
+  }
+}
+@media (max-width: 680px), (max-height: 430px) {
+  body.workstation-shell #figureWelcomeDialog .figure-reader-head,
+  body.workstation-shell dialog#figurePreflight > header { padding: 6px 10px; }
+  body.workstation-shell #figureWelcomeDialog .figure-reader-heading h2,
+  body.workstation-shell #figurePreflight header h2 { font-size: clamp(16px, 4vw, 20px); }
+  body.workstation-shell #figureWelcomeDialog .figure-reader-notes { border-inline-start: 0; border-top: 1px solid var(--color-border); }
+}

@@ -1,0 +1,351 @@
+{
+  "status": "PASS",
+  "synthetic": true,
+  "style_version": "oryvia-publication-20261126.1",
+  "source": "../scientific_previews/home_example_data.json",
+  "source_sha256": "097c6dcd0388b8e854d1508af27dc80275412c6de41d80b5a9318db32978b518",
+  "new_model_fit": false,
+  "source_unchanged": true,
+  "png_dpi": 600,
+  "backend": "Python / Matplotlib",
+  "font_pt": {
+    "body": 6.5,
+    "title": 8,
+    "subtitle": 6.2,
+    "panel": 8
+  },
+  "figures": [
+    {
+      "id": "effect",
+      "description": "Saved posterior effects and their intervals.",
+      "observations": 7,
+      "synthetic": true,
+      "width_mm": 89.0,
+      "height_mm": 84.0,
+      "files": {
+        "svg": {
+          "path": "effect.svg",
+          "sha256": "d2b3049a9aef1a174c7c6462e0b3eecd7a841389b92127c9e5f8a3587bfc7dff"
+        },
+        "pdf": {
+          "path": "effect.pdf",
+          "sha256": "3bdb22bb3666ceb733d8705943b2dc4b506b2a9dfe791a506d4b5098248ce657"
+        },
+        "png": {
+          "path": "effect.png",
+          "sha256": "d16c09ede530d07f031d0a7335211402d67995b5a47f8c96cd107b83c6951ea1"
+        }
+      },
+      "caption": "effect.caption.txt",
+      "source_data": [
+        "effect.data.json",
+        "effect.data.tsv"
+      ],
+      "panel_roles": [
+        {
+          "panel": "a",
+          "role": "effect and uncertainty",
+          "interval": "90% equal-tailed posterior interval"
+        }
+      ],
+      "qa": {
+        "alignment": "NOT APPLICABLE",
+        "text_min_pt": 6.2,
+        "collision": "PASS"
+      }
+    },
+    {
+      "id": "shrinkage",
+      "description": "Paired original and posterior point estimates.",
+      "observations": 7,
+      "synthetic": true,
+      "width_mm": 89.0,
+      "height_mm": 84.0,
+      "files": {
+        "svg": {
+          "path": "shrinkage.svg",
+          "sha256": "d440e82bd306d60ed8de3966708d87d7c92cbba2c578925022c67643f7cc3474"
+        },
+        "pdf": {
+          "path": "shrinkage.pdf",
+          "sha256": "f7f2124148238f5e4b9e3f3860fd1c668efa9282449e4c680ff586704058d2f3"
+        },
+        "png": {
+          "path": "shrinkage.png",
+          "sha256": "b8ac183ebb64d678169703ff282798ce53a1ac8e26dcd3d85ae7f8621e8071ff"
+        }
+      },
+      "caption": "shrinkage.caption.txt",
+      "source_data": [
+        "shrinkage.data.json",
+        "shrinkage.data.tsv"
+      ],
+      "panel_roles": [
+        {
+          "panel": "a",
+          "role": "estimate change after shrinkage",
+          "interval": "point estimates; see effect panel for posterior interval"
+        }
+      ],
+      "qa": {
+        "alignment": "NOT APPLICABLE",
+        "text_min_pt": 6.2,
+        "collision": "PASS"
+      }
+    },
+    {
+      "id": "association",
+      "description": "All saved original association statistics.",
+      "observations": 360,
+      "synthetic": true,
+      "width_mm": 183.0,
+      "height_mm": 82.0,
+      "files": {
+        "svg": {
+          "path": "association.svg",
+          "sha256": "8b5e0a3c71b8bcbbed4b092965e8db053f1ede3ac9a1a73cf46301a8fcf99ea9"
+        },
+        "pdf": {
+          "path": "association.pdf",
+          "sha256": "84996ddfb641a629049a3afe8cf26b92a0375a83d892fc0e357d4ed7220017e1"
+        },
+        "png": {
+          "path": "association.png",
+          "sha256": "1b4142e8dc9fb84360c7d9a0ab3d9b0bc5a97d6d10f18022468e181284dbc63d"
+        }
+      },
+      "caption": "association.caption.txt",
+      "source_data": [
+        "association.data.json",
+        "association.data.tsv"
+      ],
+      "panel_roles": [
+        {
+          "panel": "a",
+          "role": "genome-wide localization of association statistics",
+          "interval": "not applicable; one statistic per record"
+        }
+      ],
+      "qa": {
+        "alignment": "NOT APPLICABLE",
+        "text_min_pt": 6.2,
+        "collision": "PASS"
+      }
+    },
+    {
+      "id": "volcano",
+      "description": "Original effect sizes versus association P values.",
+      "observations": 360,
+      "synthetic": true,
+      "width_mm": 89.0,
+      "height_mm": 82.0,
+      "files": {
+        "svg": {
+          "path": "volcano.svg",
+          "sha256": "4111d869f2ba505fa78179a2563c31de0b80441eb363750b514aa63f87bf69b8"
+        },
+        "pdf": {
+          "path": "volcano.pdf",
+          "sha256": "2f583fcc15566778fb8afccd068e1670cddce619f71fc431bc40aaa9dc3626fe"
+        },
+        "png": {
+          "path": "volcano.png",
+          "sha256": "54ac764a44d6daff7ec9e4f709dd9b954ae9499a37d697d5e4cb5ca74ea33113"
+        }
+      },
+      "caption": "volcano.caption.txt",
+      "source_data": [
+        "volcano.data.json",
+        "volcano.data.tsv"
+      ],
+      "panel_roles": [
+        {
+          "panel": "a",
+          "role": "joint distribution of effect and association evidence",
+          "interval": "not applicable; saved point statistics"
+        }
+      ],
+      "qa": {
+        "alignment": "NOT APPLICABLE",
+        "text_min_pt": 6.2,
+        "collision": "PASS"
+      }
+    },
+    {
+      "id": "qq",
+      "description": "Saved QQ statistics and pointwise uniform-null reference.",
+      "observations": 360,
+      "synthetic": true,
+      "width_mm": 89.0,
+      "height_mm": 85.0,
+      "files": {
+        "svg": {
+          "path": "qq.svg",
+          "sha256": "395dc0aacec9a93b1788cea91358ad6b789382becf95047452f5b4a11ab483c6"
+        },
+        "pdf": {
+          "path": "qq.pdf",
+          "sha256": "af74df53617df4b6b94affab1ea892d8f2448e62fa426711e8169f09b585dd98"
+        },
+        "png": {
+          "path": "qq.png",
+          "sha256": "113468fbac5fec07b772a7982635fa3372b749ea8fb1079f2517115f2ea3a557"
+        }
+      },
+      "caption": "qq.caption.txt",
+      "source_data": [
+        "qq.data.json",
+        "qq.data.tsv"
+      ],
+      "panel_roles": [
+        {
+          "panel": "a",
+          "role": "association-distribution diagnostic",
+          "interval": "95% pointwise independent-uniform-null reference"
+        }
+      ],
+      "qa": {
+        "alignment": "NOT APPLICABLE",
+        "text_min_pt": 6.2,
+        "collision": "PASS"
+      }
+    },
+    {
+      "id": "trait_correlation",
+      "description": "All saved trait correlations on a fixed signed scale.",
+      "observations": 16,
+      "synthetic": true,
+      "width_mm": 89.0,
+      "height_mm": 88.0,
+      "files": {
+        "svg": {
+          "path": "trait_correlation.svg",
+          "sha256": "45e530f61e92ef619f7ecf36f3081f3901085df5e960886e3b4f5f9258593244"
+        },
+        "pdf": {
+          "path": "trait_correlation.pdf",
+          "sha256": "9e622470c740b77f1feb8ebab298a98c106885746c2ae3349e6609042e8b2d0b"
+        },
+        "png": {
+          "path": "trait_correlation.png",
+          "sha256": "1de84282b7188585ad81c0375f821091ec9f5f7ce194f9daa4c40eccd0cfb6be"
+        }
+      },
+      "caption": "trait_correlation.caption.txt",
+      "source_data": [
+        "trait_correlation.data.json",
+        "trait_correlation.data.tsv"
+      ],
+      "panel_roles": [
+        {
+          "panel": "a",
+          "role": "signed trait relationships",
+          "interval": "not available in saved correlation result"
+        }
+      ],
+      "qa": {
+        "alignment": "NOT APPLICABLE",
+        "text_min_pt": 6.2,
+        "collision": "PASS"
+      }
+    },
+    {
+      "id": "trait_network",
+      "description": "All signed edges in a fixed crossing-free diagram.",
+      "observations": 6,
+      "synthetic": true,
+      "width_mm": 89.0,
+      "height_mm": 88.0,
+      "files": {
+        "svg": {
+          "path": "trait_network.svg",
+          "sha256": "e1ae256c490ebb2e6235612f2f8fdc93aae65fb96da13f9a8e9cedd09c487dba"
+        },
+        "pdf": {
+          "path": "trait_network.pdf",
+          "sha256": "4fdca954f9f51acfadcceb6df51371619378e66d7b6066e2aeef828d64d79ddd"
+        },
+        "png": {
+          "path": "trait_network.png",
+          "sha256": "453883784916d98b468864bf1c5c22c0b6138f54fb30418f2fc9606c4b51725f"
+        }
+      },
+      "caption": "trait_network.caption.txt",
+      "source_data": [
+        "trait_network.data.json",
+        "trait_network.data.tsv"
+      ],
+      "panel_roles": [
+        {
+          "panel": "a",
+          "role": "signed relationship topology",
+          "interval": "not available in saved correlation result"
+        }
+      ],
+      "qa": {
+        "alignment": "NOT APPLICABLE",
+        "text_min_pt": 6.2,
+        "collision": "PASS"
+      }
+    },
+    {
+      "id": "effect_evidence",
+      "description": "Posterior uncertainty and the paired change after shrinkage.",
+      "observations": 7,
+      "synthetic": true,
+      "width_mm": 183.0,
+      "height_mm": 87.0,
+      "files": {
+        "svg": {
+          "path": "effect_evidence.svg",
+          "sha256": "1c5dd919c63798eb01b3680b0eb04b360f8691d043f91ca7219b0eb4174ce877"
+        },
+        "pdf": {
+          "path": "effect_evidence.pdf",
+          "sha256": "b854f900e9621e85f4b38bda32d947ae1cbe0ceb7c980ff6195b113af4b0ccba"
+        },
+        "png": {
+          "path": "effect_evidence.png",
+          "sha256": "6f33a3c34b0bcba94a24bbc9ed3c1479c4bf70b554088ad6ac18e402a30bdd6e"
+        }
+      },
+      "caption": "effect_evidence.caption.txt",
+      "source_data": [
+        "effect_evidence.data.json",
+        "effect_evidence.data.tsv"
+      ],
+      "panel_roles": [
+        {
+          "panel": "a",
+          "role": "magnitude and posterior uncertainty",
+          "interval": "90% equal-tailed posterior interval"
+        },
+        {
+          "panel": "b",
+          "role": "paired original-to-posterior change",
+          "interval": "point estimates only; uncertainty in panel a"
+        }
+      ],
+      "qa": {
+        "alignment": "PASS",
+        "text_min_pt": 6.2,
+        "collision": "PASS"
+      }
+    }
+  ],
+  "hash_scope": {
+    "text_file_sha256": "SHA-256 of UTF-8 file bytes after CRLF-to-LF normalization; no JSON reserialization, whitespace trimming or BOM removal",
+    "binary_file_sha256": "SHA-256 of unchanged file bytes",
+    "source_sha256": "text_file_sha256"
+  },
+  "guidance": [
+    "https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/",
+    "https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/"
+  ],
+  "simulation_truth": {
+    "file": "../scientific_previews/sources/simulation_truth.json",
+    "marker_mapping": "pattern to sole original haplotype in synthetic_result.json, then marker order in synthetic_input.json",
+    "nonzero_markers": 6
+  },
+  "data_contract": "Saved values copied exactly. Effect views retain the original seven-row selection; association views retain all 360 records; trait views retain all four traits and six undirected pairs."
+}

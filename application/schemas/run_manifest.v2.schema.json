@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "oryvia.run.manifest.v2",
+  "title": "ORYVIA run manifest (manifest.json, schema oryvia.run.v2)",
+  "description": "Intent of one run, written once before it starts (ADR-003 section 2). Facts about what happened are in record.json. Checked by scripts/verify_run.py when present; run folders from schema v1 have no manifest.json. dedupe_key definition: SHA-256 of the canonical JSON (sorted keys, separators ',' and ':', UTF-8) of an object with the keys method [id, spec_version]; inputs (the sorted sha256 values); params (the requested value of every entry of params_requested, sorted by name; the model is one of them); test_families (each family as a canonical JSON string, sorted); seed [randomness.seed, randomness.seed_sequence_entropy] (null when absent); core_fingerprint (environment.core_fingerprint). Method spec SHA-256 is not part of the key: the registry version is in method.spec_version.",
+  "type": "object",
+  "required": ["schema", "run_id", "created_at", "name", "method", "inputs", "params_requested", "test_families",
+               "randomness", "environment", "dedupe_key"],
+  "additionalProperties": false,
+  "if": {"properties": {"method": {"properties": {"inference": {"const": false}}, "required": ["inference"]}},
+         "required": ["method"]},
+  "else": {"properties": {"test_families": {"minItems": 1}}},
+  "properties": {
+    "schema": {"const": "oryvia.run.v2"},
+    "run_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "created_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+(\\+00:00|Z)$"},
+    "name": {"type": "string", "minLength": 1},
+    "product": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1}
+      }
+    },
+    "method": {
+      "type": "object",
+      "required": ["id", "spec_version", "spec_sha256", "inference"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "spec_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "spec_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "inference": {"type": "boolean"}
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role", "original_name", "bytes", "sha256", "detected_format"],
+        "additionalProperties": false,
+        "properties": {
+          "role": {"enum": ["genotype", "phenotype", "covariates", "kinship", "groups", "variant_map", "annotation"]},
+          "original_name": {"type": "string", "minLength": 1, "pattern": "^[^/\\\\]+$"},
+          "bytes": {"type": "integer", "minimum": 0},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "detected_format": {"type": "string"},
+          "text_encoding": {"type": "string"},
+          "delimiter": {"type": "string"},
+          "decimal_mark": {"enum": [".", ","]},
+          "genotype_encoding": {"type": "string"},
+          "orientation": {"enum": ["samples_by_markers", "markers_by_samples", "long", "not_applicable"]},
+          "ploidy": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "params_requested": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["value", "set_by"],
+        "additionalProperties": false,
+        "properties": {
+          "value": {},
+          "set_by": {"enum": ["default", "harness", "user"]},
+          "rule": {"type": "string"},
+          "source_key": {"type": "string"}
+        }
+      }
+    },
+    "test_families": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "unit", "scope", "correction"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "unit": {"type": "string"},
+          "scope": {"enum": ["per_trait", "all_traits", "planned_patterns", "per_set"]},
+          "includes_unestimable": {"type": "boolean"},
+          "correction": {"enum": ["bh", "by", "bonferroni", "holm", "none"]},
+          "level": {"type": "number", "minimum": 0, "maximum": 1},
+          "column": {"type": "string"}
+        },
+        "if": {"properties": {"correction": {"const": "none"}}, "required": ["correction"]},
+        "else": {"required": ["level"]}
+      }
+    },
+    "randomness": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["none", "seeded"]},
+        "seed": {"type": ["integer", "null"]},
+        "seed_sequence_entropy": {"type": ["string", "null"]}
+      },
+      "if": {"properties": {"kind": {"const": "seeded"}}, "required": ["kind"]},
+      "then": {
+        "anyOf": [
+          {"properties": {"seed": {"type": "integer"}}, "required": ["seed"]},
+          {"properties": {"seed_sequence_entropy": {"type": "string", "minLength": 1}},
+           "required": ["seed_sequence_entropy"]}
+        ]
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["python", "numpy", "scipy", "platform", "core_version", "core_fingerprint"],
+      "additionalProperties": true,
+      "properties": {
+        "python": {"type": "string"},
+        "numpy": {"type": "string"},
+        "scipy": {"type": "string"},
+        "platform": {"type": "string"},
+        "core_version": {"type": "string"},
+        "core_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "git_commit": {"type": "string"},
+        "blas_threads": {"type": "integer", "minimum": 1},
+        "r": {"type": "string", "minLength": 1},
+        "r_packages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "version"],
+            "additionalProperties": false,
+            "properties": {"name": {"type": "string", "minLength": 1}, "version": {"type": "string", "minLength": 1}}
+          }
+        }
+      }
+    },
+    "dedupe_key": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

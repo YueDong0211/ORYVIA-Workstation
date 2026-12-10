@@ -1,0 +1,93 @@
+@import url("components.css");
+@import url("results.css");
+
+/* One notice family (information, caution, error, success), built from the state tokens.
+   Each state sets its text, border and background; every pair is at least 4.5:1 (tokens.css):
+   information 8.0:1, caution 6.9:1, error 6.6:1, success 6.7:1. The border is the state colour
+   itself, drawn as a 1 px outline, so it meets the same ratio (a coloured side rule is avoided).
+
+   Use: <div class="notice notice--error">…</div>. Existing notice-like blocks are listed in
+   the selector groups below; they take the family without any markup change.
+   This file is imported last (empty_states.css), so at equal specificity it wins. */
+
+.notice,
+.notice--info,
+.notice--caution,
+.notice--error,
+.notice--success,
+.gs-warn-line,
+.net-offline,
+.intake-error,
+.es-error,
+.rx-error,
+.pg-error,
+.ml-error,
+.pop-error,
+.mapping-error,
+.rb-errors,
+.aw-config-errors,
+.analysis-workspace-error {
+  box-sizing: border-box;
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--notice-border);
+  border-radius: var(--radius-md);
+  background: var(--notice-bg);
+  color: var(--notice-text);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+  box-shadow: none;
+}
+
+.notice p,
+.gs-warn-line p {
+  margin: 0;
+  color: inherit;
+}
+
+.notice p + p {
+  margin-top: var(--space-2);
+}
+
+/* The state tokens. Information is the default. */
+.notice,
+.notice--info,
+.gs-warn-line {
+  --notice-text: var(--color-info);
+  --notice-bg: var(--color-info-bg);
+  --notice-border: var(--color-info);
+}
+
+.notice--caution,
+.gs-warn-line,
+.net-offline {
+  --notice-text: var(--color-warning);
+  --notice-bg: var(--color-warning-bg);
+  --notice-border: var(--color-warning);
+}
+
+.notice--error,
+.intake-error,
+.es-error,
+.rx-error,
+.pg-error,
+.ml-error,
+.pop-error,
+.mapping-error,
+.rb-errors,
+.aw-config-errors,
+.analysis-workspace-error {
+  --notice-text: var(--color-danger);
+  --notice-bg: var(--color-danger-bg);
+  --notice-border: var(--color-danger);
+}
+
+.notice--success {
+  --notice-text: var(--color-success);
+  --notice-bg: var(--color-success-bg);
+  --notice-border: var(--color-success);
+}

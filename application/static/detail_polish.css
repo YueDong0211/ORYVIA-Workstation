@@ -1,0 +1,53 @@
+/* Readable input surfaces and compact research tables; data and computation are unchanged. */
+.data-intake .intake-panel{color:#213d30;background:var(--color-surface);border:1px solid var(--color-border-control);border-radius:var(--radius-lg);padding:clamp(19px,2.4vw,32px);box-shadow:none}
+.data-intake .intake-panel :is(h2,h3,h4,label,legend,summary){color:#244332}
+.data-intake .intake-panel h2{font-size:var(--text-md);font-weight:var(--weight-heading);letter-spacing:-.015em;margin:0 0 22px;font-family:var(--font-sans)}
+.data-intake .intake-panel h3{font-size:var(--text-base);margin:26px 0 12px;font-family:var(--font-sans);font-weight:var(--weight-heading)}
+.data-intake .intake-panel p{color:#5c7061;font-size:var(--text-sm);line-height:1.75}
+.data-intake .intake-types{gap:12px;margin-bottom:26px}
+.data-intake .intake-types button{display:flex;align-items:center;gap:12px;min-height:76px;border:1px solid #d5dfd1;background:#fff;color:#304e3b;border-radius:var(--radius-lg);padding:17px 16px;font-size:var(--text-base);font-weight:550;line-height:1.5;transition:border-color var(--duration-base) ease,background-color var(--duration-base) ease,transform var(--duration-base) ease;box-shadow:none}
+.data-intake .intake-types button[aria-pressed=true]{background:#e8efdf;border-color:#7d9a6e;color:#21432b;box-shadow:none}
+.intake-type-icon{width:26px;height:26px;flex:0 0 26px;color:#6c866e;display:inline-flex;align-items:center;justify-content:center}
+.intake-type-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.data-intake .intake-types button[aria-pressed=true] .intake-type-icon{color:#446b3c}
+.data-intake .intake-panel :is(input:not([type=checkbox]):not([type=file]),select){color-scheme:light;background:#fff;color:#253f30;border:1px solid #bbcdbb;border-radius:var(--radius-md);min-height:44px;padding:10px 12px;font:inherit;font-size:var(--text-base);max-width:100%;transition:border-color var(--duration-fast) ease,box-shadow var(--duration-fast) ease}
+.data-intake .intake-panel :is(input,select):disabled{background:var(--color-surface);color:#778575;cursor:not-allowed}
+.data-intake .intake-panel :is(input[type=checkbox],input[type=radio]){accent-color:#426e49;width:17px;height:17px;flex:0 0 17px}
+.data-intake .intake-format{align-items:center;gap:16px;font-size:var(--text-sm);font-weight:600;flex-wrap:wrap}
+.data-intake .intake-format select{min-width:220px;flex:0 1 340px}
+.data-intake .intake-fields{gap:20px 24px;margin:24px 0}
+.data-intake .intake-fields>label{font-size:var(--text-sm);font-weight:550;line-height:1.5;gap:9px}
+.data-intake .intake-columns{border:1px solid #d4e0cf;border-radius:10px;background:#f3f6ef;padding:16px 18px;gap:12px 20px}
+.data-intake .intake-columns legend{font-size:var(--text-xs);font-weight:600;padding:0 7px;letter-spacing:.015em}
+.data-intake .intake-columns label{font-size:var(--text-sm);font-weight:450;min-height:28px;cursor:pointer}
+.data-intake .intake-panel .button:not(.primary){color:var(--color-text);background:var(--color-surface);border-color:var(--color-border-control)}
+.data-intake .intake-panel .button.primary{color:var(--color-text-on-accent);background:var(--color-accent);border-color:#315d3d;box-shadow:none}
+.data-intake .intake-panel .button{font-size:var(--text-base);font-weight:550;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--radius-md);padding:10px 16px}
+.data-intake details{padding:14px 0;border-top:1px solid #dce5d7;border-bottom:1px solid #dce5d7}
+.data-intake details>summary{min-height:32px;line-height:1.6;font-size:var(--text-sm);font-weight:550;cursor:pointer}
+.data-intake .intake-error{line-height:1.65;padding:16px 20px}
+:is(.intake-table,.genome-table,.study-table-scroll){scrollbar-width:thin;scrollbar-color:#bacbb6 #f0f4ec;overscroll-behavior:contain;scrollbar-gutter:stable}
+.data-intake .intake-table{background:white;border:1px solid #d5dfd0;border-radius:9px;max-height:380px}
+.data-intake .intake-table table{border-collapse:separate;border-spacing:0;font-size:var(--text-xs);font-variant-numeric:tabular-nums;color:var(--color-text-soft);line-height:1.55}
+.data-intake .intake-table th{background:var(--color-surface);color:var(--color-text-soft);font-weight:600;padding:11px 15px;border-bottom:1px solid var(--color-border);z-index:1}
+.data-intake .intake-table td{padding:10px 15px;border-bottom:1px solid var(--color-border);color:var(--color-text-soft)}
+.data-intake .intake-table tbody tr:nth-child(even){background:#f8faf5}
+.data-intake .intake-table tbody tr:hover{background:#edf4e7}
+.data-intake .intake-table td:first-child{font-weight:550;color:var(--color-text-soft)}
+:is(.data-intake,.general-workflow,.genome-workbench,.study-current) :is(input,select,button,a,summary,[tabindex="0"]):focus-visible{outline:2px solid #6d8d4e;outline-offset:3px}
+.data-intake .intake-panel :is(input,select):focus{border-color:#6d8d4e;box-shadow:0 0 0 3px #6d8d4e17}
+.general-workflow .gw-panel{box-shadow:none}
+.general-workflow .gw-modules label{align-items:flex-start;padding:16px;line-height:1.5}
+.general-workflow .gw-modules label:has(input:checked){border-color:#9cb690;background:var(--color-surface)}
+.general-workflow .gw-modules label:has(input:disabled){box-shadow:none}
+.general-workflow .gw-modules small{line-height:1.55;margin-top:4px;color:#65735e}
+.general-workflow .gw-fields label{line-height:1.5;gap:9px}
+.general-workflow .gw-filelist>div{padding-top:15px;padding-bottom:15px}
+.general-workflow .gw-filelist strong{line-height:1.6}
+.general-workflow .gw-preview{gap:20px}
+.general-workflow .gw-preview img{border:1px solid #dbe5d6;border-radius:9px;background:white}
+.genome-workbench .genome-table th,.study-current th{font-variant-numeric:tabular-nums;line-height:1.5}
+.genome-workbench .genome-card,.study-current .study-detail{box-shadow:none}
+@media(hover:hover){.data-intake .intake-types button:hover{border-color:#9ab08d;background:#f3f7ed;transform:none}.data-intake .intake-types button[aria-pressed=true]:hover{background:#e4edd8}}
+@media(max-width:680px){.data-intake .intake-panel{padding:18px 15px;border-radius:var(--radius-lg)}.data-intake .intake-types{gap:9px}.data-intake .intake-types button{padding:13px 11px;min-height:82px;gap:9px;font-size:var(--text-base);align-items:flex-start}.intake-type-icon{width:22px;height:22px;flex-basis:22px}.intake-type-icon svg{width:21px;height:21px}.data-intake .intake-format{align-items:stretch;gap:9px}.data-intake .intake-format select{width:100%;min-width:0;flex-basis:auto}.data-intake .intake-fields{gap:16px}.data-intake .intake-panel :is(input:not([type=checkbox]):not([type=file]),select){font-size:16px}.data-intake .intake-columns{padding:13px 12px;gap:12px 14px}.data-intake .intake-table{max-height:310px}.data-intake .intake-panel h2{font-size:var(--text-md);font-family:var(--font-sans);font-weight:var(--weight-heading)}.data-intake .intake-panel p{font-size:var(--text-sm)}}
+@media(prefers-reduced-motion:reduce){.data-intake .intake-types button,.data-intake .intake-panel :is(input,select){transition:none;transform:none!important}}

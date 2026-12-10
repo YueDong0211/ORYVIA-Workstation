@@ -1,0 +1,227 @@
+/* Shared window chrome. Scientific plates keep their own canvas and legends. */
+body.workstation-shell {
+  --window-pine: var(--color-window-header);
+  --window-heading: var(--color-window-heading);
+  --window-detail: var(--color-window-detail);
+  --window-edge: var(--color-window-edge);
+  --window-sheet: var(--color-surface);
+  --window-inset: clamp(16px, 2vw, 26px);
+}
+body.workstation-shell > dialog {
+  --dialog-paper: var(--color-surface);
+  --dialog-ink: #233b31;
+  --dialog-muted: #496459;
+  --dialog-rule: var(--color-border);
+  --dialog-forest: var(--color-accent-hover);
+  box-sizing: border-box;
+  font-family: inherit;
+  color-scheme: light;
+  scrollbar-color: #8ca297 #eef3ed;
+}
+body.workstation-shell > dialog:not(.figure-welcome-dialog) {
+  border: 1px solid var(--dialog-rule);
+  border-radius: var(--radius-lg);
+  color: var(--dialog-ink);
+  background: var(--dialog-paper);
+  box-shadow: 0 20px 70px #152f253d;
+  backdrop-filter: none;
+}
+body.workstation-shell > dialog::backdrop { background: #112b25a6; backdrop-filter: none; }
+body.workstation-shell > dialog:not([open]) { display: none; }
+body.workstation-shell:has(> dialog[open]:not(.cc-pet-dialog)) { overflow-y: hidden; }
+body.workstation-shell > dialog :is(button, a, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 3px solid #28735e;
+  outline-offset: 2px;
+}
+body.workstation-shell #dialog[open] {
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100% - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: hidden;
+}
+body.workstation-shell #dialog > header,
+body.workstation-shell #wbRecordDialog > header {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 16px;
+  min-width: 0;
+  padding: 17px 24px;
+  color: white;
+  border: 0;
+  background: var(--window-pine);
+}
+body.workstation-shell :is(#dialog, #wbRecordDialog) > header > div { min-width: 0; }
+body.workstation-shell :is(#dialog, #wbRecordDialog) > header h2 {
+  margin: 2px 0 0;
+  color: white !important;font-family:var(--font-sans);font-weight:var(--weight-heading);
+  font-size:var(--text-xl);
+  line-height: 1.35;
+  letter-spacing: 0;
+  overflow-wrap: anywhere}
+body.workstation-shell :is(#dialog, #wbRecordDialog) > header small {
+  display: block;
+  color: #c5daca;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .04em;
+}
+body.workstation-shell :is(#closeDialog, #wbRecordDialog [data-wb-close]) {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  flex: none;
+  padding: 0;
+  border: 1px solid #7c9b8b;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-surface);
+  font: 25px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+body.workstation-shell :is(#closeDialog, #wbRecordDialog [data-wb-close]):hover { background: #315b4b; }
+body.workstation-shell :is(#dialog, #wbRecordDialog, #figureWelcomeDialog) > header button:focus-visible {
+  outline-color: #d3ecc4;
+}
+body.workstation-shell #dialogBody {
+  min-height: 0;
+  min-width: 0;
+  padding: clamp(16px, 2.4vw, 27px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--dialog-ink);
+  background: var(--dialog-paper);
+}
+body.workstation-shell #dialog[data-workstation-figure=true] { width: min(940px, calc(100% - 32px)); }
+body.workstation-shell #dialog[data-workstation-figure=true] #dialogBody { background: #e9efea; }
+.workstation-shell #dialog .ws-expanded-figure {
+  padding: 0;
+  border: 1px solid var(--dialog-rule);
+  background: white;
+}
+.workstation-shell #dialog .ws-expanded-figure img { width: 100%; max-height: 65dvh; object-fit: contain; }
+.workstation-shell #dialog .ws-expanded-figure figcaption {
+  margin: 0;
+  padding: 9px 14px;
+  border-top: 1px solid var(--dialog-rule);
+  color: var(--dialog-muted);
+  text-align: left;
+}
+/* The settings controls originally used light text on a dark panel. */
+#dialog #oryviaSettingsPanel,
+#dialog #oryviaSettingsPanel :is(.settings-control, .settings-switch strong, h3, .settings-file-name, output) {
+  color: var(--dialog-ink);font-family:var(--font-sans);font-weight:var(--weight-heading)}
+#dialog #oryviaSettingsPanel :is(p, small, .settings-status) { color: var(--dialog-muted); }
+#dialog #oryviaSettingsPanel .settings-status[data-kind="error"] { color: var(--color-danger); }
+#dialog #oryviaSettingsPanel :is(select, option) {
+  color: var(--dialog-ink);
+  background: var(--color-surface);
+  border-color: var(--color-border-control);
+}
+#dialog #oryviaSettingsPanel .settings-upload {
+  padding: 15px 18px;
+  border: 1px solid var(--dialog-rule);
+  border-radius: 7px;
+  background: var(--color-surface-subtle);
+}
+#dialog #oryviaSettingsPanel .button, #dialog #oryviaMobilePanel .button {min-height:44px;border:1px solid var(--color-border-control);border-radius:var(--radius-sm);color:var(--dialog-forest);background:white;box-shadow:none}
+#dialog #oryviaSettingsPanel .button:hover, #dialog #oryviaMobilePanel .button:hover {background:var(--color-surface)}
+#dialog #oryviaMobilePanel .button.primary { background: var(--dialog-forest); color: white; }
+#dialog #oryviaSettingsPanel :is(.settings-bottom, .settings-switch) { border-color: var(--dialog-rule); }
+#dialog #oryviaSettingsPanel :is([type=checkbox], [type=range]) { accent-color: #27654e; }
+.workstation-shell #wbRecordDialog dt { color: var(--dialog-muted); }
+.workstation-shell #wbRecordDialog footer { background: var(--color-surface-subtle); }
+.workstation-shell #wbRecordDialog footer button, .workstation-shell #recordManager button { min-height: 44px; }
+.workstation-shell #recordManager h2 { color: var(--dialog-ink);font-family:var(--font-sans);font-weight:var(--weight-heading)}
+.workstation-shell #recordManager :is(p, li) { color: var(--dialog-muted); }
+.workstation-shell #recordManager [role=alert] { color: var(--color-danger); }
+.workstation-shell #figurePreflight :is(h2, h3) { color: var(--dialog-ink);font-family:var(--font-sans);font-weight:var(--weight-heading)}
+.workstation-shell #figurePreflight .fp-paper { background: #edf2ed; }
+.workstation-shell #figurePreflight [data-fp-close] {
+  border: 1px solid #b5c6ba;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.workstation-shell #figurePreflight :is(.fp-width-presets button, .fp-preview-toolbar button) { min-height: 40px; }
+.workstation-shell #oryviaCommunityDialog.cc-dialog {
+  border-color: var(--dialog-rule) !important;
+  border-radius: var(--radius-lg) !important;
+  color: var(--dialog-ink) !important;
+  background: var(--dialog-paper) !important;
+}
+.workstation-shell #oryviaCommunityDialog .cc-dialog-head { padding-top: 14px; }
+.workstation-shell #oryviaCommunityDialog .cc-close { min-width: 44px; min-height: 44px; border-radius: var(--radius-md) !important; }
+.workstation-shell #oryviaCommunityDialog .cc-topic { border-radius: var(--radius-md); }
+.workstation-shell #oryviaCommunityDialog :is(.cc-draft, .cc-email-row small, .cc-topic small) { color: var(--dialog-muted) !important; }
+
+@media (max-width: 640px) {
+  body.workstation-shell #dialog[open] { width: calc(100% - 16px); max-width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
+  body.workstation-shell :is(#dialog, #wbRecordDialog) > header { gap: 10px; padding: 12px 15px; }
+  body.workstation-shell #dialogBody { padding: 15px; }
+  .workstation-shell #figurePreflight { max-width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
+  .workstation-shell #figurePreflight .fp-width-presets { flex-wrap: wrap; }
+  .workstation-shell #figurePreflight :is(.fp-preview-toolbar button, .fp-width-presets button) { min-height: 44px; }
+  .workstation-shell #wbRecordDialog footer { flex-wrap: wrap; }
+}
+@media (max-width: 370px) {
+  .workstation-shell #figurePreflight .fp-settings { grid-template-columns: minmax(0, 1fr); }
+  .workstation-shell #oryviaCommunityDialog .cc-dialog-body { padding-inline: 14px; }
+}
+
+/* In a short window both filter rows and the results must remain reachable.
+   One scroller keeps expanded decision forms above their own tool tiles. */
+@media (max-height: 560px) {
+  body.workstation-shell #navigatorOverlay .navigator-panel {
+    display: block !important;
+    min-height: 0;
+    max-height: calc(100dvh - 16px) !important;
+    overflow: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+  body.workstation-shell #navigatorOverlay .navigator-grid {
+    max-height: none;
+    height: auto;
+    overflow: visible;
+  }
+  body.workstation-shell #navigatorOverlay .navigator-foot {
+    position: static;
+    margin-block-start: 12px;
+  }
+}
+
+/* The drawer has its own light paper surface even when the application rail is dark. */
+body.workstation-shell #navigatorOverlay .research-method-picker {
+  --ink: var(--color-text);
+  --surface: var(--color-surface);
+  --canvas: #edf4ed;
+  --line: var(--color-border-control);
+  --accent: #285943;
+  color: var(--ink);
+  background: var(--surface);
+  color-scheme: light;
+}
+body.workstation-shell #navigatorOverlay .research-method-picker :is(summary, label, label span, select, .rmp-result, .rmp-result :is(p, strong)) {
+  color: var(--color-text);
+}
+body.workstation-shell #navigatorOverlay .research-method-picker :is(select, option) {
+  background: var(--color-surface);
+  border-color: var(--color-border-control);
+  box-shadow: none;
+}
+
+/* One composited fade for the window; keep large plots behind it unblurred. */
+@keyframes oryviaDialogArrive {
+  from { opacity: .84; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body.workstation-shell:not([data-oryvia-motion="paused"]):not([data-oryvia-motion="reduced"]) > dialog[open]:not(.cc-pet-dialog) {
+    animation: oryviaDialogArrive var(--duration-fast, 120ms) ease-out;
+  }
+}

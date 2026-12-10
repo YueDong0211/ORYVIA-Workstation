@@ -1,0 +1,333 @@
+/* Surfaces shared by the WebView and browser editions. All sizes follow the
+   available content column, including when the navigation rail is pinned. */
+:root {
+  --desk-frame:#173b32; --desk-edge:var(--color-border); --desk-line:var(--color-border);
+  --desk-page:var(--color-page); --desk-sheet:var(--color-surface); --desk-type:var(--color-text);
+  --desk-muted:var(--color-text-muted); --desk-pine:var(--color-link);
+  --desk-serif:Georgia,"Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif;
+}
+body.workstation-shell {
+  --ws-forest:var(--desk-pine); --ws-paper:var(--desk-page);
+  --ws-line:var(--desk-line); --ws-white:var(--desk-sheet);
+  background:var(--desk-frame)!important;
+}
+body.workstation-shell .sidebar {background:var(--desktop-sidebar-background, var(--desk-frame))!important}
+body.workstation-shell .shell::before {display:none}
+body.workstation-shell .topbar {
+  min-height:54px!important; padding-block:7px!important;
+  background:var(--desk-sheet)!important; border-bottom:1px solid var(--desktop-topbar-border, var(--desk-line))!important;
+}
+body.workstation-shell .topbar :is(.button,.locale-switch,.navigator-trigger) {border-radius:var(--radius-sm)}
+body.workstation-shell .shell > footer {border-top:1px solid var(--desk-line)!important;background:var(--desk-sheet)}
+body.workstation-shell:not(.rc-standalone) .shell {background:var(--desktop-shell-background, var(--desk-page))!important}
+@media(min-width:1025px){
+  body.workstation-shell:not(.rc-standalone) .shell {
+    width:auto; min-height:100dvh; margin-block:0; margin-inline-end:0;
+    border:0; border-radius:0; overflow:clip;
+  }
+  body.workstation-shell:not(.rc-standalone) #main {padding-inline:clamp(24px,3.1vw,56px)!important}
+}
+@media(max-width:1024px){body.workstation-shell:not(.rc-standalone) .shell{border:0;border-radius:0}}
+@media(max-width:600px){body.workstation-shell .topbar{min-height:50px!important;padding:6px 10px!important}}
+
+/* Start page. Keep the selected live field scene in its own photographic pane
+   so a change of scene cannot change text contrast. */
+body.workstation-shell .atelier-home.home-compact-entry {
+  grid-template-columns:minmax(0,1fr); --home-paper:var(--desk-sheet); --home-ink:var(--desk-type);
+  --home-rule:var(--desk-line); row-gap:0;
+}
+body.workstation-shell #app #story0.ws-hero {
+  display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); grid-template-rows:auto auto;
+  grid-column:1/-1; align-content:center; align-items:start; gap:1.1rem 0;
+  min-height:clamp(22rem,35cqi,30rem)!important;
+  padding:clamp(1.5rem,3cqi,3.3rem) 0!important;
+  color:var(--desk-type); background:var(--desk-sheet)!important;
+  border:1px solid var(--desk-line); border-radius:9px; box-shadow:none;
+}
+body.workstation-shell #app #story0::before,body.workstation-shell #app #story0::after {content:none;display:none!important}
+body.workstation-shell #app #natureStage {
+  display:block; position:absolute;
+  inset:0 0 0 51.923%; width:auto; height:auto;
+  border-radius:0; z-index:0; overflow:hidden;
+  background:#122d25 url("media/home-panicle.webp") 52% 43%/cover no-repeat;
+}
+body.workstation-shell #app #natureStage .cinematic-fallback,
+body.workstation-shell #app #natureStage .cinematic-video,
+body.workstation-shell #app #natureStage .cinematic-custom-asset {
+  filter:none; object-fit:cover; object-position:50% 50%;
+}
+body.workstation-shell #app #natureStage .cinematic-fallback[data-scene=photo] {object-position:52% 43%}
+body.workstation-shell #app #natureStage .cinematic-fallback[data-scene=field] {object-position:52% 48%}
+body.workstation-shell #app #natureStage .cinematic-fallback[data-scene=macro] {object-position:54% 46%}
+body.workstation-shell #app #natureStage .cinematic-shade {
+  background:#10231b; opacity:clamp(0,calc((var(--oryvia-shade,.63) - .55) * .5),.17);
+}
+body.workstation-shell #app #natureStage [data-medium=still] .cinematic-light {display:none}
+body.workstation-shell #app #story0 .ws-hero-copy,
+body.workstation-shell #app #story0 .workspace-evidence-flow {
+  grid-column:1; width:auto; min-width:0; max-width:none;
+  margin-inline:clamp(1.35rem,3.45cqi,3.75rem)!important; z-index:1;
+}
+body.workstation-shell #app #story0 .ws-hero-copy {grid-row:1;align-self:end;padding:0!important;text-align:start}
+body.workstation-shell #app #story0 .ws-hero-copy h1 {
+  max-inline-size:15em; margin:0 0 .7rem!important; color:var(--desk-type)!important;font-family:var(--font-display) !important; font-size:clamp(2rem,4.4cqi,4.05rem)!important;font-weight:var(--weight-display) !important; line-height:1.17; letter-spacing:-.035em; text-shadow:none}
+body.workstation-shell #app #story0 .ws-hero-copy > p {
+  max-inline-size:37em; color:var(--desk-muted)!important; font-size:clamp(.91rem,1.2cqi,1.05rem)!important;
+  line-height:1.65!important; margin:0 0 1.05rem!important;text-shadow:none}
+body.workstation-shell #app #story0 #home-research {margin:.65rem 0 0;max-width:35rem}
+body.workstation-shell #app #home-research .rc-home-row {background:white;border:1px solid #99aaa0;border-radius:5px;box-shadow:none}
+body.workstation-shell #app #home-research .rc-home-row:focus-within {outline:2px solid #357457;outline-offset:1px}
+body.workstation-shell #app #home-research .rc-home-links {display:flex;align-items:center;flex-wrap:wrap;gap:.1rem 1.1rem}
+body.workstation-shell #app #home-research .rc-home-link {background:transparent;color:var(--desk-pine);padding:.15rem 0;text-shadow:none}
+body.workstation-shell #app #story0 .workspace-evidence-flow {
+  grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--desk-line);
+  color:var(--desk-muted);padding:.75rem 0 0; border-radius:0; background:none;text-shadow:none;
+}
+body.workstation-shell #app #story0 .workspace-flow-symbol {color:var(--desk-pine)!important;font-family:'Cambria Math','STIX Two Math','Latin Modern Math',var(--desk-serif);font-size:1.18rem}
+body.workstation-shell #app #story0 .workspace-evidence-flow small {color:var(--desk-muted)!important}
+body.workstation-shell .atelier-home > .ws-route-card.route-workbench {
+  grid-column:1/-1; border:0!important; border-radius:0; background:transparent!important;
+  overflow:visible; box-shadow:none; margin:clamp(1.4rem,2.3cqi,2.45rem) 0 0!important;
+}
+body.workstation-shell .atelier-home .home-entry-heading {
+  align-items:end; padding:0 0 .65rem; border-bottom:2px solid #87998b;
+}
+body.workstation-shell .atelier-home .home-entry-heading h2,
+body.workstation-shell .atelier-home.home-compact-entry .desktop-head h2 {
+  font:var(--weight-heading) var(--text-xl)/1.3 var(--font-sans)!important; color:var(--desk-type);font-family:var(--font-sans);font-weight:var(--weight-heading)}
+body.workstation-shell .atelier-home .home-entry-routes {
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--desk-line);
+  border-bottom:1px solid var(--desk-line);
+}
+body.workstation-shell .atelier-home .home-entry-route {
+  background:var(--desk-sheet); padding:.88rem 1rem; align-content:start;
+  grid-template-columns:1.5rem minmax(0,1fr) 1rem;
+}
+body.workstation-shell .atelier-home .home-entry-route-copy strong {font-size:1rem;line-height:1.45}
+body.workstation-shell .atelier-home .home-entry-route-copy small {color:var(--color-text-muted);font-size:.73rem;letter-spacing:.02em}
+body.workstation-shell .atelier-home .home-entry-route .home-entry-icon {align-self:start;margin-top:.17rem}
+body.workstation-shell .atelier-home .home-entry-actions {padding:.15rem 0;background:transparent;border:0;gap:1.1rem}
+body.workstation-shell .atelier-home.home-compact-entry .ws-desktop {padding-top:clamp(1.3rem,2cqi,2rem)!important}
+@container home-pane (min-width:60rem){
+  body.workstation-shell .atelier-home .home-entry-routes {grid-template-columns:repeat(4,minmax(0,1fr))}
+  body.workstation-shell .atelier-home .home-entry-route {padding:1rem 1.05rem;min-height:7.15rem}
+}
+@container home-pane (max-width:43rem){
+  body.workstation-shell #app #story0.ws-hero {
+    display:flex;flex-direction:column;align-items:stretch;gap:.85rem;min-height:0!important;padding:0 0 1.2rem!important;
+  }
+  body.workstation-shell #app #natureStage {
+    position:relative!important;inset:auto!important;flex:none;width:100%!important;height:clamp(9.5rem,41cqi,14rem)!important;
+  }
+  body.workstation-shell #app #story0 .ws-hero-copy,body.workstation-shell #app #story0 .workspace-evidence-flow {
+    align-self:stretch; margin-inline:clamp(1rem,4cqi,1.7rem)!important;
+  }
+  body.workstation-shell #app #story0 .ws-hero-copy {padding-block-start:1rem!important}
+  body.workstation-shell #app #story0 .ws-hero-copy h1 {font-size:clamp(1.8rem,6.3cqi,2.6rem)!important;font-family:var(--font-display);font-weight:var(--weight-display)}
+  body.workstation-shell .atelier-home .home-entry-routes {grid-template-columns:minmax(0,1fr)}
+  body.workstation-shell .atelier-home .home-entry-heading {padding-inline:0}
+}
+@media(hover:hover){
+  body.workstation-shell .atelier-home .home-entry-route:hover {background:var(--color-accent-soft)}
+  body.workstation-shell #app #home-research .rc-home-link:hover {text-decoration:underline}
+}
+
+body.workstation-shell #app #story0 .hero-term {white-space:nowrap}
+@media (max-width:34rem) {
+  body.workstation-shell #app .atelier-home .home-entry-routes {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:21rem) {
+  body.workstation-shell #app #story0 .hero-term {white-space:normal}
+}
+
+/* A shallow tonal change distinguishes navigation from the working paper.
+   Plots, printed pages and the high-contrast reading canvas keep solid surfaces. */
+@media screen and (forced-colors:none) {
+  body.workstation-shell .sidebar {
+    --desktop-sidebar-background:
+      linear-gradient(180deg,var(--color-navigation-base) 0%,var(--color-navigation-shade) 52%,var(--color-navigation-bottom) 100%) center bottom / 100% 11rem no-repeat,
+      url("media/workspace-field-detail.webp") center bottom / 100% 11rem no-repeat,
+      linear-gradient(170deg,var(--color-navigation-raised),var(--color-navigation-base) 60%);
+    border-inline-end:1px solid var(--color-navigation-edge)!important;
+  }
+  body.workstation-shell:not(.rc-standalone):not(.oryvia-at-home):not([data-reading-mode=true]) .shell {
+    --desktop-shell-background:linear-gradient(to bottom,var(--color-working-paper-start) 0,var(--color-working-paper-end) 17rem,var(--desk-page) 32rem);
+  }
+  body.workstation-shell #app:is([data-page="method-library"],[data-page="results"],[data-page="history"]) :is(.ml-header,.record-heading,.page-head) {
+    border-block-end:1px solid var(--color-border);
+  }
+  body.workstation-shell #app[data-page="figures"] .figure-welcome-panel {background:var(--color-surface-subtle)}
+  body.workstation-shell #app[data-page="figures"] .figure-welcome-image {
+    border:1px solid var(--color-border);background:var(--color-surface);box-shadow:0 2px 6px #203b2e0c;
+  }
+}
+
+@media screen and (forced-colors:none) {
+  body.workstation-shell .sidebar::after {display:none}
+  body.workstation-shell .sidebar .brand {padding-block-end:1rem;margin-block-end:1rem;border-block-end:1px solid var(--color-navigation-rule)}
+  body.workstation-shell #navigation button[data-primary-nav=true] {
+    border-radius:5px!important;color:var(--color-navigation-text)!important;
+  }
+  body.workstation-shell #navigation button[data-primary-nav=true].active {
+    background:var(--color-navigation-active)!important;color:var(--color-navigation-active-text)!important;box-shadow:inset 3px 0 var(--color-navigation-marker);
+  }
+  body.workstation-shell #navigation button[data-primary-nav=true]:focus-visible,
+  body.workstation-shell .sidebar-bottom :focus-visible {outline:2px solid var(--color-window-focus);outline-offset:-2px}
+  body.workstation-shell #navigation button[data-view="method-library"][data-primary-nav=true] {margin-block-start:.45rem!important}
+  body.workstation-shell .topbar {
+    box-shadow:0 1px 0 #122c2110; --desktop-topbar-border:var(--color-border);
+  }
+  body.workstation-shell .topbar .breadcrumbs {min-width:0;color:var(--color-text-muted)}
+  body.workstation-shell .topbar #viewTitle {color:var(--color-text);line-height:1.35}
+  body.workstation-shell .topbar .topright {gap:.45rem;align-items:center}
+}
+@media print {
+  body.workstation-shell .sidebar {--desktop-sidebar-background:none}
+}
+
+body.workstation-shell #app .research-hub .rh-scenario {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  gap:.35rem;min-height:5.25rem;padding:1rem 1.15rem;
+}
+body.workstation-shell #app .research-hub .rh-scenario:focus-visible {outline:2px solid currentColor;outline-offset:-3px}
+body.workstation-shell #app .research-hub .rh-path>li {gap:.6rem}
+body.workstation-shell #app .research-hub .rh-path h3 {margin:0}
+body.workstation-shell #app .research-hub .rh-step {
+  display:inline;font:inherit;color:var(--desk-muted);padding:0;margin:0;
+}
+
+/* Two orientation pages carry a landscape or botanical plate. Its own grid
+   column leaves text and actions free to wrap at any zoom or language. */
+@media screen and (min-width:72rem) and (forced-colors:none) {
+  body.workstation-shell:not([data-reading-mode=true]) #app :is(.rh-hero,.ref-hero) {
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(9.5rem,19%,14rem);
+    gap:clamp(1.25rem,3vw,3rem);align-items:center;
+  }
+  body.workstation-shell:not([data-reading-mode=true]) #app :is(.rh-botanical,.ref-leaf) {display:none}
+  body.workstation-shell:not([data-reading-mode=true]) #app :is(.rh-hero,.ref-hero)::after {
+    content:"";display:block;position:static;align-self:stretch;
+    width:auto;height:auto;min-height:8.5rem;max-height:12.5rem;opacity:1;
+    border-radius:4px;background-position:center;background-size:cover;
+    pointer-events:none;transform:none;
+  }
+  body.workstation-shell #app .rh-hero::after {background-image:url("media/home-field.webp")}
+  body.workstation-shell #app .ref-hero::after {background-image:url("media/home-leaf.webp")}
+}
+
+/* The working pages use a quiet page heading and a dense list of records. */
+body.workstation-shell #app :is(.ml-header,.record-heading,.ref-hero,.rh-hero,.gw-head,.analysis-workspace-head) h1 {font-family:var(--font-display);font-weight:var(--weight-display);
+  color:var(--desk-type)!important; line-height:1.18!important; text-shadow:none}
+body.workstation-shell #app .method-library .ml-header::before {display:none}
+body.workstation-shell #app .method-library .ml-catalog {background:transparent}
+body.workstation-shell #app .method-library .ml-work {background:var(--desk-sheet)}
+body.workstation-shell #app .record-browser[data-record-index] .record-toolbar {
+  background:transparent!important;border-block:1px solid var(--desk-line)!important;
+  border-inline:0;border-radius:0;padding-inline:0;
+}
+body.workstation-shell #app .record-browser[data-record-index] .record-list {border-color:var(--desk-line);border-radius:var(--radius-sm)}
+body.workstation-shell #app .record-list>.record-card {background:var(--desk-sheet)}
+body.workstation-shell #app .record-list>.record-card:hover {background:var(--color-surface-subtle)}
+
+/* A question leads an empty conversation. The composer follows the transcript
+   once an answer exists; DOM/tab order is set in home_research.js. */
+body.workstation-shell.rc-standalone:not([data-nav-reveal=true]) .shell,
+body.workstation-shell.rc-standalone[data-nav-reveal=true] .shell {
+  width:100%;margin:0!important;padding:0!important;min-height:100dvh;background:var(--desk-page)!important;
+}
+body.workstation-shell.rc-standalone .shell::before,body.workstation-shell.rc-standalone .shell::after {display:none!important}
+body.workstation-shell.rc-standalone #main {width:min(100%,64rem);padding:clamp(.75rem,4vw,3.5rem) clamp(.75rem,3.3vw,3rem) 2rem!important}
+body.workstation-shell #app[data-page=research-chat] #research-chat {
+  display:flex;flex-direction:column;align-items:stretch;min-height:0;
+  padding:clamp(1.1rem,4vw,3.25rem);border:1px solid var(--desk-line);border-radius:9px;
+  box-shadow:none;background:var(--desk-sheet)!important}
+body.workstation-shell #app #research-chat .rc-masthead {
+  isolation:isolate;margin:0 0 1.5rem;padding:0 0 1.1rem;border:0;border-radius:0;
+  border-bottom:1px solid var(--desk-line);background:transparent;color:var(--desk-type);
+}
+body.workstation-shell #app #research-chat .rc-masthead::after {content:none}
+body.workstation-shell:not(.rc-standalone) #app #research-chat .rc-masthead {
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.45rem 1.25rem}
+body.workstation-shell:not(.rc-standalone) #app #research-chat .rc-masthead .rc-title {margin:0}
+body.workstation-shell #app #research-chat .rc-header .rc-bench-link {text-decoration:underline;text-underline-offset:.2em}
+body.workstation-shell #app #research-chat .rc-bench-link::after {content:"→";margin-inline-start:.35em}
+body.workstation-shell #app #research-chat .rc-header {min-height:2.25rem;align-items:center}
+body.workstation-shell #app #research-chat .rc-title {
+  margin:clamp(.9rem,2.5vw,1.7rem) 0 0;font:600 clamp(1.85rem,4.3vw,3.15rem)/1.18 var(--desk-serif)!important;
+  color:var(--desk-type)!important;letter-spacing:-.03em;text-shadow:none;
+}
+body.workstation-shell #app #research-chat .rc-header :is(.rc-back,.rc-text-button) {
+  color:var(--desk-pine)!important;text-shadow:none;line-height:1.4;
+}
+body.workstation-shell #app #research-chat .rc-chat-nav select {border-color:var(--color-border-control);background:var(--desk-sheet);color:var(--desk-type)}
+body.workstation-shell #app #research-chat .rc-log {width:100%;padding:0}
+body.workstation-shell #app #research-chat .rc-empty {padding:.95rem 0 0}
+body.workstation-shell #app #research-chat .rc-empty h2 {font-size:var(--text-base);color:var(--desk-muted);font-family:var(--font-sans);font-weight:var(--weight-heading)}
+body.workstation-shell #app #research-chat .rc-suggestion {
+  color:var(--desk-pine);min-height:2.7rem;border-color:var(--desk-line);line-height:1.5;
+}
+body.workstation-shell #app #research-chat #research-composer {
+  width:100%;margin:1.15rem 0 0;padding:1rem 1.15rem .72rem;
+  border:1px solid #9dac9e;border-radius:7px;background:var(--color-surface);box-shadow:none;
+}
+body.workstation-shell #app #research-chat.rc-empty-state #research-composer {margin:0}
+body.workstation-shell #app #research-chat #research-composer:focus-within {outline:2px solid #347259;outline-offset:1px}
+body.workstation-shell #app #research-chat #research-composer textarea {min-height:5.2rem}
+body.workstation-shell #app #research-chat .rc-question {
+  width:fit-content;max-width:min(100%,44em);margin-inline-start:auto;
+  border:0;border-radius:.65rem .65rem .2rem .65rem;background:var(--color-accent-soft);color:var(--desk-type);
+}
+body.workstation-shell #app #research-chat .rc-answer {color:var(--desk-type)}
+@media(max-width:620px){
+  body.workstation-shell.rc-standalone #main {padding:0!important}
+  body.workstation-shell.rc-standalone #app[data-page=research-chat] #research-chat {min-height:100dvh;border:0;border-radius:0}
+  body.workstation-shell #app #research-chat .rc-masthead {margin-bottom:1rem}
+}
+@media(forced-colors:active){
+  body.workstation-shell #app #home-research .rc-home-row,
+  body.workstation-shell #app #research-chat #research-composer {border:1px solid ButtonText}
+  body.workstation-shell #app #story0 .workspace-evidence-flow {border-color:CanvasText}
+}
+/* Empty question page: the header only holds hidden conversation controls, so it takes no space. */
+body.workstation-shell #app #research-chat.rc-empty-state .rc-header {min-height:0}
+body.workstation-shell #app #research-chat.rc-empty-state .rc-title {margin-top:0}
+
+/* Reading sizes follow the job of the text. Compact scientific tables keep their
+   own sizing; explanatory prose and actions remain legible across window sizes. */
+body.workstation-shell #app :is(.exp-module-card p,.bio-question details p,.fd-stage-note,.reference) {
+  font-size:var(--text-base)!important;line-height:var(--leading-body)!important;
+}
+body.workstation-shell #app :is(.source-card small,.source-kind,.source-footer,.mapping-file small,.ref-net,
+    .rh-question-foot,.rh-status,.rh-pending-details li,.bio-meaning-tags span,.bio-state,.bio-runline span,
+    .bio-readout span,.bio-surface-top,.steps-inline span,.hint,.question-card .foot span,.wb-upload-body small,
+    .aw-effect-actions span,.study-entry strong,.fd-source label,.fd-panel-top span,.fd-syntax,
+    .fd-user-label,.feedback-empty small,.figure-welcome-number,.ar-own-card summary small,.ar-own-main small,
+    .sticky-bar small,.intake-destination small,.exp-source .badge.amber) {
+  font-size:var(--text-xs)!important;line-height:var(--leading-snug);
+}
+body.workstation-shell #app :is(.rh-button,.rh-pending-details summary,.aw-strategy-scope summary,
+    .ml-family summary,.ml-catalog summary,.fd-metadata summary) {
+  font-size:var(--text-sm)!important;line-height:var(--leading-snug);
+}
+body.workstation-shell #app .bio-principle-canvas {min-width:0}
+body.workstation-shell #app #bioPrinciplePlot {min-width:0;max-width:100%;overflow-x:auto}
+body.workstation-shell #app #bioPrinciplePlot .bio-svg {
+  width:auto;max-width:none;display:block;margin-inline:auto;
+}
+body.workstation-shell #app .bio-plot-key {
+  display:flex;align-items:baseline;flex-wrap:wrap;justify-content:center;gap:.45rem 1.25rem;
+  color:var(--color-text-soft);font:400 var(--text-sm)/var(--leading-snug) var(--font-sans);
+}
+body.workstation-shell #app .bio-plot-key span::before {
+  content:"";display:inline-block;width:1.35em;border-top:3px solid;margin-inline-end:.4em;vertical-align:middle;
+}
+body.workstation-shell #app .bio-raw-slope::before {color:#b19361}
+body.workstation-shell #app .bio-adjusted-slope::before {color:#267c65}
+
+body.workstation-shell #app .bio-axis-figure {
+  width:var(--bio-diagram-width);margin:.35rem auto .7rem;
+}
+body.workstation-shell #app .bio-axis-figure :is(.bio-axis-y,.bio-axis-x) {
+  font:500 var(--text-sm)/var(--leading-snug) var(--font-sans);color:var(--color-text-soft);
+  overflow-wrap:anywhere;
+}
+body.workstation-shell #app .bio-axis-x {text-align:center}

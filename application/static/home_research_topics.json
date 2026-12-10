@@ -1,0 +1,537 @@
+[
+  {
+    "id": "two_file_gwas",
+    "keywords": ["two_file_gwas", "两张表跑GWAS", "表型和基因型怎么出结果", "two-file GWAS", "run GWAS with two tables", "GWAS analysis", "how to analyse GWAS", "how to run GWAS", "新建分析加入文件", "GWAS 结果在哪里看", "不加协变量能跑吗", "能直接跑混合模型吗", "在新建分析頁加入檔案", "重新開啟 GWAS 結果", "跑完後結果在哪裡看", "不加共變量能跑嗎", "只有基因型和表型兩張表", "add files on New analysis", "reopen a finished GWAS run", "where do I see GWAS results", "run GWAS without covariates", "mixed model in a two-file GWAS", "GWAS avec deux fichiers", "deux tableaux génotypes phénotypes", "rouvrir une GWAS", "GWAS sans covariables", "GWAS con dos archivos", "dos tablas de genotipos y fenotipos", "reabrir un GWAS", "dónde veo los resultados del GWAS", "GWAS sin covariables", "GWAS bi fitxategirekin", "genotipo eta fenotipo taulak", "GWAS berriro ireki", "GWAS kobariablerik gabe", "GWAS amb dos fitxers", "taules de genotips i fenotips", "reobrir una GWAS", "on veig els resultats de la GWAS", "GWAS sense covariables", "deux fichiers pour commencer", "commencer avec deux tableaux", "empezar con dos tablas", "empezar con dos archivos", "començar amb dues taules", "bi taulekin hasi", "GWAS con dos tablas", "tabla de genotipos", "tabla de fenotipos", "archivos para una GWAS", "taula de genotips", "taula de fenotips", "fitxers per a una GWAS", "tableau de génotypes", "tableau de phénotypes", "fichiers pour une GWAS", "genotipo-taula", "fenotipo-taula", "GWAS-erako fitxategiak", "怎么跑 GWAS", "怎么运行 GWAS", "如何运行 GWAS", "怎麼跑 GWAS", "如何執行 GWAS"],
+    "page": "population",
+    "source": "https://www.cog-genomics.org/plink/2.0/assoc#glm",
+    "doc": "WORKSTATION_GUIDE.zh-CN.md",
+    "citation": "PLINK 2.0 documentation: association analysis (--glm)",
+    "title": [
+      "只有基因型和表型两张表，怎么运行全基因组关联分析（GWAS）？",
+      "只有基因型和表現型兩張表，如何執行全基因體關聯研究（GWAS）？",
+      "How do I run a genome-wide association study (GWAS) with only genotype and phenotype files?",
+      "Comment lancer une étude d'association pangénomique (GWAS) avec seulement les génotypes et les phénotypes ?",
+      "¿Cómo ejecuto un estudio de asociación del genoma completo (GWAS) solo con genotipos y fenotipos?",
+      "Nola egin genoma osoko asoziazio-azterketa (GWAS) bat genotipo eta fenotipoekin bakarrik?",
+      "Com executo un estudi d'associació del genoma complet (GWAS) només amb genotips i fenotips?"
+    ],
+    "aliases": [
+      ["我只上传了基因型矩阵和表型矩阵怎么获得 GWAS 结果", "我手边没有协变量和位点坐标能跑 GWAS 吗", "两份矩阵都已上传，GWAS 从哪里运行"],
+      ["只有兩張矩陣能跑 GWAS 嗎", "上傳基因型及表型後在哪裡執行關聯"],
+      ["Can I run GWAS without a marker map or covariates?", "I uploaded two matrices and cannot find the run button", "Where do I start if I have genotype and phenotype tables?"],
+      ["Puis-je lancer une GWAS sans carte ni covariables ?", "Où lancer la GWAS après avoir importé mes deux matrices ?"],
+      ["¿Puedo ejecutar GWAS sin coordenadas ni covariables?", "¿Dónde se ejecuta la GWAS después de cargar las dos matrices?"],
+      ["Egin daiteke GWAS bat koordenaturik edo kobariablerik gabe?", "Non exekutatu GWAS bi matrizeak igo ondoren?"],
+      ["Puc fer una GWAS sense coordenades ni covariables?", "On executo la GWAS després de carregar les dues matrius?"]
+    ],
+    "answer": [
+      "在「新建分析」页分别添加一个基因型文件和一个表型文件。页面自动识别文件格式和基因型编码，并交你确认。样本按编号匹配，页面显示匹配的样本数。每项参数都附推荐值、理由和来源，你可以修改：工作站默认不设次要等位基因频率（MAF）下限。匹配队列支持时，默认按次要等位基因计数（MAC）至少 10 筛选，否则不设计数下限。只研究常见变异时可另设 MAF。低计数结果应结合效应区间解读。标记缺失率默认上限为 20%，可按研究设计调整。检验为逐个标记的一般线性模型（GLM），加入主成分时作为协变量。P 值在每个性状内用 Benjamini–Hochberg 法（BH）校正，并报告基因组膨胀因子（λGC）：中位数 χ² 除以 0.4549。结果页显示曼哈顿图、QQ 图和关联表，可在「分析记录」中重新打开。若 λGC 仍高于 1.1，结果页会建议使用含亲缘关系矩阵的混合线性模型（MLM），但不会自动切换，GLM 结果保留。MLM 与 FarmCPU 可在「GWAS 分步流程」中重新分析并比较。",
+      "在「新建分析」頁分別新增一個基因型檔案和一個表現型檔案。頁面自動識別檔案格式和基因型編碼，並交由你確認。樣本依編號配對，頁面顯示配對的樣本數。每項參數都附推薦值、理由和來源，你可以修改：工作站預設不設次要等位基因頻率（MAF）下限。配對樣本足夠時，以次要等位基因計數（MAC）至少 10 篩選，否則不設計數下限。只研究常見變異時可另設 MAF。解讀低計數結果時應查看效應區間。標記缺失率預設上限為 20%，可依研究設計調整。檢定為逐個標記的一般線性模型（GLM），加入主成分時作為共變量。P 值在每個性狀內以 Benjamini–Hochberg 法（BH）校正，並報告基因體膨脹因子（λGC）：中位數 χ² 除以 0.4549。結果頁顯示曼哈頓圖、QQ 圖與關聯表，可在「分析紀錄」中重新開啟。若 λGC 仍高於 1.1，結果頁會建議使用含親緣關係矩陣的混合線性模型（MLM），但不會自動切換，GLM 結果保留。MLM 與 FarmCPU 可在「GWAS 分步流程」中重新分析並比較。",
+      "On the New analysis page, add one genotype file and one phenotype file. The page detects the file format and the genotype coding automatically and asks you to confirm both. Samples are matched by ID, and the page shows how many matched. Each setting comes with its recommended value, reason and source, and you can change any of them. The workstation leaves the minor allele frequency (MAF) floor at zero. It screens at a minor allele count (MAC) of 10 when the matched cohort can support it, and leaves the count floor at zero otherwise. Use a MAF floor for a common-variant study. Inspect effect intervals at low counts. The default maximum marker missing rate is 20% and can be changed. The test is a general linear model (GLM) per marker, with the principal components as covariates. P values are adjusted by the Benjamini–Hochberg procedure (BH) within each trait, and the genomic inflation factor (λGC) is reported as the median χ² divided by 0.4549. Results show a Manhattan plot, a quantile–quantile (QQ) plot and the association table, and the run can be reopened from Analysis history. If λGC stays above 1.1, the results page recommends a mixed linear model (MLM) with kinship but does not switch to it; the GLM results stay. MLM and FarmCPU can be run and compared in Step-by-step GWAS.",
+      "Sur la page Nouvelle analyse, ajoutez un fichier de génotypes et un fichier de phénotypes. La page détecte automatiquement le format du fichier et le codage des génotypes, puis vous demande de les confirmer. Les échantillons sont appariés par identifiant, et la page affiche le nombre d’échantillons appariés. Chaque paramètre est proposé avec sa valeur recommandée, sa justification et sa source, et vous pouvez le modifier. Le seuil de fréquence de l'allèle mineur (MAF) est nul par défaut. La station retient les marqueurs dont le compte de l’allèle mineur (MAC) atteint 10 si l’effectif apparié le permet. Sinon, ce seuil est nul. Pour étudier les variants fréquents, fixez un seuil de MAF. Examinez les intervalles d’effet aux faibles effectifs. La limite de données manquantes par marqueur est de 20 % par défaut et peut être réglée. Le test est un modèle linéaire général (GLM) par marqueur, avec les composantes principales comme covariables. Les valeurs p sont corrigées par la procédure de Benjamini–Hochberg (BH) dans chaque caractère, et le facteur d'inflation génomique (λGC) est indiqué (médiane des χ² divisée par 0,4549). Les résultats affichent un graphique de Manhattan, un diagramme quantile-quantile (QQ) et le tableau d’association ; l’analyse se rouvre depuis Historique des analyses. Si λGC reste supérieur à 1,1, la page recommande un modèle linéaire mixte (MLM) avec apparentement sans basculer automatiquement ; les résultats GLM sont conservés. Le MLM et FarmCPU peuvent être lancés et comparés dans GWAS pas à pas.",
+      "En la página Nuevo análisis, añada un archivo de genotipos y otro de fenotipos. La página detecta automáticamente el formato del archivo y la codificación de los genotipos, y le pide que los confirme. Las muestras se emparejan por identificador y la página muestra cuántas coinciden. Cada parámetro se propone con su valor recomendado, su motivo y su fuente, y puede cambiarlo. El umbral de frecuencia del alelo menor (MAF) es cero por defecto. Se aplica un recuento mínimo del alelo menor (MAC) de 10 si el número de muestras emparejadas lo permite. De lo contrario el umbral es cero. Define un mínimo de MAF si estudias variantes comunes. Revisa los intervalos de efecto con recuentos bajos. El límite por defecto de datos faltantes por marcador es del 20 % y se puede ajustar. La prueba es un modelo lineal general (GLM) por marcador, con las componentes principales como covariables. Los valores p se ajustan con el procedimiento de Benjamini–Hochberg (BH) dentro de cada carácter, y se informa el factor de inflación genómica (λGC) (mediana de χ² dividida por 0,4549). Los resultados muestran un gráfico de Manhattan, un gráfico cuantil-cuantil (QQ) y la tabla de asociación; el análisis puede reabrirse desde Historial de análisis. Si λGC sigue por encima de 1,1, la página recomienda un modelo lineal mixto (MLM) con parentesco sin cambiar automáticamente; se conservan los resultados del GLM. El MLM y FarmCPU pueden ejecutarse y compararse en GWAS paso a paso.",
+      "Azterketa berria orrian, gehitu genotipo-fitxategi bat eta fenotipo-fitxategi bat. Orriak fitxategiaren formatua eta genotipoen kodeketa automatikoki antzematen ditu, eta biak berresteko erakusten ditu. Laginak IDaren arabera parekatzen dira, eta orriak parekatutako laginen kopurua erakusten du. Parametro bakoitzak gomendatutako balioa, arrazoia eta iturria ditu, eta alda ditzakezu. Alelo minoritarioaren maiztasuna (MAF). Atalase lehenetsia zero da. Parekatutako laginek horretarako aukera ematen badabe, alelo minoritarioaren kopuruaren (MAC) gutxienekoa 10 da. Bestela, zero da. Aldaera arruntak aztertzeko, ezarri MAF atalasea. Kopuru txikietan, begiratu efektuaren tartea. Markatzaileko falta-tasaren muga lehenetsia % 20 da eta aldatu daiteke. Proba markatzaile bakoitzeko eredu lineal orokor (GLM) da, osagai nagusiak kobariatu gisa. p balioak Benjamini–Hochberg prozedura (BH) bidez doitzen dira ezaugarri bakoitzaren barruan, eta inflazio genomikoaren faktore (λGC) jakinarazten da (χ² medianaren eta 0,4549aren zatidura). Emaitzek Manhattan grafikoa, kuantil-kuantil (QQ) grafikoa eta asoziazio-taula erakusten dituzte, eta analisia Azterketen historiatik berriro ireki daiteke. λGC altu jarraitzen badu, eredu lineal mistoa (MLM) dago GWAS urratsez urrats orrian.",
+      "A la pàgina Nova anàlisi, afegiu un fitxer de genotips i un de fenotips. La pàgina detecta automàticament el format del fitxer i la codificació dels genotips, i els mostra perquè els confirmeu. Les mostres s’aparellen pel seu identificador, i la pàgina mostra quantes n’han quedat aparellades. Cada paràmetre es proposa amb el valor recomanat, el motiu i la font, i el podeu canviar. El llindar de freqüència de l'al·lel menor (MAF) és zero per defecte. El recompte mínim de l’al·lel menor (MAC) és de 10 si les mostres aparellades ho permeten. Si no, el llindar és zero. Fixeu un mínim de MAF per estudiar variants comunes. Reviseu els intervals d’efecte quan el recompte sigui baix. El límit de valors mancants per marcador és del 20 % per defecte i es pot ajustar. La prova és un model lineal general (GLM) per marcador, amb els components principals com a covariables. Els valors p s’ajusten amb el procediment de Benjamini–Hochberg (BH) dins de cada caràcter, i es reporta el factor d'inflació genòmica (λGC) (mediana de χ² dividida per 0,4549). Els resultats mostren un gràfic de Manhattan, un gràfic quantil-quantil (QQ) i la taula d’associació; es pot reobrir l’anàlisi des d’Historial d’anàlisis. Si λGC continua per sobre de 1,1, la pàgina recomana un model lineal mixt (MLM) amb parentiu sense canviar-hi automàticament; es conserven els resultats del GLM. El MLM i FarmCPU es poden executar i comparar a GWAS pas a pas."
+    ],
+    "inputs": [
+      "一个基因型文件和一个表型文件。基因型可为 VCF、HapMap、PLINK（.bed 需配 .bim 和 .fam；.ped 需配 .map；.raw 也可读取），或 TSV、CSV、TXT、XLSX 表格，样本在行或列均可；BGEN、.pgen 等二进制格式需先转换。表型表中每个数值列为一个性状。两表需有共同的样本编号，少于 4 个会被提示。协变量文件和带坐标的标记图谱为可选。",
+      "一個基因型檔案和一個表現型檔案。基因型可為 VCF、HapMap、PLINK（.bed 需配 .bim 與 .fam；.ped 需配 .map；.raw 也可讀取），或 TSV、CSV、TXT、XLSX 表格，樣本在列或欄皆可；BGEN、.pgen 等二進位格式需先轉換。表現型表中每個數值欄為一個性狀。兩表需有共同的樣本編號，少於 4 個會被提示。共變量檔與帶座標的標記圖譜為選填。",
+      "One genotype file and one phenotype file. Genotypes can be VCF, HapMap, PLINK (.bed needs .bim and .fam; .ped needs .map; .raw is also read), or TSV, CSV, TXT or XLSX tables with samples in rows or columns. Convert binary formats such as BGEN or .pgen first. Each numeric column of the phenotype table is one trait. The two files need shared sample IDs; fewer than 4 is flagged. A covariate file and a marker map with coordinates are optional.",
+      "Un fichier de génotypes et un fichier de phénotypes. Les génotypes peuvent être au format VCF, HapMap ou PLINK (.bed avec .bim et .fam ; .ped avec .map ; .raw aussi lu), ou en tableaux TSV, CSV, TXT ou XLSX, échantillons en lignes ou en colonnes. Convertissez d’abord les formats binaires comme BGEN ou .pgen. Chaque colonne numérique du tableau de phénotypes est un caractère. Les deux fichiers doivent partager des identifiants d’échantillons ; moins de 4 est signalé. Un fichier de covariables et une carte des marqueurs avec coordonnées sont facultatifs.",
+      "Un archivo de genotipos y uno de fenotipos. Los genotipos pueden ser VCF, HapMap o PLINK (.bed con .bim y .fam; .ped con .map; también se lee .raw), o tablas TSV, CSV, TXT o XLSX con las muestras en filas o columnas. Convierta antes los formatos binarios como BGEN o .pgen. Cada columna numérica de la tabla de fenotipos es un carácter. Los dos archivos necesitan identificadores de muestra comunes; si son menos de 4, se marca. Un archivo de covariables y un mapa de marcadores con coordenadas son opcionales.",
+      "Genotipo-fitxategi bat eta fenotipo-fitxategi bat. Genotipoak VCF, HapMap edo PLINK formatuan egon daitezke (.bed-ekin .bim eta .fam; .ped-ekin .map; .raw ere irakurtzen da), edo TSV, CSV, TXT edo XLSX taulak, laginak errenkadetan edo zutabeetan. BGEN edo .pgen bezalako formatu bitarrak lehenik bihurtu. Fenotipo-taulako zutabe zenbakizko bakoitza ezaugarri bat da. Bi fitxategiek lagin-ID komunak behar dituzte; 4 baino gutxiago badira, oharra agertzen da. Kobariatu-fitxategia eta koordenatuak dituen markatzaile-mapa aukerakoak dira.",
+      "Un fitxer de genotips i un de fenotips. Els genotips poden ser VCF, HapMap o PLINK (.bed amb .bim i .fam; .ped amb .map; també es llegeix .raw), o taules TSV, CSV, TXT o XLSX amb les mostres en files o columnes. Convertiu abans els formats binaris com BGEN o .pgen. Cada columna numèrica de la taula de fenotips és un caràcter. Els dos fitxers necessiten identificadors de mostra comuns; si en són menys de 4, es marca. Un fitxer de covariables i un mapa de marcadors amb coordenades són opcionals."
+    ],
+    "example": [
+      "基因型表中的 0、1、2 会被识别为等位基因计数（0/1/2）。请在页面确认：2 表示所声明等位基因的两个拷贝。",
+      "基因型表中的 0、1、2 會被識別為等位基因計數（0/1/2）。請在頁面確認：2 表示所聲明等位基因的兩個拷貝。",
+      "Values 0, 1 and 2 are read as allele counts (0/1/2). Confirm on the page that 2 means two copies of the allele you declared.",
+      "Les valeurs 0, 1 et 2 sont lues comme des comptes d’allèles (0/1/2). Confirmez sur la page que 2 correspond à deux copies de l’allèle déclaré.",
+      "Los valores 0, 1 y 2 se leen como recuentos de alelos (0/1/2). Confirme en la página que 2 significa dos copias del alelo declarado.",
+      "0, 1 eta 2 balioak alele-zenbaketa gisa irakurtzen dira (0/1/2). Berretsi orrian 2k deklaratutako aleloaren bi kopia esan nahi dutela.",
+      "Els valors 0, 1 i 2 es llegeixen com a recompte d’al·lels (0/1/2). Confirmeu a la pàgina que 2 vol dir dues còpies de l’al·lel declarat."
+    ]
+  },
+  {
+    "id": "linear_contrast_identification",
+    "keywords": ["linear contrast estimable", "rank deficient contrast", "design null space", "可估计对比", "可估計對比", "零空间", "零空間"],
+    "page": "method-library",
+    "source": "https://doi.org/10.1111/j.2517-6161.1965.tb00608.x",
+    "doc": "estimable_contrast_gls.md",
+    "citation": "Searle (1965): Additional Results Concerning Estimable Functions and Generalized Inverse Matrices",
+    "title": ["设计矩阵秩亏时还能估计哪些对比？", "設計矩陣秩虧時還能估計哪些對比？", "Which contrasts are estimable when the design is rank deficient?", "Quels contrastes restent estimables ?", "¿Qué contrastes siguen siendo estimables?", "Zein kontraste estimatu daitezke?", "Quins contrastos són estimables?"],
+    "answer": [
+      "对于线性模型，cᵀβ 可估计的条件是 c 位于设计矩阵 A 的行空间，即对每个满足 Av=0 的方向，cᵀv=0。两列完全相同且不与其他列混杂时，可估计的是两系数之和；惩罚项选出的系数差由额外约束决定。工作站可检查携带列的秩和交叉格，或对预注册的联合效应对比检查可估计性及残差自由度。",
+      "對線性模型，cᵀβ 可估計的條件是 c 位於 Aᵀ 的欄空間，等價於 c 與設計矩陣 A 的零空間正交。兩欄相同且不與其他欄混雜時，可估計兩係數之和。懲罰項選出的係數差取決於額外約束。另須檢查殘差自由度。",
+      "In a linear mean model, cᵀβ is estimable if c is in the row space of the design A, or equivalently is orthogonal to its null space. Two identical, otherwise unconfounded columns can identify their coefficient sum but not their difference. A penalty can select one coefficient vector without resolving the ambiguity. Check support and residual degrees of freedom before interval estimation.",
+      "Un contraste estimable est orthogonal au noyau du plan. Une pénalité peut choisir une solution sans résoudre l’alias.",
+      "Un contraste estimable es ortogonal al espacio nulo del diseño. Una penalización puede elegir una solución sin resolver el alias.",
+      "Kontraste estimagarria diseinuaren espazio nuluarekiko ortogonala da. Zigorrak soluzio bat aukeratu dezake.",
+      "Un contrast estimable és ortogonal a l’espai nul del disseny. La penalització pot triar una solució sense resoldre l’àlies."
+    ],
+    "inputs": ["预先定义目标对比、设计矩阵、协变量及独立单位。", "事先定義目標對比、設計矩陣、共變項及獨立單位。", "Prespecified contrast, design matrix, covariates and units of observation.", "Contraste prédéfini, plan, covariables et unités.", "Contraste, diseño, covariables y unidades.", "Kontrastea, diseinua, kobariableak eta unitateak.", "Contrast, disseny, covariables i unitats."],
+    "example": ["若 A=[1,x,x] 且 x 有变化，v=(0,1,−1) 是零空间方向；β₁+β₂ 可估计，β₁−β₂ 不可估计。", "若 A=[1,x,x] 且 x 有變化，v=(0,1,−1) 是零空間方向；β₁+β₂ 可估計，β₁−β₂ 不可估計。", "For A=[1,x,x] with varying x, v=(0,1,−1) is a null direction. β₁+β₂ is estimable; β₁−β₂ is not.", "Pour deux colonnes variables identiques, la somme des coefficients est estimable, la différence ne l’est pas.", "Dos columnas variables idénticas permiten estimar la suma, pero no la diferencia.", "Bi zutabe aldakor berdinek batura estimatzea ahalbidetzen dute, ez aldea.", "Dues columnes variables idèntiques permeten estimar la suma, però no la diferència."]
+  },
+  {
+    "id": "multisite_trial_replicates",
+    "keywords": ["trial sites and replicates", "pooling plant height across sites", "genotype by environment trial", "不同试点重复", "品种地点交互", "技術重複"],
+    "page": "method-library",
+    "source": "https://doi.org/10.1007/s10681-007-9449-8",
+    "doc": "workstation_decision_methods.md",
+    "citation": "Piepho et al. (2008): BLUP for phenotypic selection in plant breeding and variety testing",
+    "title": ["比较品种在不同试点的表现时，怎样处理地点和重复？", "比較品種在不同試點的表現時，怎樣處理地點和重複？", "How should I compare varieties across trial sites with replicates?", "Comment comparer des variétés entre sites avec des répétitions ?", "¿Cómo comparar variedades entre sitios con réplicas?", "Nola alderatu barietateak lekuen artean errepikapenekin?", "Com comparem varietats entre llocs amb rèpliques?"],
+    "answer": [
+      "先核对性状定义、测量规程和单位，再明确独立试验单位，例如随机分配品种的小区。同一小区或同一植株的技术复测用于估计测量误差，可先汇总到对应单位或在模型中保留嵌套结构，不能算作独立小区。比较指定地点的品种均值时，按随机化结构处理地点内区组，检查品种×地点交互；预先说明地点的目标权重，报告调整后的品种差异及区间。要外推到新地点，另外做整地点留出验证。",
+      "先核對性狀定義、量測規程與單位，辨認獨立試驗單位，例如隨機分派品種的小區。同一單位的技術複測可用於評估量測誤差。比較指定地點時，依試驗設計處理地點內區組，檢查品種×地點交互作用，說明地點權重並報告調整差異與區間。新地點預測應整組留出驗證。",
+      "Check that all sites measured the same trait by a comparable protocol and convert to a common unit. Identify the experimental unit, such as a plot randomized to a variety. Average technical readings within that unit when suitable, or model them as nested observations; they do not increase the number of independently randomized plots. Account for blocks within sites and variety-by-site interaction. Specify site weights for the target mean, then report adjusted contrasts with intervals. Hold out whole sites to assess prediction at new sites.",
+      "Harmonisez la mesure et l’unité. Identifiez la parcelle expérimentale, traitez les répétitions techniques dans cette unité et tenez compte des blocs par site et de l’interaction variété–site.",
+      "Armonice el protocolo y las unidades. Identifique la parcela experimental, conserve las réplicas técnicas dentro de ella y considere los bloques por sitio y la interacción variedad–sitio.",
+      "Bateratu protokoloa eta unitateak. Identifikatu lursail esperimentala eta kontuan hartu guneko blokeak eta barietatearen eta gunearen arteko elkarreragina.",
+      "Harmonitzeu el protocol i les unitats. Identifiqueu la parcel·la experimental i tingueu en compte els blocs per lloc i la interacció varietat–lloc."
+    ],
+    "inputs": ["品种、地点和季节、区组及试验单位 ID、复测 ID、原始性状、测量单位、随机化说明和目标地点权重。", "品種、地點及季節、區組及試驗單位 ID、複測 ID、原始性狀、單位、隨機化說明與地點權重。", "Variety, site and season, block, randomized-unit ID, repeat ID, raw phenotype and unit, randomization description and target site weights.", "Variété, site, saison, bloc, parcelle, répétition, mesure et unité.", "Variedad, sitio, temporada, bloque, parcela, repetición, medida y unidad.", "Barietatea, gunea, urtaroa, blokea, lursaila, errepikapena, neurria eta unitatea.", "Varietat, lloc, temporada, bloc, parcel·la, rèplica, mesura i unitat."],
+    "example": ["同一小区读两次株高仍是一个小区；两个随机区组中的不同小区才是两次独立田间重复。", "同一小區量兩次株高仍是一個小區；不同隨機區組的小區才是獨立田間重複。", "Two readings from one plot still represent one plot; separate plots in randomized blocks are distinct field replicates.", "Deux lectures d’une parcelle ne sont pas deux parcelles.", "Dos lecturas de una parcela no son dos parcelas.", "Lursail bateko bi irakurketa lursail bakarrarenak dira.", "Dues lectures d’una parcel·la no són dues parcel·les."]
+  },
+  {
+    "id": "phenotype_measurement_units",
+    "keywords": [
+      "株高单位",
+      "表型单位",
+      "厘米还是毫米",
+      "厘米转毫米",
+      "株高原始表",
+      "measurement units",
+      "centimetres and millimetres",
+      "plant height units",
+      "量測單位",
+      "unidades de medida"
+    ],
+    "page": "data",
+    "source": "https://www.bipm.org/en/publications/si-brochure",
+    "doc": "workstation_measurement_qc.zh-CN.md",
+    "citation": "BIPM · The International System of Units (SI), decimal multiples and submultiples",
+    "title": [
+      "为什么要记录表型的测量单位？",
+      "為什麼要記錄表現型的測量單位？",
+      "Why record the unit of a phenotype measurement?",
+      "Pourquoi noter l’unité de mesure d’un caractère ?",
+      "¿Por qué registrar la unidad de medida de un carácter?",
+      "Zergatik jaso ezaugarri baten neurketa-unitatea?",
+      "Per què cal registrar la unitat de mesura d’un caràcter?"
+    ],
+    "answer": [
+      "原始表写明单位，才能把不同试点的株高换算到同一尺度，避免把厘米和毫米之间的十倍差异误认为植株高矮的差异。",
+      "原始表寫明單位，才能把不同試點的株高換算至同一尺度，避免把公分與毫米之間的十倍差異誤認為植株高矮的差異。",
+      "Recording the original unit lets sites compare plant heights on the same scale and prevents a tenfold difference between centimetres and millimetres from being mistaken for a biological difference.",
+      "Noter l’unité d’origine permet de comparer les hauteurs sur une échelle commune sans confondre le facteur dix entre centimètres et millimètres avec une différence biologique.",
+      "Registrar la unidad original permite comparar alturas entre sitios sin confundir el factor diez entre centímetros y milímetros con una diferencia biológica.",
+      "Jatorrizko unitatea jasoz gero, lekuetako altuerak eskala berean konpara daitezke, zentimetroen eta milimetroen arteko hamarrekoko faktorea alde biologikotzat hartu gabe.",
+      "Registrar la unitat original permet comparar alçades entre llocs sense confondre el factor deu entre centímetres i mil·límetres amb una diferència biològica."
+    ],
+    "inputs": [
+      "合并前按试点核对性状定义、测量规程以及原始单位，保留原值和单位列，另建统一单位列并记录换算规则，单位不明时先查测量记录。",
+      "合併前逐試點核對性狀定義、測量規程及原始單位，保留原值和單位欄，另建統一單位欄並記錄換算規則，單位不明時先查測量記錄。",
+      "Before pooling, verify the trait definition, protocol and original unit at each site. Preserve raw values and units, store conversions separately and verify unknown units against field records.",
+      "Avant la fusion, vérifier le caractère, le protocole et l’unité de chaque site. Garder les mesures brutes et ajouter une colonne convertie. Consulter le carnet si l’unité manque.",
+      "Antes de combinar sitios, cotejar el carácter, el protocolo y la unidad. Conservar los valores originales y guardar aparte la conversión. Consultar el cuaderno de campo si falta la unidad.",
+      "Bateratu aurretik, egiaztatu lekuko ezaugarriaren definizioa, protokoloa eta unitatea. Mantendu jatorrizko balioak eta gorde bihurketa bereiz. Unitatea ezezaguna bada, aztertu landa-erregistroa.",
+      "Abans de combinar llocs, comproveu el caràcter, el protocol i la unitat. Conserveu les mesures originals i deseu la conversió per separat. Si falta la unitat, consulteu el quadern de camp."
+    ],
+    "example": [
+      "157 mm ÷ 10 = 15.7 cm，两种写法表示同一高度。",
+      "157 mm ÷ 10 = 15.7 cm，兩種寫法表示同一高度。",
+      "157 mm ÷ 10 = 15.7 cm, the same height.",
+      "157 mm ÷ 10 = 15,7 cm, soit la même hauteur.",
+      "157 mm ÷ 10 = 15,7 cm, la misma altura.",
+      "157 mm ÷ 10 = 15,7 cm, altuera bera.",
+      "157 mm ÷ 10 = 15,7 cm, la mateixa alçada."
+    ]
+  },
+  {
+    "id": "calibration_blank_rank",
+    "keywords": [
+      "匹配滤波",
+      "匹配濾波",
+      "阴性对照",
+      "陰性對照",
+      "空白对照",
+      "空白對照",
+      "有效空白数",
+      "calibration blanks",
+      "matched filter",
+      "negative control profiles",
+      "étalonnage sur blancs",
+      "controles negativos",
+      "kontrol negatibo",
+      "controls negatius"
+    ],
+    "page": "method-library",
+    "source": "https://doi.org/10.1007/s11749-017-0571-1",
+    "doc": "workstation_blank_detection.md",
+    "title": [
+      "用阴性对照能识别多弱的信号？",
+      "用陰性對照能辨識多弱的訊號？",
+      "What can calibration blanks detect?",
+      "Que détectent les témoins négatifs ?",
+      "¿Qué permiten detectar los controles negativos?",
+      "Zer detektatu daiteke kontrol negatiboekin?",
+      "Què detecten els controls negatius?"
+    ],
+    "answer": [
+      "先固定模板，再用独立阴性对照校准。在可交换条件下，K 份对照能达到的最小秩检验 P 值是 1/(K+1)。9 份对照只能达到 0.1；要达到 0.05，至少需要 19 份。还应检查候选位点的响应是否可区分。",
+      "先固定模板，再用獨立陰性對照校準。若可交換，K 份對照能達到的最小秩檢驗 P 值是 1/(K+1)。9 份最低為 0.1，達到 0.05 至少需 19 份。另需檢查候選基因座是否可區分。",
+      "Fix the template before calibrating with independent blanks. Under exchangeability, the smallest rank P value is 1/(K+1). Nine blanks give a minimum of 0.1; at least 19 are needed to reach 0.05. Check locus resolution separately.",
+      "Fixez le gabarit avant la calibration. Avec K témoins échangeables, la plus petite valeur de P est 1/(K+1). Neuf témoins donnent 0,1. Il en faut au moins 19 pour atteindre 0,05.",
+      "Fija la plantilla antes de calibrar. Con K controles intercambiables, el menor valor P es 1/(K+1). Con nueve es 0,1. Se necesitan al menos 19 para alcanzar 0,05.",
+      "Finkatu txantiloia aldez aurretik. K kontrol trukagarrirekin P balio txikiena 1/(K+1) da. Bederatzirekin 0,1 da; 0,05 lortzeko 19 behar dira gutxienez.",
+      "Fixa la plantilla abans de calibrar-la. Amb K controls intercanviables el valor P mínim és 1/(K+1). Amb nou controls és 0,1. Per arribar a 0,05 en calen almenys 19."
+    ],
+    "citation": "Hemerik & Goeman · Exact testing with random permutations",
+    "inputs": [
+      "用相同顺序和单位记录各条件的目标值和阴性对照值，提供事先固定的模板权重、独立对照来源及检验水平。秩检验需要目标与对照在零假设下可交换。",
+      "用相同順序和單位記錄各條件的目標值和陰性對照值，提供事先固定的模板權重、獨立對照來源及檢定水準。秩檢定需要目標與對照在虛無假設下可交換。",
+      "Supply the target and independent blank profiles on the same ordered axes and units, prespecified template weights, calibration source and test level. The rank test requires exchangeability under the null.",
+      "Fournissez le profil cible et les témoins indépendants dans le même ordre et les mêmes unités, les poids fixés à l’avance, la source des témoins et le seuil du test. Le test de rang suppose l’échangeabilité sous l’hypothèse nulle.",
+      "Indique el perfil objetivo y los controles independientes en los mismos ejes y unidades, los pesos prefijados, el origen de los controles y el nivel del contraste. El contraste de rangos requiere intercambiabilidad bajo la hipótesis nula.",
+      "Emon helburuaren eta kontrol negatibo independenteen profilak ardatz eta unitate beretan, aurretik finkatutako pisuak, kontrolen jatorria eta probaren maila. Hipotesi nulua betez gero, profilak trukagarriak izan behar dira.",
+      "Indiqueu el perfil objectiu i els controls independents en els mateixos eixos i unitats, els pesos prefixats, l’origen dels controls i el nivell de la prova. La prova de rang requereix intercanviabilitat sota la hipòtesi nul·la."
+    ],
+    "example": [
+      "例：9 份独立阴性对照中，没有一份的检验分数达到目标分数。把目标自身计入后，P = (0+1)/(9+1) = 0.1。若有 2 份达到或超过目标分数，P = 3/10。",
+      "例：9 份獨立陰性對照中，沒有一份的檢定分數達到目標分數。計入目標自身後，P = (0+1)/(9+1) = 0.1。若有 2 份達到或超過目標分數，P = 3/10。",
+      "With nine independent blanks, if no blank score reaches the target score, P = (0+1)/(9+1) = 0.1. If two scores reach or exceed it, P = 3/10.",
+      "Avec neuf témoins indépendants, si aucun score n’atteint celui de la cible, P = (0+1)/(9+1) = 0,1. Si deux scores l’atteignent ou le dépassent, P = 3/10.",
+      "Con nueve controles independientes, si ningún valor alcanza el de la muestra, P = (0+1)/(9+1) = 0,1. Si dos lo igualan o superan, P = 3/10.",
+      "Bederatzi kontrol independente izanda, bakar batek be ez badau helburuaren puntuazioa lortzen, P = (0+1)/(9+1) = 0,1. Bik lortzen edo gainditzen badabe, P = 3/10.",
+      "Amb nou controls independents, si cap puntuació arriba a la de la mostra, P = (0+1)/(9+1) = 0,1. Si dues l’igualen o la superen, P = 3/10."
+    ]
+  },
+  {
+    "id": "branch_gain_loss",
+    "keywords": [
+      "树枝",
+      "祖先状态",
+      "祖先狀態",
+      "分支获得",
+      "分支丢失",
+      "分支丟失",
+      "未判读",
+      "未判讀",
+      "确实丢失",
+      "祖先保留",
+      "ancestral state",
+      "gain and loss",
+      "unobserved tip",
+      "état ancestral",
+      "estado ancestral",
+      "arbaso",
+      "estat ancestral"
+    ],
+    "page": "method-library",
+    "source": "https://doi.org/10.1007/s00285-007-0120-8",
+    "doc": "workstation_binary_phylogeny.zh-CN.md",
+    "title": [
+      "末端没有检出，能断定分支丢失吗？",
+      "末端沒有檢出，能斷定分支丟失嗎？",
+      "Does an undetected tip imply branch loss?",
+      "Une non-détection implique-t-elle une perte ?",
+      "¿Una ausencia de detección implica pérdida?",
+      "Detektatu ez izanak galera esan nahi dau?",
+      "No detectar un caràcter implica una pèrdua?"
+    ],
+    "answer": [
+      "先区分有证据的缺失和未判读。后者在二态树模型中对两个状态都赋予观测似然 1。使用给定树、枝长、检出误差和获得／丢失速率，可计算状态后验与分支的预期变化次数。还应比较不同速率方案。",
+      "先區分有證據的缺失和未判讀。後者對兩個狀態的觀測概似均為 1。給定樹、枝長、檢出誤差與獲得／丟失速率，可計算狀態後驗及預期變化次數。比較不同速率方案。",
+      "Distinguish confirmed absence from an unknown tip. An unknown tip contributes observation likelihood one to both states. Given a tree, branch lengths, detection errors and transition rates, estimate state posteriors and expected transition counts. Compare rate scenarios.",
+      "Distinguez une absence confirmée d’un état inconnu. Un état inconnu donne une vraisemblance de 1 aux deux états. Comparez les probabilités et les transitions attendues sous plusieurs hypothèses de taux.",
+      "Distingue la ausencia confirmada de un estado desconocido. Un estado desconocido aporta verosimilitud 1 a ambos estados. Compara las probabilidades y las transiciones esperadas bajo distintas tasas.",
+      "Bereizi baieztatutako absentzia eta egoera ezezaguna. Ezezagunaren egiantza 1 da egoera bietan. Alderatu egoeren probabilitateak eta espero diren aldaketak tasa desberdinetan.",
+      "Distingeix l’absència confirmada de l’estat desconegut. Un estat desconegut aporta versemblança 1 als dos estats. Compara probabilitats i transicions esperades per a diversos escenaris de taxes."
+    ],
+    "citation": "Minin & Suchard · Counting labeled transitions in continuous-time Markov models",
+    "inputs": [
+      "提供有根树、各分支长度及单位、两个性状状态的含义、每个末端的判读与检出灵敏度和特异度。每套情景还要给出单位枝长的获得率、丢失率和根节点先验。",
+      "提供有根樹、各分支長度及單位、兩個性狀狀態的含義、各末端判讀與檢出靈敏度和特異度。每套情境還要給出單位枝長的獲得率、喪失率和根節點先驗。",
+      "Supply a rooted tree, branch lengths and units, two state definitions and a call per tip. For measured tips give sensitivity and specificity. Each scenario needs gain and loss rates per branch unit and a root prior.",
+      "Fournissez un arbre enraciné, les longueurs des branches et leur unité, la définition des deux états et une observation par extrémité. Précisez sensibilité et spécificité pour les observations, puis les taux de gain et de perte et l’a priori à la racine pour chaque scénario.",
+      "Aporte un árbol enraizado, las longitudes de rama y sus unidades, la definición de los dos estados y una lectura por terminal. Indique sensibilidad y especificidad para las lecturas, y las tasas de ganancia y pérdida por unidad y el prior de la raíz por escenario.",
+      "Emon zuhaitz erroduna, adarren luzerak eta unitateak, egoera bien definizinoak eta mutur bakotxaren behaketa. Neurtutakoetan, emon sentikortasuna eta espezifikotasuna. Agertoki bakotxerako, emon irabazi- eta galera-tasak adar-unitateko eta erroko aurretiko probabilitatea.",
+      "Indiqueu un arbre arrelat, les longituds de branca i les unitats, la definició dels dos estats i una observació per terminal. Per als terminals mesurats, indiqueu sensibilitat i especificitat. Cada escenari requereix taxes de guany i pèrdua per unitat de branca i un prior a l’arrel."
+    ],
+    "example": [
+      "例：两个姐妹物种中，一个可靠检出，另一个缺少可判读数据。第二个末端填 null，灵敏度和特异度也填 null。比较不同丢失率情景下的分支后验，不给这个末端直接记一次丢失。",
+      "例：兩個姊妹物種中，一個可靠檢出，另一個缺少可判讀資料。第二個末端填 null，靈敏度和特異度也填 null。比較不同喪失率情境下的分支後驗。",
+      "Of two sister taxa, one has a reliable detection and the other lacks usable observations. Set the second call, sensitivity and specificity to null. Compare branch posteriors across loss-rate scenarios; the unobserved tip contributes no direct evidence of loss.",
+      "Deux taxons frères se distinguent par la qualité des observations. Pour le taxon non évaluable, saisissez null pour l’observation, la sensibilité et la spécificité. Comparez les probabilités des branches selon les scénarios de perte.",
+      "De dos taxones hermanos, uno tiene una detección fiable y el otro carece de datos evaluables. Para el segundo, use null en la lectura, la sensibilidad y la especificidad. Compare los posteriores de rama entre escenarios de pérdida.",
+      "Bi taxon ahaideren artean, bat ondo detektatu da eta besteak ez dau behaketa erabilgarririk. Bigarrenean, jarri null behaketan, sentikortasunean eta espezifikotasunean. Alderatu adarren ondorengo probabilitateak galera-tasa desbardinetan.",
+      "De dos tàxons germans, un té una detecció fiable i l’altre no té dades avaluables. Al segon, indiqueu null per a l’observació, la sensibilitat i l’especificitat. Compareu les probabilitats posteriors de branca entre escenaris de pèrdua."
+    ]
+  },
+  {
+    "id": "hap_effect_by_annotation",
+    "keywords": [
+      "OG",
+      "orthogroup",
+      "orthology",
+      "单倍型效应",
+      "單倍型效應",
+      "直系同源群",
+      "OG内分化",
+      "单倍型与OG"
+    ],
+    "doc": "genome_to_haplotype_effects.zh-CN.md",
+    "source": "https://doi.org/10.1186/s13059-019-1832-y",
+    "citation": "Emms & Kelly · OrthoFinder: phylogenetic orthology inference for comparative genomics",
+    "page": "genomic",
+    "title": [
+      "这些效应属于单倍型还是同源基因群（orthogroup）？",
+      "這些效應屬於單倍型還是同源基因群（orthogroup）？",
+      "Whose trait effect is estimated when haplotypes are grouped by OG?",
+      "À quoi correspond un effet lorsque les haplotypes sont regroupés par orthogroupe ?",
+      "¿Qué efecto se estima al agrupar haplotipos por ortogrupo?",
+      "Zeren efektua estimatzen da haplotipoak ortotaldeka bilduta?",
+      "Quin efecte s’estima en agrupar haplotips per ortogrup?"
+    ],
+    "answer": [
+      "估计的是单倍型携带模式与表型的关联。OG 给出基因的注释分组，可以用来并排查看结果。两个单倍型若总由同一批材料携带，只能支持一个共享效应。两种可区分的模式要做正式差值，还需在同一单位下联合估计效应及其协方差。直系同源关系另由多物种序列分析提供。",
+      "估計的是單倍型攜帶模式與表現型的關聯。OG 提供基因註解分組；相同攜帶模式只能支持一個共享效應。正式比較兩個效應還需其聯合估計與共變異數。直系同源關係另由多物種序列分析提供。",
+      "The estimated trait association belongs to the haplotype carrier pattern. An OG provides a grouping annotation. Identical carrier patterns share a single estimate. A contrast between distinct effects needs their joint covariance on the same scale. Orthology requires separate comparative sequence evidence.",
+      "L’effet phénotypique est celui du profil de portage. L’orthogroupe sert au regroupement. Des profils identiques partagent une seule estimation. Un contraste exige la covariance conjointe des effets sur une même échelle. L’orthologie requiert des données de séquences comparées.",
+      "Se estima la asociación del patrón de portadores con el fenotipo. El ortogrupo aporta la agrupación. Patrones idénticos comparten estimación. Un contraste requiere covarianza conjunta y escala común. La ortología requiere evidencia comparativa de secuencias.",
+      "Eramaile-ereduaren eta fenotipoaren arteko lotura estimatzen da. Ortotaldeak taldekatzeko balio dau. Eredu berdinek estimazino bera dabe. Kontrasteak eskala bera eta kobariantza bateratua behar ditu. Ortologia sekuentziak alderatuz aztertzen da.",
+      "S’estima l’associació del patró de portadors amb el fenotip. L’ortogrup aporta l’agrupació. Els patrons idèntics comparteixen estimació. Un contrast requereix covariància conjunta i escala comuna. L’ortologia necessita evidència comparativa de seqüències."
+    ],
+    "inputs": [
+      "效应分析需要样本 ID 对齐的表型及单倍型携带或剂量。已有 Hap–OG 映射时可直接追加分组；自行推断直系同源时另提供跨物种的组装及基因模型或代表蛋白。",
+      "效應分析需要樣本 ID 對齊的表現型及單倍型攜帶或劑量。已有 Hap–OG 對照時可直接分組；推斷直系同源另需跨物種組裝及基因模型或代表蛋白。",
+      "Match phenotype and haplotype carrier or dosage records by sample ID. An existing Hap–OG map can group the effects. For new orthology inference use assemblies with gene models or representative proteins across taxa.",
+      "Reliez phénotypes et portage ou dosage par identifiant. Une table Hap–OG peut regrouper les effets. L’inférence d’orthologie utilise des assemblages annotés ou des protéines représentatives de plusieurs taxons.",
+      "Vincule fenotipos y portadores o dosis por ID de muestra. Una tabla Hap–OG puede agrupar los efectos. Inferir ortología requiere ensamblajes con modelos génicos o proteínas representativas de varios taxones.",
+      "Lotu fenotipoak eta eramaileak edo dosiak lagin-identifikatzailearekin. Hap–OG mapa bat erabili daiteke taldekatzeko. Ortologiarako hainbat taxonen muntaiak eta gene-ereduak edo proteina adierazgarriak behar dira.",
+      "Relacioneu fenotips i portadors o dosis per ID de mostra. Una taula Hap–OG permet agrupar els efectes. Per inferir ortologia aporteu assemblatges amb models gènics o proteïnes representatives de diversos tàxons."
+    ],
+    "example": [
+      "例：H1、H2 都注释为 OG7，材料中的携带列也完全相同。可以报告这个共享模式与开花期的关联，不能给 H1、H2 分别指定不同的效应，更不能据此认定 OG7 发生了进化分化。",
+      "例：H1、H2 同屬 OG7 且攜帶欄完全相同。只能報告共享模式與開花期的關聯，無法分別給出兩個效應或判定演化分化。",
+      "H1 and H2 map to OG7 and have identical carrier columns. Report the shared association with flowering time. Separate effects and an evolutionary divergence event are unidentifiable from these data.",
+      "H1 et H2 appartiennent à OG7 et leurs porteurs sont identiques. Rapportez leur association commune avec la floraison. Ces observations ne distinguent ni deux effets ni une divergence évolutive.",
+      "H1 y H2 pertenecen a OG7 y tienen columnas de portadores idénticas. Informe la asociación compartida con la floración. Estos datos no identifican efectos separados ni divergencia evolutiva.",
+      "H1 eta H2 OG7 taldean dagoz eta eramaile berak daukiez. Loratzeagaz daben lotura komuna emon. Datu horiekin ezin dira bi efektu edo dibergentzia ebolutiboa bereizi.",
+      "H1 i H2 pertanyen a OG7 i comparteixen els portadors. Informeu de l’associació comuna amb la floració. Les dades no identifiquen efectes diferenciats ni divergència evolutiva."
+    ]
+  },
+  {
+    "id": "multiple_genome_inputs",
+    "page": "reference-library",
+    "doc": "genome_to_haplotype_effects.zh-CN.md",
+    "citation": "NCBI Datasets · Genome data packages",
+    "source": "https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/data-packages/genome/",
+    "keywords": ["多个基因组", "几份组装", "多基因组比较", "物种蛋白", "两份基因组", "多个水稻组装", "multiple assemblies", "several genomes", "GenBank", "NCBI Datasets", "同一物种的组装", "gene trees from several genomes", "几个组装", "基因树", "plusieurs génomes", "arbres de gènes", "varios genomas", "árboles génicos", "diversos genomes", "arbres gènics", "genoma batzuk", "gene-zuhaitzak", "已經有好幾個基因組了", "能用幾個組裝建構基因樹", "好幾個基因組", "幾個組裝", "基因樹", "多個基因組", "几个基因组"],
+    "title": [
+      "拿到几份基因组后，还要别人提供哪些文件？",
+      "拿到幾份基因組後，還需哪些檔案？",
+      "What else do I need if I already have several genomes?",
+      "Que faut-il fournir avec plusieurs assemblages ?",
+      "¿Qué más se necesita si ya tengo varios ensamblajes?",
+      "Zer behar da hainbat genoma-muntaia izanda?",
+      "Què més cal si ja tinc diversos assemblatges?"
+    ],
+    "answer": [
+      "在参考基因组与基因树页选择多基因组比较。GenBank、自带注释的 NCBI 包或同版本 FASTA 与 GFF3 足以提取代表蛋白并推断基因簇。只有植物核基因组序列时，可以选匹配的物种参数预测基因。工作站可从已比较的组装生成这些材料的单倍型携带矩阵和注释，做表型效应分析时应按材料 ID 补充实测表型。其他材料还需对应的基因型。只有蛋白 FASTA 可以分组，区分同义变异需要核酸序列。",
+      "在參考基因體與基因樹頁選擇多基因組比較。GenBank、帶註解的 NCBI 包或同版本 FASTA 與 GFF3 可提取代表蛋白並推斷基因簇。只有植物核基因組時可選適合的物種參數預測基因。工作站可從已比較的組裝產生這些材料的攜帶矩陣和註解。分析表現型效應需按材料 ID 加入實測表現型；其他材料另需基因型。只有蛋白可分組，辨識同義變異需核酸序列。",
+      "Open the multi-genome comparison on the Reference genomes and gene trees page. An annotated GenBank record, annotated NCBI package or matching FASTA and GFF3 supplies gene products. A matching nuclear plant model can predict genes in bare assemblies. The workstation can derive the carrier matrix and annotations for these accessions from the assemblies. Supply measured phenotypes with matching IDs to estimate effects; other accessions need their own genotypes. Protein-only input supports grouping, while synonymous differences require nucleotide sequences.",
+      "Ouvrez la comparaison des génomes sur la page Génomes de référence et arbres de gènes. GenBank annoté, un paquet NCBI annoté ou le FASTA et le GFF3 correspondants suffisent pour extraire les protéines. Un modèle nucléaire végétal adapté permet de prédire les gènes. Le logiciel peut déduire la matrice de présence des accessions comparées. Pour estimer les effets, fournissez les phénotypes mesurés avec les mêmes identifiants. Les autres accessions requièrent leurs génotypes. Les protéines permettent le regroupement, les variants synonymes exigent des nucléotides.",
+      "En la página Genomas de referencia y árboles génicos, abra la comparación de genomas. Un GenBank anotado, paquete NCBI anotado o FASTA con GFF3 correspondiente permite obtener proteínas. Un modelo nuclear vegetal adecuado puede predecir genes. Se puede derivar la matriz de portadores de las accesiones comparadas. Para estimar efectos, aporte fenotipos medidos con sus IDs; otras accesiones necesitan sus genotipos. Las proteínas permiten agrupar, pero los cambios sinónimos requieren nucleótidos.",
+      "Ireki genomen alderaketa Erreferentzia-genomak eta gene-zuhaitzak orrian. GenBank anotatua, NCBI pakete anotatua edo bertsio bereko FASTA eta GFF3 erabil daitezke proteinak lortzeko. Landareen gene nuklearrak iragartzeko aukeratu espezieari dagokion eredua. Alderatutako muntaien eramaile-matrizea aplikazioak sor dezake. Efektuak kalkulatzeko, eman ID bereko fenotipo neurtuak. Beste laginek beren genotipoak behar dituzte. Proteinek taldeak osatzeko balio dute; aldaera sinonimoek nukleotidoak behar dituzte.",
+      "Obriu la comparació de genomes a la pàgina Genomes de referència i arbres gènics. Un GenBank anotat, un paquet NCBI anotat o un FASTA amb el GFF3 corresponent permeten obtenir proteïnes. Un model nuclear vegetal apropiat permet predir gens. El programa pot obtenir la matriu de portadors de les accessions comparades. Per estimar efectes, aporteu fenotips mesurats amb els seus ID; les altres accessions necessiten genotips propis. Les proteïnes permeten agrupar, però els canvis sinònims requereixen nucleòtids."
+    ],
+    "inputs": [
+      "比较至少需要两份组装或蛋白集，也可选一个含多个组装的 NCBI 包。同一份组装的染色体放在同一行。蛋白 FASTA 足以分组，区分同义变异需核酸序列。工作站可从已比较的组装生成这些材料的单倍型携带矩阵和注释，做表型效应分析时应按材料 ID 补充实测表型。其他材料还需对应的基因型。只有蛋白 FASTA 可以分组，区分同义变异需要核酸序列。",
+      "比較至少需兩份組裝或蛋白集，也可使用含多份組裝的 NCBI 包。區分同義變異需要核酸序列。工作站可從已比較的組裝產生這些材料的攜帶矩陣和註解。分析表現型效應需按材料 ID 加入實測表現型；其他材料另需基因型。只有蛋白可分組，辨識同義變異需核酸序列。",
+      "Supply two assemblies or proteomes, or one multi-assembly NCBI package. To distinguish synonymous changes supply coding DNA. The workstation can derive the carrier matrix and annotations for these accessions from the assemblies. Supply measured phenotypes with matching IDs to estimate effects; other accessions need their own genotypes. Protein-only input supports grouping, while synonymous differences require nucleotide sequences.",
+      "Fournissez deux assemblages ou protéomes, ou un paquet NCBI multi-assemblages. Les variants synonymes nécessitent la séquence codante. Le logiciel peut déduire la matrice de présence des accessions comparées. Pour estimer les effets, fournissez les phénotypes mesurés avec les mêmes identifiants. Les autres accessions requièrent leurs génotypes. Les protéines permettent le regroupement, les variants synonymes exigent des nucléotides.",
+      "Aporte dos ensamblajes o proteomas, o un paquete NCBI con varios ensamblajes. Las variantes sinónimas requieren ADN codificante. Se puede derivar la matriz de portadores de las accesiones comparadas. Para estimar efectos, aporte fenotipos medidos con sus IDs; otras accesiones necesitan sus genotipos. Las proteínas permiten agrupar, pero los cambios sinónimos requieren nucleótidos.",
+      "Eman bi muntaia edo proteoma, edo hainbat muntaia dituen NCBI pakete bat. Aldaera sinonimoak bereizteko DNA kodetzailea behar da. Alderatutako muntaien eramaile-matrizea aplikazioak sor dezake. Efektuak kalkulatzeko, eman ID bereko fenotipo neurtuak. Beste laginek beren genotipoak behar dituzte. Proteinek taldeak osatzeko balio dute; aldaera sinonimoek nukleotidoak behar dituzte.",
+      "Aporteu dos assemblatges o proteomes, o un paquet NCBI amb diversos assemblatges. Les variants sinònimes requereixen ADN codificant. El programa pot obtenir la matriu de portadors de les accessions comparades. Per estimar efectes, aporteu fenotips mesurats amb els seus ID; les altres accessions necessiten genotips propis. Les proteïnes permeten agrupar, però els canvis sinònims requereixen nucleòtids."
+    ],
+    "example": [
+      "两个水稻品种的完整 CDS 相差一个同义替换，翻译后蛋白相同。工作站可用 CDS 区分这两种编码序列；要估计它们与穗长的关联，还要知道试验材料携带哪一种以及各自的实测穗长。",
+      "兩個水稻品種的 CDS 相差一個同義替換，蛋白可相同。比較穗長時需試驗材料的分型與實測穗長。",
+      "Two rice cultivars can carry distinct coding sequences encoding the same protein. To associate them with panicle length, link each plant’s genotype to its measured panicle length.",
+      "Deux variétés de riz peuvent coder la même protéine par des CDS distinctes. Reliez le génotype de chaque plante à sa longueur de panicule mesurée.",
+      "Dos cultivares de arroz pueden codificar la misma proteína con CDS distintas. Relacione el genotipo de cada planta con la longitud de panícula medida.",
+      "Bi arroz-barietateren CDS desberdinek proteina bera kodetu dezakete. Lotu landare bakoitzaren genotipoa neurtutako panikularen luzerarekin.",
+      "Dos cultivars d’arròs poden codificar la mateixa proteïna amb CDS diferents. Relacioneu el genotip de cada planta amb la longitud mesurada de la panícula."
+    ]
+  },
+  {
+    "title": [
+      "携带状态与测量批次重合时还能估计效应吗？",
+      "攜帶狀態與測量批次重合時還能估計效應嗎？",
+      "Can the carrier effect be separated from the batch effect?",
+      "Peut-on séparer l’effet du portage de celui du lot ?",
+      "¿Se pueden separar los efectos de portador y de lote?",
+      "Eramaile-efektua eta sorta-efektua bereiz daitezke?",
+      "Es poden separar els efectes de portador i de lot?"
+    ],
+    "answer": [
+      "先列出每个批次内携带者和非携带者的人数。如果两列完全重合，扣除批次后携带列的残差为零，设计矩阵秩亏。两组间的差异不能分解成遗传效应和批次效应。加入批次协变量或岭惩罚也不能恢复这项信息。若只是部分重合，应根据有批次内对照的材料估计效应，报告标准误。补测时让携带者和非携带者交叉分布于相同批次。",
+      "逐批核對攜帶者與非攜帶者人數。完全重合時，扣除批次後攜帶欄殘差為零，兩種效應無法分開。部分重合時可查批次內對照及標準誤。補測時宜在同一批次測量兩組。",
+      "Tabulate carriers and noncarriers by batch. Under complete confounding, the adjusted carrier column has zero residual, so neither adjustment nor a penalty separates the two effects. With partial overlap, report the estimate and its standard error using within-batch contrasts. Measure both groups in the same batches to recover the missing comparisons.",
+      "Comptez les porteurs et les non-porteurs par lot. En cas de confusion complète, le résidu ajusté du portage est nul et les deux effets sont inséparables. En cas de chevauchement partiel, exploitez les comparaisons au sein des lots et indiquez leur erreur-type.",
+      "Cuente portadores y no portadores por lote. Con confusión completa el residuo ajustado de portador es cero y los efectos son inseparables. Con solapamiento parcial use los contrastes dentro de cada lote e indique el error estándar.",
+      "Zenbatu eramaileak eta eramaile ez direnak sorta bakoitzean. Bi sailkapenak bat badatoz, doikuntzaren ondoko hondarra zero da eta efektuak ezin dira bereizi. Gainjartze partzialarekin, aztertu sorta barruko kontrasteak eta errore estandarra.",
+      "Compteu portadors i no portadors per lot. Amb confusió completa, el residu ajustat és zero i els efectes són inseparables. Amb solapament parcial, examineu els contrastos dins de cada lot i l’error estàndard."
+    ],
+    "inputs": [
+      "逐材料提供 ID、携带状态、批次和同单位实测表型。",
+      "逐材料提供 ID、攜帶狀態、批次和同單位實測表現型。",
+      "Match sample ID, carrier state, batch and measured trait in the same units.",
+      "Identifiant, portage, lot et caractère mesuré dans une même unité.",
+      "ID, estado de portador, lote y fenotipo medido en la misma unidad.",
+      "Laginaren IDa, eramaile-egoera, sorta eta unitate bereko fenotipoa.",
+      "ID, estat de portador, lot i fenotip mesurat en la mateixa unitat."
+    ],
+    "example": [
+      "假设 A 批全是携带者，B 批全是非携带者。两批的均值差不足以单独估计遗传效应。",
+      "假設 A 批全為攜帶者，B 批全為非攜帶者。兩批均值差不足以單獨估計遺傳效應。",
+      "If A contains only carriers and B only noncarriers, their difference in means cannot identify a separate genetic effect.",
+      "Si tous les porteurs sont en A et les non-porteurs en B, la différence des moyennes ne permet pas d’isoler le portage.",
+      "Si A contiene solo portadores y B solo no portadores, la diferencia de medias no identifica el efecto genético.",
+      "Eramaile guztiak A sortan eta gainerakoak B sortan badaude, batezbestekoen diferentziak ez du eramaile-efektua identifikatzen.",
+      "Si tots els portadors són al lot A i els no portadors al B, la diferència de mitjanes no identifica l’efecte genètic."
+    ],
+    "keywords": [
+      "批次完全重合",
+      "批次完全混杂",
+      "批次共线",
+      "批次混雜",
+      "batch confounding",
+      "carrier status by batch",
+      "effet du lot",
+      "efecto de lote"
+    ],
+    "id": "batch_carrier_alias",
+    "doc": "estimable_contrast_gls.md",
+    "source": "https://journal.r-project.org/articles/RJ-2015-016/",
+    "citation": "Lenth (2015) · Estimability tools for package developers",
+    "page": "method-library"
+  },
+  {
+    "id": "roster_marker_projection",
+    "page": null,
+    "doc": "forecast_transfer.zh-CN.md",
+    "source": "https://doi.org/10.1104/pp.16.00621",
+    "citation": "Millet et al. (2016) · DROPS maize field trials",
+    "keywords": [
+      "播种名册",
+      "播種名冊",
+      "产量标记变号",
+      "產量標記變號",
+      "测量标准误",
+      "測量標準誤",
+      "project-baseline",
+      "OLS64",
+      "trial roster",
+      "marker sign change",
+      "historical precision table",
+      "liste de semis",
+      "liste des hybrides",
+      "cambio de signo del marcador",
+      "zerrendako hibridoak",
+      "canvi de signe del marcador"
+    ],
+    "title": [
+      "播种前能判断新地点的产量标记会不会变号吗？",
+      "播種前能判斷新地點的產量標記會不會變號嗎？",
+      "Could a yield marker change sign in my next trial?",
+      "Un marqueur de rendement peut-il changer de signe dans le prochain essai ?",
+      "¿Puede cambiar de signo un marcador de rendimiento en el próximo ensayo?",
+      "Etekin-markatzaile baten zeinua alda daiteke hurrengo saiakuntzan?",
+      "Pot canviar de signe un marcador de rendiment en el proper assaig?"
+    ],
+    "answer": [
+      "先用历史逐材料产量和基因型拟合，再按新地点实际播种的材料估计标记效应。与某一历史试验比较时，提供该试验的效应表，并对齐计数等位基因和产量单位。工具会报告同向、反向或待定。接近零的效应对测量波动很敏感，田间关联变号也可能来自材料组成和连锁关系。",
+      "先用歷史逐材料產量和基因型擬合，再按新地點的播種名冊估計標記效應。提供單一歷史試驗的效應表，對齊計數等位基因和產量單位後，可比較同向、反向或待定。接近零的效應容易受測量波動影響；材料組成與連鎖關係也會影響方向。",
+      "Fit historical yields and genotypes, then project each marker into the hybrids on the planned trial roster. To compare directions, supply effects from one historical trial with matching counted alleles and yield units. Estimates near zero can change sign with sampling noise. Roster composition and linkage also affect the marginal association.",
+      "Ajustez le modèle sur les rendements et les génotypes historiques, puis projetez les effets sur les hybrides du nouvel essai. Comparez-les aux effets d’un seul essai historique en harmonisant l’allèle compté et les unités. Près de zéro, le bruit de mesure peut inverser le signe. La composition de l’essai et la liaison génétique influencent aussi l’association.",
+      "Ajuste los rendimientos y genotipos históricos y proyecte los efectos en los híbridos previstos para el nuevo ensayo. Compare con un ensayo anterior usando el mismo alelo contado y las mismas unidades. Cerca de cero, el ruido de medida puede invertir el signo. La composición del ensayo y el ligamiento también influyen en la asociación.",
+      "Doitu eredua aurreko etekin eta genotipoekin, eta proiektatu markatzaileen efektuak ereitekoak diren hibridoetara. Zeinuak alderatzeko, erabili saiakuntza historiko bakarreko efektuak, alelo zenbatu eta unitate berdinekin. Zerotik gertu neurketaren zaratak zeinua alda dezake; hibridoen osaerak eta lotura genetikoak ere eragina dute.",
+      "Ajusteu el model amb els rendiments i genotips històrics i projecteu els efectes sobre els híbrids previstos al nou assaig. Compareu-los amb un sol assaig històric, amb el mateix al·lel comptat i les mateixes unitats. Prop de zero el soroll de mesura pot invertir el signe. La composició de l’assaig i el lligament també influeixen en l’associació."
+    ],
+    "inputs": [
+      "准备历史表（environment、hybrid、tester、yield）、逐材料剂量矩阵、目标播种名册（environment、hybrid、tester）和待估标记名。可选来源表（environment、marker、beta）用于比较方向。另可提供至少两个历史试验的正标准误和设计因子，用于预估测量标准误；跨环境预测区间还要考虑效应漂移。",
+      "準備歷史表（environment、hybrid、tester、yield）、劑量矩陣、目標名冊（environment、hybrid、tester）與標記名。可選來源表（environment、marker、beta）比較方向。至少兩個歷史試驗的標準誤與設計因子可供預估測量標準誤，預測區間另需考慮環境間漂移。",
+      "Supply historical yield (environment, hybrid, tester, yield), a hybrid dosage matrix, the target roster (environment, hybrid, tester) and focal marker IDs. An optional source table (environment, marker, beta) compares directions. Precision records from at least two historical trials estimate sampling SE. A prediction interval must also account for between-trial drift.",
+      "Fournissez les rendements historiques (environment, hybrid, tester, yield), la matrice de doses, la liste cible (environment, hybrid, tester) et les marqueurs. La table facultative (environment, marker, beta) compare les signes. Les précisions d’au moins deux essais historiques servent à estimer l’erreur-type de mesure.",
+      "Aporte rendimientos históricos (environment, hybrid, tester, yield), dosis por híbrido, la lista objetivo (environment, hybrid, tester) y los marcadores. La tabla opcional (environment, marker, beta) compara signos. La precisión de al menos dos ensayos históricos permite estimar el error estándar de medida.",
+      "Eman aurreko etekinak (environment, hybrid, tester, yield), dosi-matrizea, xede-zerrenda (environment, hybrid, tester) eta markatzaileak. Aukerako jatorri-taulak (environment, marker, beta) zeinuak alderatzen ditu. Gutxienez bi aurreko saiakuntzaren doitasunarekin neurketaren errore estandarra estima daiteke.",
+      "Aporteu els rendiments històrics (environment, hybrid, tester, yield), les dosis per híbrid, la llista objectiu (environment, hybrid, tester) i els marcadors. La taula opcional (environment, marker, beta) compara signes. Les precisions d’almenys dos assaigs històrics permeten estimar l’error estàndard de mesura."
+    ],
+    "example": [
+      "假设同一计数等位基因在来源试验的效应是 +0.20 Mg/ha，新地点预测为 −0.10 Mg/ha，结果记为反向。若来源估计恰为零或缺失，记为待定。这个例子只比较边际产量差的符号。",
+      "假設同一計數等位基因在來源試驗為 +0.20 Mg/ha，新地點預測為 −0.10 Mg/ha，結果記為反向；來源效應為零或缺失時記為待定。",
+      "For example, +0.20 Mg/ha per counted allele in the source and −0.10 in the target gives opposite directions. A zero or missing source estimate gives an undetermined direction.",
+      "Par exemple, +0,20 Mg/ha par allèle dans l’essai source et −0,10 dans l’essai cible donnent des signes opposés. Une estimation source nulle ou manquante donne une direction indéterminée.",
+      "Por ejemplo, +0,20 Mg/ha por alelo en el ensayo de origen y −0,10 en el objetivo dan signos opuestos. Un valor de origen nulo o ausente deja la dirección indeterminada.",
+      "Adibidez, jatorrian +0,20 Mg/ha aleloko eta xedean −0,10 aurreikusiz gero, aurkako zeinuak dira. Jatorriko balioa zero bada edo falta bada, zeinua zehaztu gabe geratzen da.",
+      "Per exemple, +0,20 Mg/ha per al·lel a l’assaig d’origen i −0,10 al de destí donen signes oposats. Si l’efecte d’origen és zero o hi manca, la direcció queda indeterminada."
+    ]
+  },
+  {
+    "id": "paired_training_mean",
+    "page": "method-library",
+    "source": "https://doi.org/10.1198/jasa.2011.r10138",
+    "citation": "Gneiting (2011) · Making and Evaluating Point Forecasts",
+    "doc": "forecast_transfer.zh-CN.md",
+    "keywords": [
+      "基线均值",
+      "历史均值对照",
+      "发现群体均值",
+      "歷史均值對照",
+      "training mean baseline",
+      "paired historical mean",
+      "moyenne historique",
+      "media de entrenamiento",
+      "batezbesteko historikoa",
+      "mitjana històrica"
+    ],
+    "title": [
+      "新地点的预测，怎样和历史均值公平比较？",
+      "新地點的預測，怎樣和歷史均值公平比較？",
+      "How do I compare new-site predictions with the training mean?",
+      "Comment comparer les prévisions à la moyenne historique ?",
+      "¿Cómo comparo las predicciones con la media histórica?",
+      "Nola alderatu kokaleku berriko iragarpenak aurreko batezbestekoarekin?",
+      "Com comparo les prediccions amb la mitjana històrica?"
+    ],
+    "answer": [
+      "配对能让两种预测面对同一批材料和同一季的条件。先用训练资料算出历史均值，并在查看新地点表型前保存模型预测和均值预测。\n\n取得实测值后，逐材料比较两种预测的平方误差：均值的平方误差减去模型的平方误差。正值表示模型更准，负值表示历史均值更准。要判断能否推广到新地点，可先在地点内汇总，再按独立地点比较差异与不确定性。",
+      "配對讓兩種預測使用同一批材料。先由訓練資料計算歷史均值，在查看新地點表現型前保存兩種預測。對每份材料，用均值的平方誤差減去模型的平方誤差；正值表示模型較準，負值表示歷史均值較準。先在地點內匯總，再根據獨立地點估計差異和不確定性。",
+      "Use the same held-out materials for both forecasts. Compute the historical mean from training outcomes and save both forecasts before inspecting target outcomes. Subtract the model’s squared error from the baseline’s squared error for each material. A positive difference favors the model; a negative difference favors the mean. For transfer across sites, aggregate within each site and assess variation across independent sites.",
+      "Calculez la moyenne sur les données d’entraînement et figez les deux prévisions avant de lire les observations cibles. Pour chaque matériel, retranchez l’erreur quadratique du modèle de celle de la moyenne. Un écart positif favorise le modèle, un écart négatif la moyenne. Agrégez dans chaque site puis évaluez la variabilité entre sites indépendants.",
+      "Calcule la media solo con el entrenamiento y guarde ambas predicciones antes de observar el ensayo nuevo. Para cada material reste el error cuadrático del modelo al de la media. Un valor positivo favorece al modelo y uno negativo a la media. Resuma por sitio y estime la variabilidad entre sitios independientes.",
+      "Kalkulatu batezbestekoa entrenamenduko datuekin, eta gorde bi iragarpenak xede-emaitzak ikusi aurretik. Material bakoitzean, kendu ereduaren errore karratua batezbestekoaren errore karratuari. Emaitza positiboak ereduaren alde egiten du; negatiboak batezbestekoaren alde. Laburbildu kokaleku bakoitzean eta alderatu kokaleku independenteak.",
+      "Calculeu la mitjana amb les dades d’entrenament i fixeu ambdues prediccions abans de veure els resultats nous. Per a cada material resteu l’error quadràtic del model del de la mitjana. Un valor positiu afavoreix el model i un de negatiu la mitjana. Resumiu dins de cada lloc i estimeu la variació entre llocs independents."
+    ],
+    "inputs": [
+      "逐材料提供独立实测值和两项季前预测，标明材料、地点、年份与单位。",
+      "逐材料提供獨立實測值、兩項季前預測、地點、年份與單位。",
+      "Provide the independent outcome and both preseason forecasts for each material, along with site, year and units.",
+      "Pour chaque matériel, fournissez la valeur observée, les deux prévisions, le site, l’année et l’unité.",
+      "Por material, aporte el valor observado, ambas predicciones, sitio, año y unidades.",
+      "Material bakoitzerako eman benetako emaitza, bi iragarpenak, kokalekua, urtea eta unitateak.",
+      "Per a cada material, aporteu el valor observat, les dues prediccions, el lloc, l’any i les unitats."
+    ],
+    "example": [
+      "假设一株实测 150 cm，历史均值预测 140 cm，模型预测 148 cm。该株配对差为 10² − 2² = 96 cm²。单株结果不能确定其他地点的收益。",
+      "假設一株實測 150 cm，均值預測 140 cm、模型預測 148 cm，該株的配對差為 10² − 2² = 96 cm²。",
+      "For a plant observed at 150 cm with a baseline forecast of 140 cm and model forecast of 148 cm, the paired difference is 10² − 2² = 96 cm². One plant does not establish a gain at other sites.",
+      "Pour 150 cm mesurés et des prévisions de 140 cm (moyenne) et 148 cm (modèle), la différence est de 10² − 2² = 96 cm².",
+      "Con 150 cm observados y predicciones de 140 cm (media) y 148 cm (modelo), la diferencia es 10² − 2² = 96 cm².",
+      "150 cm neurtuta, batezbestekoak 140 cm eta ereduak 148 cm iragartzen badituzte, aldea 10² − 2² = 96 cm² da.",
+      "Amb 150 cm observats i previsions de 140 cm (mitjana) i 148 cm (model), la diferència és 10² − 2² = 96 cm²."
+    ]
+  }
+]

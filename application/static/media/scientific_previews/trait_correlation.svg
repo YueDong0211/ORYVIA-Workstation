@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.740157pt" height="317.480315pt" viewBox="0 0 518.740157 317.480315" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-01T12:34:21.284937</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 317.480315 
+L 518.740157 317.480315 
+L 518.740157 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 129.685039 260.333858 
+L 326.806299 260.333858 
+L 326.806299 63.212598 
+L 129.685039 63.212598 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p8229de55d2)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAARIAAAESCAYAAAAxN1ojAAADvklEQVR4nO3WIU5DURBA0X5SVcsaEOwD281gEWyAbgaL6gZYBKmFhCbVH1vqyBXv05wjn3iZjLiZ6fB1nFf88n442siZh7tb+zizeXqzjws3lw8AfyUkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQCYkQDadvj/n/s11mW7Wo0dYlM3zfvQIizLvtqNHWBwXCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZAJCZCtP05T/+XK3L/sR4+wKPNuO3oEFs5FAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmRCAmTT6vF17t9cl3m3HT0C/CsuEiATEkBIgPFcJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJEAmJICQAOO5SIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBMSIBV9QOivxpmftV+yAAAAABJRU5ErkJggg==" id="image2fa91a3e78" transform="scale(1 -1) translate(0 -197.28)" x="129.6" y="-63.320315" width="197.28" height="197.28"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 6.5px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: middle; fill: #333333" x="154.325197" y="273.282358" transform="rotate(-0 154.325197 273.282358)">Trait 1</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 6.5px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: middle; fill: #333333" x="203.605512" y="273.282358" transform="rotate(-0 203.605512 273.282358)">Trait 2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 6.5px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: middle; fill: #333333" x="252.885827" y="273.282358" transform="rotate(-0 252.885827 273.282358)">Trait 3</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 6.5px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: middle; fill: #333333" x="302.166142" y="273.282358" transform="rotate(-0 302.166142 273.282358)">Trait 4</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 6.5px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: end; fill: #333333" x="123.685039" y="91.327006" transform="rotate(-0 123.685039 91.327006)">Trait 1</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 6.5px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: end; fill: #333333" x="123.685039" y="140.607321" transform="rotate(-0 123.685039 140.607321)">Trait 2</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 6.5px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: end; fill: #333333" x="123.685039" y="189.887636" transform="rotate(-0 123.685039 189.887636)">Trait 3</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font-size: 6.5px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: end; fill: #333333" x="123.685039" y="239.167951" transform="rotate(-0 123.685039 239.167951)">Trait 4</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="154.325197" y="90.568756" transform="rotate(-0 154.325197 90.568756)">1.00</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: middle; fill: #222222" x="154.325197" y="139.849071" transform="rotate(-0 154.325197 139.849071)">0.13</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="203.605512" y="139.849071" transform="rotate(-0 203.605512 139.849071)">1.00</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: middle; fill: #222222" x="154.325197" y="189.129386" transform="rotate(-0 154.325197 189.129386)">-0.04</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: middle; fill: #222222" x="203.605512" y="189.129386" transform="rotate(-0 203.605512 189.129386)">-0.03</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="252.885827" y="189.129386" transform="rotate(-0 252.885827 189.129386)">1.00</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: middle; fill: #222222" x="154.325197" y="238.409701" transform="rotate(-0 154.325197 238.409701)">0.07</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: middle; fill: #222222" x="203.605512" y="238.409701" transform="rotate(-0 203.605512 238.409701)">0.28</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: middle; fill: #222222" x="252.885827" y="238.409701" transform="rotate(-0 252.885827 238.409701)">0.00</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="302.166142" y="238.409701" transform="rotate(-0 302.166142 238.409701)">1.00</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_3">
+    <path d="M 373.492913 231.76063 
+L 382.830236 231.76063 
+L 382.830236 98.418898 
+L 373.492913 98.418898 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_5">
+     <g id="line2d_9">
+      <defs>
+       <path id="meb8e876e73" d="M 0 0 
+L 2 0 
+" style="stroke: #333333; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#meb8e876e73" x="382.830236" y="231.76063" style="fill: #333333; stroke: #333333; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <!-- $\mathdefault{−1}$ -->
+      <g style="fill: #333333" transform="translate(388.330236 235.23488)">
+       <text>
+        <tspan x="0" y="-0.359375" style="font-size: 6.5px; font-family: 'Noto Sans'; fill: #333333">−</tspan>
+        <tspan x="3.718002" y="-0.359375" style="font-size: 6.5px; font-family: 'Noto Sans'; fill: #333333">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#meb8e876e73" x="382.830236" y="165.089764" style="fill: #333333; stroke: #333333; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <!-- $\mathdefault{0}$ -->
+      <g style="fill: #333333" transform="translate(388.330236 168.564014)">
+       <text>
+        <tspan x="0" y="-0.28125" style="font-size: 6.5px; font-family: 'Noto Sans'; fill: #333333">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#meb8e876e73" x="382.830236" y="98.418898" style="fill: #333333; stroke: #333333; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <!-- $\mathdefault{1}$ -->
+      <g style="fill: #333333" transform="translate(388.330236 101.893148)">
+       <text>
+        <tspan x="0" y="-0.359375" style="font-size: 6.5px; font-family: 'Noto Sans'; fill: #333333">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 6.5px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: middle; fill: #222222" x="409.753736" y="165.089764" transform="rotate(-90 409.753736 165.089764)">Pearson r</text>
+    </g>
+   </g>
+   <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAA0AAAC5CAYAAADzsLUfAAABCUlEQVR4nO1YwQ3EMAyyHc95W982iX2PmyBUQshq/xYUCE7r34+1XT5pHrczlr7SSEjBQrKA6C0WvQUI4RCSSyeCGKOAYiTtky0gsBi9QISAJHdtn8RjtGhdLh5Y1045bRO6eIyC1eXgcV/a9BIYmnglWNqBnXiH9YE+0W4sPpGe8xLhyNDAwBKLJQGkgcVi2Le7zyuWkP44Pte/z8yysKG+H9oAVEJIB0MybSFsnE8bQqrrGSa9RnzawEulfCJsHL3N86mke4/XEaWdiNKmt7EKa5YQ5/XpL8S7AB5VWCND1zOoTwUgTSyWovl0aOdpawuxxRf1mSdET/Sp5vkkvgCOuhCNIJHo/QDKTvsJ5UL+1gAAAABJRU5ErkJggg==" id="image69e69c8b64" transform="scale(1 -1) translate(0 -133.2)" x="373.68" y="-97.92" width="9.36" height="133.2"/>
+   <g id="LineCollection_1"/>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 7px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: start; fill: #222222" x="38.905512" y="24.944417" transform="rotate(-0 38.905512 24.944417)">Trait relationships</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 6.5px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: start; fill: #555555" x="38.905512" y="36.510236" transform="rotate(-0 38.905512 36.510236)">Simulated phenotype matrix · 70/72 complete samples · four traits</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 6.5px; font-family: 'Noto Sans', 'Noto Sans SC', 'DejaVu Sans'; text-anchor: start; fill: #555555" x="38.905512" y="296.844094" transform="rotate(-0 38.905512 296.844094)">Lower triangle shows each pair once. Pairwise signs and values use the complete-row graph input.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8229de55d2">
+   <rect x="129.685039" y="63.212598" width="197.12126" height="197.12126"/>
+  </clipPath>
+ </defs>
+</svg>

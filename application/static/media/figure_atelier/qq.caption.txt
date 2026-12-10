@@ -1,0 +1,1 @@
+All 360 P values ordered by their original value. Expected quantiles are −log10((i−0.5)/n). The shaded band reproduces saved 95% pointwise beta order-statistic reference bounds under independent uniform null P values. It is not a simultaneous band or an LD-calibrated envelope. Axes use separate ranges; the dashed reference is y=x.

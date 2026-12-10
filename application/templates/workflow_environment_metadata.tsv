@@ -1,0 +1,3 @@
+trait_id	phenotype	environment	unit	scale
+height_control_cm	height	control	cm	original
+height_stress_cm	height	stress	cm	original

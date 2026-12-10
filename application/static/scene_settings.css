@@ -1,0 +1,45 @@
+body{--oryvia-text-scale:1;--oryvia-shade:.63}
+#dialog[data-oryvia-settings="true"]{width:min(760px,calc(100vw - 28px));max-height:calc(100dvh - 32px);display:flex;flex-direction:column;overflow:hidden}
+#dialog[data-oryvia-settings="true"]>header{flex:0 0 auto;position:relative;top:auto;background:#14261f}
+#dialog[data-oryvia-settings="true"] #dialogBody{min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding:18px}
+.oryvia-settings{font-size:calc(14px * var(--oryvia-text-scale,1));color:#dae4d2;line-height:1.55;padding:4px 0}
+.oryvia-settings .settings-intro{font-size:1em;color:#b8c8b2;line-height:1.7;margin-bottom:23px;max-width:61ch}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.settings-control{display:flex;flex-direction:column;gap:9px;min-width:0;font-size:1em;color:#dae4d2}
+.settings-control>span{font-weight:550}
+.oryvia-settings select{width:100%;min-height:44px;font-size:.94em;background:#162b24;color:#e0e8d6;border:1px solid #93b28348;padding:11px 13px;border-radius:9px;white-space:normal}
+.oryvia-settings select option{background:#162b24;color:#e0e8d6}
+.settings-control small,.settings-switch small{display:block;font-size:.82em;line-height:1.6;color:#a6bca1;font-weight:400}
+.settings-range-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.settings-range-heading output{color:#d8d2a7;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.94em;font-weight:400}
+.oryvia-settings input[type="range"]{width:100%;padding:0;height:24px;accent-color:#a9c193;cursor:pointer;background:transparent;border:0;margin:1px 0}
+.settings-upload{margin:22px 0;padding:19px 20px;background:#a9c19307;border:1px solid #9ab98728;border-radius:var(--radius-lg)}
+.settings-upload h3{font-size:1.02em;margin-bottom:7px;color:#e0e8d6;font-family:var(--font-sans);font-weight:var(--weight-heading)}
+.settings-upload p{color:#b2c4a7;font-size:.88em;line-height:1.65}
+.settings-upload .settings-local-note{color:#a5b89b;font-size:.80em;margin-top:4px}
+.settings-upload .settings-file-name{margin:13px 0;overflow-wrap:anywhere;color:#d1d8bd}
+.settings-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.oryvia-settings .button{font-size:.86em;white-space:normal;min-height:42px;padding:9px 15px;line-height:1.4;overflow-wrap:anywhere}
+.settings-switches{display:grid;gap:13px;margin:23px 0 9px}
+.settings-switch{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #afc49b18;cursor:pointer}
+.settings-switch input{flex:0 0 auto;width:19px;height:19px;margin:2px 0 0;accent-color:#bdd3a7}
+.settings-switch strong{font-size:.95em;font-weight:550;color:#d9e3cc}
+.settings-switch small{margin-top:3px}
+.settings-status{min-height:2.8em;font-size:.87em;color:#c8d9b9;line-height:1.6;margin:12px 0 7px;overflow-wrap:anywhere}
+.settings-status[data-kind="error"]{color:#f0c8aa}
+.settings-status[data-kind="info"],.settings-status[data-kind="progress"]{color:#bdc9aa}
+.settings-bottom{padding-top:10px;border-top:1px solid #b3c59f25}
+.settings-reset{margin-left:auto}
+.settings-config-note{font-size:.79em;color:#a6b39b;line-height:1.7;margin-top:14px;max-width:70ch}
+.oryvia-settings :is(button,select,input):focus-visible{outline:3px solid #d5ddb6;outline-offset:4px}
+body:not(.workstation-shell)[data-reading-mode="true"]:not([data-view="home"]) #natureStage{visibility:hidden!important;opacity:0!important}
+body:not(.workstation-shell)[data-reading-mode="true"]:not([data-view="home"]){background:#081811;color:#e2eadc}
+body:not(.workstation-shell)[data-reading-mode="true"]:not([data-view="home"]) :is(.panel,.plot-card,.method-card,.question-card,.feature-card,.history-card,.table-wrap,.plot-controls,.evidence-controls,.sticky-bar,.run-flow,.network-wrap,.detail-grid>div){background:#10251e!important;border-color:#afc49e55!important;color:#e0e9d7!important}
+body:not(.workstation-shell)[data-reading-mode="true"]:not([data-view="home"]) #main :is(p,.helper,.hint,.reference,small,.chart-note,.chart-caption,.definition-grid dd){color:#c6d5bd!important}
+body:not(.workstation-shell)[data-reading-mode="true"]:not([data-view="home"]) #main :is(th,td){color:#dbe6ce}
+body:not(.workstation-shell)[data-reading-mode="true"]:not([data-view="home"]) .ambient-waves{display:none}
+body[data-oryvia-text-scale]:not([data-view="home"]) #main .page-head h1{font-size:calc(32px * var(--oryvia-text-scale,1));font-family:var(--font-display);font-weight:var(--weight-display)}
+body[data-oryvia-text-scale]:not([data-view="home"]) #main :is(.page-head p,.helper,.chart-note,.chart-caption,.method-card p,.definition-grid,.report-list,.plot-controls,.field-grid label){font-size:calc(12px * var(--oryvia-text-scale,1))}
+body[data-oryvia-text-scale]:not([data-view="home"]) #main :is(table,.button,.tabs button,.question-card p,.history-card p){font-size:calc(12px * var(--oryvia-text-scale,1))}
+body[data-oryvia-motion="paused"] :is(.ambient-waves,.nature-glow,.nature-particles){animation-play-state:paused!important}
+@media(max-width:600px){.settings-grid{grid-template-columns:1fr;gap:18px}.settings-upload{padding:17px 15px}.settings-reset{margin-left:0}.oryvia-settings .button{flex:1 1 auto}.settings-actions{gap:9px}#dialog[data-oryvia-settings="true"]{max-height:calc(100dvh - 20px)}}

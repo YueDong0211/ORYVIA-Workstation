@@ -1,0 +1,11 @@
+##fileformat=VCFv4.3
+##source=ORYVIA_synthetic_example
+##contig=<ID=chr1,length=5000>
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SIM01	SIM02	SIM03	SIM04	SIM05	SIM06	SIM07	SIM08
+chr1	1000	SIM_LEAD	A	G	.	PASS	.	GT	0/0	0/0	0/1	0/1	1/1	1/1	0/0	1/1
+chr1	1100	SIM_TAG1	C	T	.	PASS	.	GT	0/0	0/0	0/1	0/1	1/1	1/1	0/0	1/1
+chr1	1200	SIM_LOW	A	C	.	PASS	.	GT	0/0	1/1	0/0	1/1	0/1	0/1	1/1	0/0
+chr1	1400	SIM_TAG2	G	T	.	PASS	.	GT	1/1	1/1	0/1	0/1	0/0	0/0	1/1	0/0
+chr1	1800	SIM_MONO	A	T	.	PASS	.	GT	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+chr1	3000	SIM_FAR	C	G	.	PASS	.	GT	0/0	0/0	0/1	0/1	1/1	1/1	0/0	1/1

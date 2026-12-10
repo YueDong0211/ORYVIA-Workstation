@@ -1,0 +1,289 @@
+{
+  "schema": "HAP_WORKSTATION_BIOLOGICAL_MODULES_V1",
+  "date": "2026-10-14",
+  "selection_unit": "biological_question",
+  "status_meaning": "implemented identifies available code; each run records whether input requirements and computations are satisfied",
+  "modules": [
+    {
+      "id": "association",
+      "title": "发现相关单倍型",
+      "question": "哪些Hap与目标表型的有利变化相关，效应有多大？",
+      "required": [
+        "phenotype",
+        "haplotype"
+      ],
+      "optional": [
+        "covariates",
+        "kinship"
+      ],
+      "status": "implemented",
+      "calculation": "相同携带模式合并；协变量调整OLS或零模型方差比固定的REML-GLS；多表型原生mashr SIMPLE/EM，单表型正态混合经验贝叶斯。",
+      "outputs": [
+        "调整效应与SE",
+        "完整混合后验均值与区间",
+        "超过目标阈值的概率",
+        "效应顺序与综合支持层",
+        "P/BH参考列"
+      ],
+      "interpretation": "每条记录归于Pattern–表型；共同携带Hap共享效应。",
+      "archive_methods": [
+        "M01",
+        "M02",
+        "M05",
+        "M06",
+        "M07",
+        "N01",
+        "N02",
+        "N04"
+      ]
+    },
+    {
+      "id": "stability",
+      "title": "找出稳健候选",
+      "question": "候选是否依赖某个材料？",
+      "required": [
+        "phenotype",
+        "haplotype"
+      ],
+      "status": "implemented",
+      "calculation": "逐材料删除，固定全样本协方差形状，重新估计原调整关联系数。",
+      "outputs": [
+        "最大系数变化",
+        "删除方向稳定性",
+        "可估与不可估删除数",
+        "包含稳定性维度的Pareto层"
+      ],
+      "interpretation": "检验上游材料影响；两设置后验及删除结果分别显示。",
+      "archive_methods": [
+        "M08",
+        "M09",
+        "N04"
+      ]
+    },
+    {
+      "id": "carriers",
+      "title": "核对材料支持",
+      "question": "每个候选由哪些实际材料和亚群支持？",
+      "required": [
+        "phenotype",
+        "haplotype"
+      ],
+      "optional": [
+        "groups"
+      ],
+      "status": "implemented",
+      "calculation": "按当前有效观测掩码统计携带与非携带材料并连接亚群标签。",
+      "outputs": [
+        "逐材料记录",
+        "携带与非携带数",
+        "亚群组成",
+        "缺失数"
+      ],
+      "interpretation": "用于选择后续验证材料与识别信息集中。",
+      "archive_methods": [
+        "M01",
+        "M03",
+        "M04"
+      ]
+    },
+    {
+      "id": "subgroup",
+      "title": "比较亚群背景",
+      "question": "亚群平均响应和组内波动有什么差异？",
+      "required": [
+        "phenotype",
+        "haplotype",
+        "groups"
+      ],
+      "status": "implemented",
+      "calculation": "亚群原始均值、样本标准差、双中心化相对响应与亚群两两均值差。",
+      "outputs": [
+        "亚群×表型均值",
+        "波动与样本量",
+        "亚群两两差值",
+        "携带频率"
+      ],
+      "interpretation": "原始均值和相对偏离各自保留尺度。",
+      "archive_methods": [
+        "M17",
+        "M21"
+      ]
+    },
+    {
+      "id": "subgroup_signal",
+      "title": "分离亚群响应结构",
+      "question": "去除亚群和表型加性水平后，保留哪些响应形状？",
+      "required": [
+        "phenotype",
+        "haplotype",
+        "groups"
+      ],
+      "status": "implemented",
+      "calculation": "亚群均值双中心化，SVD分解及重构敏感性；输出变化随设置的路径。",
+      "outputs": [
+        "相对响应矩阵",
+        "低维重构",
+        "能量谱",
+        "设置敏感性"
+      ],
+      "interpretation": "亚群响应描述支线，与Hap主效应榜并列。",
+      "archive_methods": [
+        "M17",
+        "M18"
+      ]
+    },
+    {
+      "id": "og",
+      "title": "按同源基因群（orthogroup）查看单倍型效应",
+      "question": "哪些单倍型携带模式具有可区分的表型效应？",
+      "required": [
+        "phenotype",
+        "haplotype",
+        "annotation"
+      ],
+      "status": "implemented_summary",
+      "calculation": "将Pattern–表型效应连接OG，保留独立携带模式数和共享成员。",
+      "outputs": [
+        "OG–表型摘要",
+        "成员效应",
+        "共享模式标记"
+      ],
+      "interpretation": "当前提供成员效应组织与对照；正式Hap间差异需要直接联合对比。",
+      "archive_methods": [
+        "M03",
+        "M10",
+        "M24"
+      ]
+    },
+    {
+      "id": "coverage",
+      "title": "探索多表型响应",
+      "question": "一个Hap在哪些表型或条件下具有有利响应？",
+      "required": [
+        "phenotype",
+        "haplotype"
+      ],
+      "minimum_traits": 2,
+      "status": "implemented",
+      "calculation": "在各表型定义的有利方向和阈值下，汇总后验支持与效应。",
+      "outputs": [
+        "Pattern×表型效应矩阵",
+        "有利响应数量",
+        "响应范围"
+      ],
+      "interpretation": "范围作为独立生物学描述，不强制提高单表型主榜名次。",
+      "archive_methods": [
+        "M20",
+        "M30"
+      ]
+    },
+    {
+      "id": "tradeoff",
+      "title": "识别相反响应与权衡",
+      "question": "同一模式是否在一些条件有利、另一些条件不利？",
+      "required": [
+        "phenotype",
+        "haplotype"
+      ],
+      "minimum_traits": 2,
+      "status": "implemented",
+      "calculation": "分别计算P(B>δ)和P(B<−δ)，按显示支持阈值列出方向。",
+      "outputs": [
+        "有利与不利条件",
+        "方向支持概率",
+        "相反响应摘要"
+      ],
+      "interpretation": "逐条件边际支持用于阅读响应谱。",
+      "archive_methods": [
+        "M06",
+        "M30"
+      ]
+    },
+    {
+      "id": "response",
+      "title": "解析低维响应结构",
+      "question": "哪些主要维度组织了Hap的多表型响应？",
+      "required": [
+        "phenotype",
+        "haplotype"
+      ],
+      "minimum_traits": 2,
+      "status": "implemented",
+      "calculation": "后验效应矩阵按列中心化，可选择标准化，SVD获得得分与载荷。",
+      "outputs": [
+        "模式得分",
+        "条件载荷",
+        "解释能量",
+        "二维或三维交互视图"
+      ],
+      "interpretation": "轴描述响应结构；轴符号依坐标约定解释。",
+      "archive_methods": [
+        "M15",
+        "M16",
+        "M26"
+      ]
+    },
+    {
+      "id": "annotation",
+      "title": "连接已知与待验证注释",
+      "question": "候选与已知OG、基因及参考条目如何对应？",
+      "required": [
+        "phenotype",
+        "haplotype",
+        "annotation"
+      ],
+      "status": "implemented",
+      "calculation": "按用户提供的ID和参考标签连接注释，保留未匹配条目。",
+      "outputs": [
+        "注释候选表",
+        "参考匹配状态",
+        "缺少注释清单"
+      ],
+      "interpretation": "未匹配参考表示数据库或标签中未记录；新基因结论另需定义比较范围。",
+      "archive_methods": [
+        "M01",
+        "M24"
+      ]
+    },
+    {
+      "id": "conditional_combinations",
+      "title": "联合与组合效应",
+      "question": "多个Hap同时进入模型后，各自作用及组合偏离是多少？",
+      "required": [
+        "phenotype",
+        "haplotype",
+        "predeclared_joint_design"
+      ],
+      "status": "historical_archive_not_new_run",
+      "calculation": "历史档案保留联合收缩和四状态对比；新数据需可估联合设计及完整系数协方差。",
+      "outputs": [
+        "原研究联合分析档案"
+      ],
+      "interpretation": "本版自动主榜估计单Pattern关联；联合因果归属与组合效应作为后续扩展。",
+      "archive_methods": [
+        "M03",
+        "M10",
+        "M11",
+        "M13"
+      ]
+    }
+  ],
+  "phenotype_support": {
+    "quantitative": "原单位高斯工作模型；每个表型独立定义有利方向与目标阈值。",
+    "ordinal": "定量工作尺度需在结果中写明，分级顺序本身不等于等距测量。",
+    "binary": "当前连续结局引擎不作为二分类正式推断；扩展应接入二项似然及其效应/SE。"
+  },
+  "native_mash": {
+    "implemented": true,
+    "adapter": "mash_adapter.R",
+    "bridge": "mash_bridge.py",
+    "input": "unshrunk adjusted beta and standard-error matrices",
+    "alpha": 0,
+    "SIMPLE": "weak-z null-error correlation, default max(abs(z))<2",
+    "EM": "mashr ad hoc residual-correlation EM from SIMPLE initialization",
+    "prior": "canonical and, when supported by data, PCA-initialized extreme-deconvolution covariances; fitted on all complete patterns",
+    "incomplete": "observed-trait marginal recovery from the fitted multivariate prior",
+    "posterior": "exact Gaussian-mixture CDF, zero point mass retained",
+    "source": "https://stephenslab.github.io/mashr/articles/intro_correlations.html"
+  }
+}

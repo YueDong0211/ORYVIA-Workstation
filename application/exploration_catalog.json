@@ -1,0 +1,5030 @@
+{
+  "schema": "HAP_WORKSTATION_EXPLORATION_CATALOG_V1",
+  "date": "2026-10-14",
+  "source": "ORYVIA public method catalog",
+  "cards": [
+    {
+      "id": "M01",
+      "originalId": "",
+      "title": "携带状态、Pattern 同一性与观测别名",
+      "question": "同一条统计证据能归到一个 Hap，还是只能归到多个共同携带的 Hap？",
+      "equations": [],
+      "symbols": "x_ih：材料 i 是否携带 h；I_s：菌株 s 有效观测材料集合；~：全队列同一模式；~_s：菌株掩码内别名。",
+      "interpretation": "明确统计证据能够归属于单个 Hap 还是共享携带状态，避免相同观测信息因不同名称被重复计数。菌株特定别名与全队列 Pattern 分开记录；排名中的别名折叠还要求后验摘要和来源一致。",
+      "role": "current",
+      "roleLabel": "当前主线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "06"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "current_implemented",
+      "statusLabel": "当前可计算",
+      "runtimeModules": [
+        "association",
+        "carriers"
+      ],
+      "inputsRequired": [
+        "phenotype",
+        "haplotype"
+      ],
+      "executionScope": "全队列完全相同携带列归并已运行；观测子集别名及互补编码保留原公式，需专门别名比较。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "h\\sim h'\n\\iff\n\\mathbf x_h=\\mathbf x_{h'}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association",
+            "carriers"
+          ],
+          "scope": "全队列完全相同携带列归并已运行；观测子集别名及互补编码保留原公式，需专门别名比较。"
+        },
+        {
+          "index": 2,
+          "latex": "h\\sim_s h'\n\\iff\n\\mathbf x_h|_{\\mathcal I_s}\n=\n\\mathbf x_{h'}|_{\\mathcal I_s}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "全队列完全相同携带列归并已运行；观测子集别名及互补编码保留原公式，需专门别名比较。"
+        },
+        {
+          "index": 3,
+          "latex": "\\mathbf x_{h'}=\\mathbf1-\\mathbf x_h.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "全队列完全相同携带列归并已运行；观测子集别名及互补编码保留原公式，需专门别名比较。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M02",
+      "originalId": "",
+      "title": "群体结构与亲缘关系校正的混合线性模型",
+      "question": "控制水稻群体结构与亲缘之后，Hap 与指定菌株下的病级变化有多大关联？",
+      "equations": [],
+      "symbols": "y_s：病级；C：固定协变量；x_h：携带列；β：调整关联效应；K：亲缘矩阵；u：随机背景；B=−β。",
+      "interpretation": "估计指定菌株下的效应及其标准误，同时控制群体结构和亲缘关系。GEMMA 的输出随后进入贝叶斯收缩流程。",
+      "role": "current",
+      "roleLabel": "当前主线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "01"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "old1",
+          "text": "Zhou, X. & Stephens, M. Genome-wide efficient mixed-model analysis for association studies. Nature Genetics 44, 821–824 (2012).",
+          "url": "https://doi.org/10.1038/ng.2310",
+          "methods": [
+            "2"
+          ]
+        }
+      ],
+      "status": "current_implemented",
+      "statusLabel": "当前可计算",
+      "runtimeModules": [
+        "association"
+      ],
+      "inputsRequired": [
+        "phenotype",
+        "haplotype",
+        "optional:covariates",
+        "optional:kinship"
+      ],
+      "executionScope": "新矩阵运行协变量OLS或零模型固定方差比REML-GLS；不是重跑原GEMMA可执行程序。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathbf y_s\n=\n\\mathbf C_s\\boldsymbol\\gamma_s\n+\n\\mathbf x_h\\beta_{hs}\n+\n\\mathbf u_s\n+\n\\boldsymbol\\varepsilon_s,",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association"
+          ],
+          "scope": "新矩阵运行协变量OLS或零模型固定方差比REML-GLS；不是重跑原GEMMA可执行程序。"
+        },
+        {
+          "index": 2,
+          "latex": "\\mathbf u_s\\sim N(\\mathbf0,\\sigma_{g,s}^{2}\\mathbf K_s),\n\\qquad\n\\boldsymbol\\varepsilon_s\\sim N(\\mathbf0,\\sigma_{e,s}^{2}\\mathbf I),\n\\qquad\nB_{hs}=-\\beta_{hs}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association"
+          ],
+          "scope": "新矩阵运行协变量OLS或零模型固定方差比REML-GLS；不是重跑原GEMMA可执行程序。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M03",
+      "originalId": "",
+      "title": "可估计性、设计信息与条件信息",
+      "question": "材料设计里是否存在足够信息，可以分开估计重叠或共同携带的 Hap？",
+      "equations": [],
+      "symbols": "V：协方差；P：扣除协变量后的加权投影；I_h：设计信息；J：联合信息；η：信息保留比例。",
+      "interpretation": "区分“有边际关联信息”和“能够在共同携带背景中独立估计”。这些量用于解释共线、嵌套和共享状态造成的信息限制。固定协方差敏感性可比较 \\(\\mathbf V_\\lambda=\\mathbf I+\\lambda\\mathbf K\\)，其中 \\(\\lambda\\in\\{0,0.1,1,10\\}\\) 是比较情景。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "06"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "GolubReinsch1970",
+          "text": "Golub, G. H. & Reinsch, C. Singular value decomposition and least squares solutions. Numerische Mathematik 14, 403–420 (1970).",
+          "url": "https://doi.org/10.1007/BF02163027",
+          "methods": [
+            "3",
+            "15",
+            "18",
+            "A7"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [
+        "association"
+      ],
+      "inputsRequired": [
+        "joint_design",
+        "joint_covariance"
+      ],
+      "executionScope": "边际可估性已检查；完整联合条件信息及对比需要指定联合设计。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathbf P\n=\n\\mathbf V^{-1}\n-\n\\mathbf V^{-1}\\mathbf C\n(\\mathbf C^\\top\\mathbf V^{-1}\\mathbf C)^{-1}\n\\mathbf C^\\top\\mathbf V^{-1}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "边际可估性已检查；完整联合条件信息及对比需要指定联合设计。"
+        },
+        {
+          "index": 2,
+          "latex": "I_h=\\mathbf x_h^\\top\\mathbf P\\mathbf x_h.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "边际可估性已检查；完整联合条件信息及对比需要指定联合设计。"
+        },
+        {
+          "index": 3,
+          "latex": "\\eta_h^{PC}\n=\n\\frac{I_h^{PC}}{I_h^{\\mathrm{intercept}}}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "边际可估性已检查；完整联合条件信息及对比需要指定联合设计。"
+        },
+        {
+          "index": 4,
+          "latex": "\\mathbf J=\\mathbf X^\\top\\mathbf P\\mathbf X.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "边际可估性已检查；完整联合条件信息及对比需要指定联合设计。"
+        },
+        {
+          "index": 5,
+          "latex": "I_{a\\mid b}\n=\nJ_{aa}\n-\n\\mathbf J_{ab}\\mathbf J_{bb}^{-1}\\mathbf J_{ba},\n\\qquad\n\\eta_{a\\mid b}\n=\n\\frac{I_{a\\mid b}}{J_{aa}}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "边际可估性已检查；完整联合条件信息及对比需要指定联合设计。"
+        },
+        {
+          "index": 6,
+          "latex": "\\mathbf c^\\top\\mathbf v=0\n\\qquad\n\\forall\\,\\mathbf v\\in\\ker(\\mathbf X_{\\mathrm{design}}).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "边际可估性已检查；完整联合条件信息及对比需要指定联合设计。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M04",
+      "originalId": "",
+      "title": "材料信息集中度",
+      "question": "估计效应的信息是否集中在极少数材料身上？",
+      "equations": [],
+      "symbols": "r_h：协变量残差化携带列；ℓ_ih：单材料平方残差份额；Lmax：最大信息集中份额。",
+      "interpretation": "描述可用于估计效应的设计信息是否集中在少数材料上。它衡量支持结构，与效应强度、携带数和删除影响分别解释。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "保留方法公式与文献；尚无对应的新数据计算入口。",
+      "topicIds": [
+        "06"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "historical_archive",
+      "statusLabel": "方法参考，尚未接入",
+      "runtimeModules": [
+        "carriers"
+      ],
+      "inputsRequired": [
+        "residualized_haplotype_design"
+      ],
+      "executionScope": "当前提供材料支持记录；原残差平方信息集中度仍保留为支线。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathbf r_h\n=\n(\\mathbf I-\\mathbf Q_C\\mathbf Q_C^\\top)\\mathbf x_h,",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前提供材料支持记录；原残差平方信息集中度仍保留为支线。"
+        },
+        {
+          "index": 2,
+          "latex": "\\ell_{ih}\n=\n\\frac{r_{ih}^{2}}{\\sum_jr_{jh}^{2}},\n\\qquad\nL_h^{\\max}=\\max_i\\ell_{ih}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前提供材料支持记录；原残差平方信息集中度仍保留为支线。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M05",
+      "originalId": "",
+      "title": "mash 多菌株经验贝叶斯收缩",
+      "question": "怎样利用不同菌株间的共享响应，收缩噪声较大的上游效应？",
+      "equations": [],
+      "symbols": "SE：上游标准误；α：原模型尺度参数；R_m：误差相关；U_km：先验协方差；π_km：拟合混合权重。",
+      "interpretation": "结合效应精度和跨菌株共享结构进行自适应收缩。SIMPLE 与 EM 对应误差相关结构估计设置；混合权重属于贝叶斯模型内部参数。",
+      "role": "current",
+      "roleLabel": "当前主线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "01"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "old2",
+          "text": "Urbut, S. M., Wang, G., Carbonetto, P. & Stephens, M. Flexible statistical methods for estimating and testing effects in genomic studies with multiple conditions. Nature Genetics 51, 187–195 (2019).",
+          "url": "https://doi.org/10.1038/s41588-018-0268-8",
+          "methods": [
+            "5"
+          ]
+        },
+        {
+          "id": "old16",
+          "text": "mashr developers. Introduction to mashr. 软件方法与实现文档.",
+          "url": "https://stephenslab.github.io/mashr/articles/intro_mash.html",
+          "methods": [
+            "5"
+          ]
+        }
+      ],
+      "status": "current_implemented",
+      "statusLabel": "当前可计算",
+      "runtimeModules": [
+        "association"
+      ],
+      "inputsRequired": [
+        "phenotype",
+        "haplotype",
+        "at_least_two_traits",
+        "native_mashr"
+      ],
+      "executionScope": "原生多变量mashr估计SIMPLE/EM及数据驱动先验；所有原公式保留。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\widehat\\beta_{hs}^{*}\n=\n\\frac{\\widehat\\beta_{hs}}{SE_{hs}^{\\alpha}},\n\\qquad\nSE_{hs}^{*}=SE_{hs}^{1-\\alpha}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association"
+          ],
+          "scope": "原生多变量mashr估计SIMPLE/EM及数据驱动先验；所有原公式保留。"
+        },
+        {
+          "index": 2,
+          "latex": "\\widehat{\\boldsymbol\\beta}_h^{*}\n\\mid\\boldsymbol\\beta_h^{*},m\n\\sim\nN\\!\\left(\n\\boldsymbol\\beta_h^{*},\n\\mathbf D_h^{*}\\mathbf R_m\\mathbf D_h^{*}\n\\right),",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association"
+          ],
+          "scope": "原生多变量mashr估计SIMPLE/EM及数据驱动先验；所有原公式保留。"
+        },
+        {
+          "index": 3,
+          "latex": "g_m(\\boldsymbol\\beta^{*})\n=\n\\sum_k\\pi_{km}\nN(\\boldsymbol\\beta^{*};\\mathbf0,\\mathbf U_{km}).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association"
+          ],
+          "scope": "原生多变量mashr估计SIMPLE/EM及数据驱动先验；所有原公式保留。"
+        },
+        {
+          "index": 4,
+          "latex": "p_m(\\boldsymbol\\beta_h^{*}\\mid\\mathcal D)\n\\propto\np_m(\\widehat{\\boldsymbol\\beta}_h^{*}\\mid\\boldsymbol\\beta_h^{*})\ng_m(\\boldsymbol\\beta_h^{*})",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association"
+          ],
+          "scope": "原生多变量mashr估计SIMPLE/EM及数据驱动先验；所有原公式保留。"
+        },
+        {
+          "index": 5,
+          "latex": "\\beta_{hs}=SE_{hs}^{\\alpha}\\beta_{hs}^{*},\n\\qquad B_{hs}=-\\beta_{hs}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association"
+          ],
+          "scope": "原生多变量mashr估计SIMPLE/EM及数据驱动先验；所有原公式保留。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M06",
+      "originalId": "",
+      "title": "后验效应、方向支持与零效应质量",
+      "question": "调整后的抗病效应有多大，其方向与不确定性如何？",
+      "equations": [],
+      "symbols": "μ：后验均值；σpost：后验标准差；P^R：B>0 概率；r^R：B≤0 概率；lfsr：错误符号率；lfdr：零点质量。",
+      "interpretation": "分别表达效应大小、估计不确定性、抗性方向支持和零效应质量。零点质量保留在方向风险中，因此固定抗性方向概率需要由对应符号概率读取。",
+      "role": "current",
+      "roleLabel": "当前主线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "01"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "old3",
+          "text": "Stephens, M. False discovery rates: a new deal. Biostatistics 18, 275–294 (2017).",
+          "url": "https://doi.org/10.1093/biostatistics/kxw041",
+          "methods": [
+            "6",
+            "12"
+          ]
+        },
+        {
+          "id": "LfsrOfficial",
+          "text": "ashr authors. compute_lfsr: Function to compute the local false sign rate. Official R package documentation (accessed 13 October 2026).",
+          "url": "https://search.r-project.org/CRAN/refmans/ashr/html/compute_lfsr.html",
+          "methods": [
+            "6"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "current_implemented",
+      "statusLabel": "当前可计算",
+      "runtimeModules": [
+        "association",
+        "tradeoff"
+      ],
+      "inputsRequired": [
+        "fitted_posterior_components"
+      ],
+      "executionScope": "分别恢复两设置的完整边际后验；有利方向按每表型定义。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mu_{hs,m}=E_m(B_{hs}\\mid\\mathcal D),\n\\qquad\n\\sigma_{hs,m}^{\\mathrm{post}}\n=\n\\sqrt{\\operatorname{Var}_m(B_{hs}\\mid\\mathcal D)}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association",
+            "tradeoff"
+          ],
+          "scope": "分别恢复两设置的完整边际后验；有利方向按每表型定义。"
+        },
+        {
+          "index": 2,
+          "latex": "P_{hs,m}^{R}\n=\n\\Pr_m(B_{hs}>0\\mid\\mathcal D),\n\\qquad\nr_{hs,m}^{R}\n=\n\\Pr_m(B_{hs}\\le0\\mid\\mathcal D).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association",
+            "tradeoff"
+          ],
+          "scope": "分别恢复两设置的完整边际后验；有利方向按每表型定义。"
+        },
+        {
+          "index": 3,
+          "latex": "\\operatorname{lfsr}_{hs,m}\n=\n\\min\\!\\left\\{\n\\Pr_m(B_{hs}\\le0\\mid\\mathcal D),\n\\Pr_m(B_{hs}\\ge0\\mid\\mathcal D)\n\\right\\},",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association",
+            "tradeoff"
+          ],
+          "scope": "分别恢复两设置的完整边际后验；有利方向按每表型定义。"
+        },
+        {
+          "index": 4,
+          "latex": "\\operatorname{lfdr}_{hs,m}\n=\n\\Pr_m(B_{hs}=0\\mid\\mathcal D).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association",
+            "tradeoff"
+          ],
+          "scope": "分别恢复两设置的完整边际后验；有利方向按每表型定义。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M07",
+      "originalId": "",
+      "title": "后验效应优先排序与名单方向风险",
+      "question": "在可比候选中，哪些后验效应较强；逐步扩展名单会带来多少方向风险？",
+      "equations": [],
+      "symbols": "j：Hap/Pattern–菌株关系；E：两设置均值的较小值；C：相同菌株、目标、尺度与身份层的比较家族。",
+      "interpretation": "以较保守的后验平均效应确定当前主序，同时展示设置敏感性和名单方向风险。名次采用 \\(1,1,3\\) 的竞争并列规则；风险曲线完整纳入同分候选。",
+      "role": "current",
+      "roleLabel": "当前主线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "01"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "MullerParmigianiRice2007",
+          "text": "Müller, P., Parmigiani, G. & Rice, K. FDR and Bayesian multiple comparisons rules. In Bayesian Statistics 8, 349–370 (Oxford University Press, 2007).",
+          "url": "https://doi.org/10.1093/oso/9780199214655.003.0014",
+          "methods": [
+            "7"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "current_implemented",
+      "statusLabel": "当前可计算",
+      "runtimeModules": [
+        "association",
+        "list_risk"
+      ],
+      "inputsRequired": [
+        "fitted_posterior_components"
+      ],
+      "executionScope": "效应主序及两设置包络已实现；探索模块补充含完整并列组的名单风险曲线。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "E_j\n=\n\\min\\{\\mu_{j,\\mathrm{SIMPLE}},\\mu_{j,\\mathrm{EM}}\\},",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association",
+            "list_risk"
+          ],
+          "scope": "效应主序及两设置包络已实现；探索模块补充含完整并列组的名单风险曲线。"
+        },
+        {
+          "index": 2,
+          "latex": "D_j^{\\mathrm{setting}}\n=\n|\\mu_{j,\\mathrm{SIMPLE}}-\\mu_{j,\\mathrm{EM}}|.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association",
+            "list_risk"
+          ],
+          "scope": "效应主序及两设置包络已实现；探索模块补充含完整并列组的名单风险曲线。"
+        },
+        {
+          "index": 3,
+          "latex": "\\operatorname{Rank}_j\n=\n1+\\sum_{\\substack{k\\in\\mathcal C\\\\k\\ne j}}\n\\mathbf1(E_k>E_j).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association",
+            "list_risk"
+          ],
+          "scope": "效应主序及两设置包络已实现；探索模块补充含完整并列组的名单风险曲线。"
+        },
+        {
+          "index": 4,
+          "latex": "\\mathcal L(t)=\\{j\\in\\mathcal C:E_j\\ge t\\},",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association",
+            "list_risk"
+          ],
+          "scope": "效应主序及两设置包络已实现；探索模块补充含完整并列组的名单风险曲线。"
+        },
+        {
+          "index": 5,
+          "latex": "\\overline r(t)\n=\n\\frac{\n\\sum_{j\\in\\mathcal L(t)}\\max_m r_{j,m}^{R}\n}{\n|\\mathcal L(t)|\n}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association",
+            "list_risk"
+          ],
+          "scope": "效应主序及两设置包络已实现；探索模块补充含完整并列组的名单风险曲线。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M08",
+      "originalId": "",
+      "title": "材料与亚群删除稳定性",
+      "question": "移除一个材料或一个水稻亚群后，上游关联效应改变多少？",
+      "equations": [],
+      "symbols": "(−i)：删去一个材料后；Vdel：原 LMM 最大系数变化；SEfull：完整数据标准误；SR：可估删除中的正向比例。",
+      "interpretation": "评价候选对单个材料或整亚群移除的敏感程度。材料删除的计划分母取该菌株的有效材料数；亚群删除沿用对应运行的标签集合。保守保留幅度与由删除估计极值计算的实际最小幅度分别报告。",
+      "role": "current",
+      "roleLabel": "当前主线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "08"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "current_implemented",
+      "statusLabel": "当前可计算",
+      "runtimeModules": [
+        "stability"
+      ],
+      "inputsRequired": [
+        "phenotype",
+        "haplotype"
+      ],
+      "executionScope": "当前运行逐材料删除及方向/可估记录；亚群删除和实际最弱删除效应需对应扩展输出。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "V_j^{\\mathrm{del}}\n=\n\\max_i|\\widehat B_j^{(-i)}-\\widehat B_j|,\n\\qquad\nV_j^{\\mathrm{std}}\n=\n\\frac{V_j^{\\mathrm{del}}}{SE_j^{\\mathrm{full}}}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "stability"
+          ],
+          "scope": "当前运行逐材料删除及方向/可估记录；亚群删除和实际最弱删除效应需对应扩展输出。"
+        },
+        {
+          "index": 2,
+          "latex": "T_j^{\\mathrm{actual}}\n=\n\\min_i\\widehat B_j^{(-i)},",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前运行逐材料删除及方向/可估记录；亚群删除和实际最弱删除效应需对应扩展输出。"
+        },
+        {
+          "index": 3,
+          "latex": "\\boxed{\nT_j^{\\mathrm{conservative}}\n=\n\\widehat B_j-V_j^{\\mathrm{del}}\n\\le T_j^{\\mathrm{actual}}\n}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前运行逐材料删除及方向/可估记录；亚群删除和实际最弱删除效应需对应扩展输出。"
+        },
+        {
+          "index": 4,
+          "latex": "N_{\\mathrm{attempted}}\n=\nN_{\\mathrm{estimable}}\n=\nN_{\\mathrm{planned}}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "stability"
+          ],
+          "scope": "当前运行逐材料删除及方向/可估记录；亚群删除和实际最弱删除效应需对应扩展输出。"
+        },
+        {
+          "index": 5,
+          "latex": "S_j^{R}\n=\n\\frac{\\sum_{i\\in\\mathcal I_j^{\\mathrm{est}}}\n\\mathbf1(\\widehat B_j^{(-i)}>0)}\n{|\\mathcal I_j^{\\mathrm{est}}|}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前运行逐材料删除及方向/可估记录；亚群删除和实际最弱删除效应需对应扩展输出。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M09",
+      "originalId": "",
+      "title": "亚群删除后的组成变化与协方差更新分解",
+      "question": "亚群留出引起的系数变化，来自样本组成还是协方差权重更新？",
+      "equations": [],
+      "symbols": "b00：原材料原参数；b10：删材料固定参数；b01：原材料更新参数；b11：删材料且更新参数。",
+      "interpretation": "区分删除亚群造成的样本组成变化与协方差权重更新，解释效应变化来自哪个计算环节。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "08"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "full_and_leave_group_covariance_fits",
+        "groups"
+      ],
+      "executionScope": "需要四种材料组成×协方差更新拟合，拆分删除变化来源。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "b_{11}-b_{00}\n=\n(b_{10}-b_{00})\n+\n(b_{11}-b_{10}),",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要四种材料组成×协方差更新拟合，拆分删除变化来源。"
+        },
+        {
+          "index": 2,
+          "latex": "b_{11}-b_{00}\n=\n(b_{01}-b_{00})\n+\n(b_{11}-b_{01}).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要四种材料组成×协方差更新拟合，拆分删除变化来源。"
+        },
+        {
+          "index": 3,
+          "latex": "\\Delta_{\\mathrm{composition}\\times\\mathrm{weight}}\n=\nb_{11}-b_{10}-b_{01}+b_{00}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要四种材料组成×协方差更新拟合，拆分删除变化来源。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M10",
+      "originalId": "",
+      "title": "联合效应、直接差异与四状态对比",
+      "question": "两种 Hap 状态、菌株或背景之间是否存在直接可估计的响应差异？",
+      "equations": [],
+      "symbols": "c：预定义线性对比；Δ：调整后的直接差；Cov：完整系数协方差；μab：共同携带四状态均值。",
+      "interpretation": "评价同 OG 成员、不同菌株或不同背景之间的直接响应差异。原始四状态均值对比与调整后的 GLS 对比分别标注，沿用各自的估计目标。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "05"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "joint_design",
+        "joint_covariance",
+        "planned_contrasts"
+      ],
+      "executionScope": "需要预定义联合对比、完整协方差与足够共同携带状态。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathbf y\n=\n\\mathbf C\\boldsymbol\\gamma\n+\n\\mathbf X\\boldsymbol\\beta\n+\n\\mathbf u+\\boldsymbol\\varepsilon.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要预定义联合对比、完整协方差与足够共同携带状态。"
+        },
+        {
+          "index": 2,
+          "latex": "\\widehat\\Delta=\\mathbf c^\\top\\widehat{\\boldsymbol\\beta},\n\\qquad\nSE(\\widehat\\Delta)\n=\n\\sqrt{\n\\mathbf c^\\top\n\\widehat{\\operatorname{Cov}}(\\widehat{\\boldsymbol\\beta})\n\\mathbf c\n}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要预定义联合对比、完整协方差与足够共同携带状态。"
+        },
+        {
+          "index": 3,
+          "latex": "\\Delta=B_a-B_b,\n\\qquad\n\\operatorname{Var}(\\Delta)\n=\n\\operatorname{Var}(B_a)+\\operatorname{Var}(B_b)\n-2\\operatorname{Cov}(B_a,B_b).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要预定义联合对比、完整协方差与足够共同携带状态。"
+        },
+        {
+          "index": 4,
+          "latex": "DID=\\mu_{11}-\\mu_{10}-\\mu_{01}+\\mu_{00}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要预定义联合对比、完整协方差与足够共同携带状态。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M11",
+      "originalId": "",
+      "title": "联合贝叶斯回归：BRR 与 BayesC",
+      "question": "共同放入多个 Hap 后，连续收缩或稀疏入模怎样描述联合效应与预测？",
+      "equations": [],
+      "symbols": "Z：联合携带矩阵；τ²：先验方差；z_h：入模指示；q：入模先验概率；PIP：模型条件后验入模概率。",
+      "interpretation": "在多个携带模式共同进入模型时，比较连续收缩与稀疏入模假设下的联合效应和预测。PIP 的解释限定于对应联合模型、先验及已核对的有效系数抽样。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "保留方法公式与文献；尚无对应的新数据计算入口。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "old4",
+          "text": "Habier, D., Fernando, R. L., Kizilkaya, K. & Garrick, D. J. Extension of the bayesian alphabet for genomic selection. BMC Bioinformatics 12, 186 (2011).",
+          "url": "https://doi.org/10.1186/1471-2105-12-186",
+          "methods": [
+            "11"
+          ]
+        },
+        {
+          "id": "LindleySmith1972",
+          "text": "Lindley, D. V. & Smith, A. F. M. Bayes estimates for the linear model. Journal of the Royal Statistical Society Series B 34, 1–18 (1972).",
+          "url": "https://doi.org/10.1111/j.2517-6161.1972.tb00885.x",
+          "methods": [
+            "11",
+            "13"
+          ],
+          "note": ""
+        },
+        {
+          "id": "PerezCampos2014",
+          "text": "Pérez, P. & de los Campos, G. Genome-wide regression and prediction with the BGLR statistical package. Genetics 198, 483–495 (2014).",
+          "url": "https://doi.org/10.1534/genetics.114.164442",
+          "methods": [
+            "11"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "historical_archive",
+      "statusLabel": "方法参考，尚未接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "joint_haplotype_matrix",
+        "joint_regression_fit"
+      ],
+      "executionScope": "BRR/BayesC 模型公式参考；通用联合拟合入口尚未接入。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathbf y\n=\n\\mathbf C\\boldsymbol\\gamma\n+\n\\mathbf Z\\boldsymbol\\beta\n+\n\\mathbf u+\\boldsymbol\\varepsilon.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "BRR/BayesC 模型公式参考；通用联合拟合入口尚未接入。"
+        },
+        {
+          "index": 2,
+          "latex": "\\beta_h\\mid\\tau^2\\sim N(0,\\tau^2).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "BRR/BayesC 模型公式参考；通用联合拟合入口尚未接入。"
+        },
+        {
+          "index": 3,
+          "latex": "\\beta_h=z_ha_h,\n\\qquad\nz_h\\sim\\operatorname{Bernoulli}(q),\n\\qquad\na_h\\mid\\tau^2\\sim N(0,\\tau^2).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "BRR/BayesC 模型公式参考；通用联合拟合入口尚未接入。"
+        },
+        {
+          "index": 4,
+          "latex": "\\widehat E(\\beta_h\\mid\\mathcal D)\n=\n\\frac1T\\sum_{t=1}^{T}z_h^{(t)}a_h^{(t)},",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "BRR/BayesC 模型公式参考；通用联合拟合入口尚未接入。"
+        },
+        {
+          "index": 5,
+          "latex": "\\widehat{\\mathrm{PIP}}_h\n=\n\\frac1T\\sum_{t=1}^{T}\\mathbf1(z_h^{(t)}=1).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "BRR/BayesC 模型公式参考；通用联合拟合入口尚未接入。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M12",
+      "originalId": "",
+      "title": "单菌株 ASH 收缩支线",
+      "question": "只使用单菌株信息时，似然与先验选择对收缩结果有什么影响？",
+      "equations": [],
+      "symbols": "ν：已保存 t 似然自由度；π0：零点先验质量；πk：混合先验权重；ak、bk：均匀分量边界。",
+      "interpretation": "比较不同似然与先验下的单条件自适应收缩，分别保留设置和效应尺度。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "保留方法公式与文献；尚无对应的新数据计算入口。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "old3",
+          "text": "Stephens, M. False discovery rates: a new deal. Biostatistics 18, 275–294 (2017).",
+          "url": "https://doi.org/10.1093/biostatistics/kxw041",
+          "methods": [
+            "6",
+            "12"
+          ]
+        },
+        {
+          "id": "AshOfficial",
+          "text": "ashr authors. Adaptive Shrinkage: ash and ash.workhorse. Official R package documentation (accessed 13 October 2026).",
+          "url": "https://search.r-project.org/CRAN/refmans/ashr/html/ash.html",
+          "methods": [
+            "12"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "historical_archive",
+      "statusLabel": "方法参考，尚未接入",
+      "runtimeModules": [
+        "association"
+      ],
+      "inputsRequired": [
+        "saved_ash_fit",
+        "likelihood_df"
+      ],
+      "executionScope": "原t似然/均匀混合ASH完整保留；当前单性状正态混合支路采用不同似然与先验。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\frac{\\widehat\\beta_h-\\beta_h}{SE_h}\\sim t_\\nu,\n\\qquad\n\\nu=N-7.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "原t似然/均匀混合ASH完整保留；当前单性状正态混合支路采用不同似然与先验。"
+        },
+        {
+          "index": 2,
+          "latex": "g(\\beta)\n=\n\\pi_0\\delta_0(\\beta)\n+\n\\sum_k\\pi_k\n\\operatorname{Unif}(\\beta;a_k,b_k).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "原t似然/均匀混合ASH完整保留；当前单性状正态混合支路采用不同似然与先验。"
+        },
+        {
+          "index": 3,
+          "latex": "p(\\beta_h\\mid\\widehat\\beta_h,SE_h)\n\\propto\np(\\widehat\\beta_h\\mid\\beta_h,SE_h)g(\\beta_h).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "原t似然/均匀混合ASH完整保留；当前单性状正态混合支路采用不同似然与先验。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M13",
+      "originalId": "",
+      "title": "相关经验贝叶斯收缩：联合单倍型模型",
+      "question": "在 11 个共同分析的 Hap 中，如何沿相关不确定性方向收缩联合系数？",
+      "equations": [],
+      "symbols": "S：联合估计完整协方差；t：经验先验方差；dk：协方差特征值；m、W：工作后验均值与协方差。",
+      "interpretation": "沿相关不确定性的特征方向进行不同程度的收缩，比较原联合效应与删除后效应的变化。该方法保留为所选 11 Hap 的敏感性支线。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "06"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "LindleySmith1972",
+          "text": "Lindley, D. V. & Smith, A. F. M. Bayes estimates for the linear model. Journal of the Royal Statistical Society Series B 34, 1–18 (1972).",
+          "url": "https://doi.org/10.1111/j.2517-6161.1972.tb00885.x",
+          "methods": [
+            "11",
+            "13"
+          ],
+          "note": ""
+        },
+        {
+          "id": "Morris1983",
+          "text": "Morris, C. N. Parametric empirical Bayes inference: Theory and applications. Journal of the American Statistical Association 78, 47–55 (1983).",
+          "url": "https://doi.org/10.1080/01621459.1983.10477920",
+          "methods": [
+            "13"
+          ],
+          "note": "参数经验贝叶斯与从数据估计先验超参数的基础；项目 t 的迹校正矩估计是本项目具体构造，不应写成照搬该论文的完整算法。作者、标题、卷页、DOI 已经出版社 Crossref 元数据核实；出版社页面有访问限制。"
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "joint_coefficients",
+        "joint_covariance"
+      ],
+      "executionScope": "需要联合Hap系数及完整估计协方差；边际SE不足以确定此后验。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\widehat{\\mathbf b}\\mid\\mathbf b\n\\sim N_p(\\mathbf b,\\mathbf S),\n\\qquad\n\\mathbf b\\sim N_p(\\mathbf0,t\\mathbf I).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要联合Hap系数及完整估计协方差；边际SE不足以确定此后验。"
+        },
+        {
+          "index": 2,
+          "latex": "\\widehat t\n=\n\\max\\left\\{\n0,\\frac{\\widehat{\\mathbf b}^{\\top}\\widehat{\\mathbf b}\n-\\operatorname{tr}(\\mathbf S)}p\n\\right\\}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要联合Hap系数及完整估计协方差；边际SE不足以确定此后验。"
+        },
+        {
+          "index": 3,
+          "latex": "\\mathbf m\n=\n\\mathbf Q\n\\operatorname{diag}\n\\left(\\frac{\\widehat t}{\\widehat t+d_k}\\right)\n\\mathbf Q^\\top\\widehat{\\mathbf b},",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要联合Hap系数及完整估计协方差；边际SE不足以确定此后验。"
+        },
+        {
+          "index": 4,
+          "latex": "\\mathbf W\n=\n\\mathbf Q\n\\operatorname{diag}\n\\left(\\frac{\\widehat t\\,d_k}{\\widehat t+d_k}\\right)\n\\mathbf Q^\\top.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要联合Hap系数及完整估计协方差；边际SE不足以确定此后验。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M14",
+      "originalId": "",
+      "title": "整体遗传架构的多核 REML",
+      "question": "全部携带模式构成的核，在亲缘背景之外还能提供多少整体协方差信息？",
+      "equations": [],
+      "symbols": "Kkin、Kpattern：两类核；σ²：方差分量；P：REML 投影；Aa：协方差对参数的导数。",
+      "interpretation": "评价全部携带模式构成的核是否在亲缘背景之外提供额外协方差信息，并检查不同方差成分能否区分。RR、STD 沿用原核构造和缩放；零方差边界包含在参数空间内。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "PattersonThompson1971",
+          "text": "Patterson, H. D. & Thompson, R. Recovery of inter-block information when block sizes are unequal. Biometrika 58, 545–554 (1971).",
+          "url": "https://doi.org/10.1093/biomet/58.3.545",
+          "methods": [
+            "14"
+          ],
+          "note": "REML 的原始基础文献。支持限制似然的方差分量估计；项目多核组合与核缩放仍属于具体实现。DOI、作者、卷页经出版社存入 Crossref 的元数据核实；出版社主入口 https://academic.oup.com/biomet/article-lookup/doi/10.1093/biomet/58.3.545 。"
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "kinship",
+        "pattern_kernel",
+        "multi_kernel_fit"
+      ],
+      "executionScope": "需要亲缘核、模式核及多核REML拟合。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathbf V\n=\n\\sigma_K^2\\mathbf K_{\\mathrm{kin}}\n+\n\\sigma_P^2\\mathbf K_{\\mathrm{pattern}}\n+\n\\sigma_e^2\\mathbf I.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要亲缘核、模式核及多核REML拟合。"
+        },
+        {
+          "index": 2,
+          "latex": "\\ell_R\n=\n-\\frac12\n\\left[\n\\log|\\mathbf V|\n+\n\\log|\\mathbf C^\\top\\mathbf V^{-1}\\mathbf C|\n+\n\\mathbf y^\\top\\mathbf P\\mathbf y\n+\n(n-p_C)\\log(2\\pi)\n\\right].",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要亲缘核、模式核及多核REML拟合。"
+        },
+        {
+          "index": 3,
+          "latex": "\\mathcal I_{ab}\n=\n\\frac12\\operatorname{tr}\n(\\mathbf P\\mathbf A_a\\mathbf P\\mathbf A_b),\n\\qquad\n\\mathbf A_a=\\frac{\\partial\\mathbf V}{\\partial\\eta_a}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要亲缘核、模式核及多核REML拟合。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M15",
+      "originalId": "",
+      "title": "FA 低维协方差与正交参考空间",
+      "question": "跨菌株响应能否由一个较低维、可对齐的共同空间表达？",
+      "equations": [],
+      "symbols": "Λq：载荷；Ψ：特异方差；q：维数；κ：参数数；H：中心化；UFA：保存的正交参考基。",
+      "interpretation": "建立共享响应空间，使用正交基表达低维响应，并在相同参考空间中开展后续比较。原分析的子空间重叠和轴匹配指标继续保留其保存定义。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "09"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "GolubReinsch1970",
+          "text": "Golub, G. H. & Reinsch, C. Singular value decomposition and least squares solutions. Numerische Mathematik 14, 403–420 (1970).",
+          "url": "https://doi.org/10.1007/BF02163027",
+          "methods": [
+            "3",
+            "15",
+            "18",
+            "A7"
+          ],
+          "note": ""
+        },
+        {
+          "id": "SmithCullisThompson2001",
+          "text": "Smith, A., Cullis, B. & Thompson, R. Analyzing variety by environment data using multiplicative mixed models and adjustments for spatial field trend. Biometrics 57, 1138–1147 (2001).",
+          "url": "https://doi.org/10.1111/j.0006-341X.2001.01138.x",
+          "methods": [
+            "15"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [
+        "response"
+      ],
+      "inputsRequired": [
+        "FA_loadings",
+        "FA_uniqueness",
+        "reference_basis"
+      ],
+      "executionScope": "当前SVD是描述性响应空间；重现原FA需载荷、特异方差和参考轴。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\boldsymbol\\Sigma_P\n=\n\\boldsymbol\\Lambda_q\\boldsymbol\\Lambda_q^\\top\n+\n\\boldsymbol\\Psi,",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前SVD是描述性响应空间；重现原FA需载荷、特异方差和参考轴。"
+        },
+        {
+          "index": 2,
+          "latex": "BIC=-2\\ell+\\kappa\\log n_{\\mathrm{fit}}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前SVD是描述性响应空间；重现原FA需载荷、特异方差和参考轴。"
+        },
+        {
+          "index": 3,
+          "latex": "\\mathbf H\\boldsymbol\\Lambda_q\n=\n\\mathbf U\\mathbf D\\mathbf V^\\top,\n\\qquad\n\\mathbf Z=\\mathbf Y\\mathbf U_{\\mathrm{FA}}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前SVD是描述性响应空间；重现原FA需载荷、特异方差和参考轴。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M16",
+      "originalId": "",
+      "title": "FA 连续响应指纹与模式间差异",
+      "question": "不同 Hap 的响应谱形状、位置和能量分布有何相似与分化？",
+      "equations": [],
+      "symbols": "a_h：FA 坐标；Fh：参考子空间捕获比例；cos：余弦相似性；p_hk：轴能量比例；JSD：分布差异。",
+      "interpretation": "比较单倍型响应谱的位置、形状与能量组成，描述同一注释群中各携带模式的差异及其对设置的敏感性。对数底数和标准化沿用原分析。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "09"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "Lin1991",
+          "text": "Lin, J. Divergence measures based on the Shannon entropy. IEEE Transactions on Information Theory 37, 145–151 (1991).",
+          "url": "https://doi.org/10.1109/18.61115",
+          "methods": [
+            "16"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [
+        "response"
+      ],
+      "inputsRequired": [
+        "aligned_FA_scores",
+        "reference_basis"
+      ],
+      "executionScope": "保留原FA指纹与JSD；需要已对齐FA空间，不能以当前SVD得分冒充。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathbf a_h\n=\n\\mathbf U_{\\mathrm{FA}}^\\top\n\\mathbf H\\boldsymbol\\beta_h.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "保留原FA指纹与JSD；需要已对齐FA空间，不能以当前SVD得分冒充。"
+        },
+        {
+          "index": 2,
+          "latex": "F_h\n=\n\\frac{\\|\\mathbf a_h\\|^2}\n{\\|\\mathbf H\\boldsymbol\\beta_h\\|^2}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "保留原FA指纹与JSD；需要已对齐FA空间，不能以当前SVD得分冒充。"
+        },
+        {
+          "index": 3,
+          "latex": "\\operatorname{cos}_{hh'}\n=\n\\frac{\\mathbf a_h^\\top\\mathbf a_{h'}}\n{\\|\\mathbf a_h\\|\\,\\|\\mathbf a_{h'}\\|},\n\\qquad\nd_{hh'}=\\sqrt{2-2\\operatorname{cos}_{hh'}}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "保留原FA指纹与JSD；需要已对齐FA空间，不能以当前SVD得分冒充。"
+        },
+        {
+          "index": 4,
+          "latex": "p_{hk}=\\frac{a_{hk}^2}{\\sum_\\ell a_{h\\ell}^2},",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "保留原FA指纹与JSD；需要已对齐FA空间，不能以当前SVD得分冒充。"
+        },
+        {
+          "index": 5,
+          "latex": "JSD(\\mathbf p,\\mathbf q)\n=\n\\frac12 KL(\\mathbf p\\|\\mathbf m)\n+\n\\frac12 KL(\\mathbf q\\|\\mathbf m),\n\\qquad\n\\mathbf m=\\frac{\\mathbf p+\\mathbf q}{2}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "保留原FA指纹与JSD；需要已对齐FA空间，不能以当前SVD得分冒充。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M17",
+      "originalId": "",
+      "title": "加性背景分离、双中心化与亚群波动",
+      "question": "分离材料与菌株加性水平后，各水稻亚群还保留哪些平均信号与波动？",
+      "equations": [],
+      "symbols": "Ω：观测位置；μ、ai、bs：加性背景；e：残差；M：亚群均值矩阵；C：双中心化相对偏离；W²：单元内方差。",
+      "interpretation": "分离材料、菌株的加性水平与相对响应偏离，并区分亚群平均信号和组内波动。缺失观测加性拟合与等亚群双中心化保留为两个明确版本。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "07"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "GauchZobel1988",
+          "text": "Gauch, H. G. Jr. & Zobel, R. W. Predictive and postdictive success of statistical analyses of yield trials. Theoretical and Applied Genetics 76, 1–10 (1988).",
+          "url": "https://doi.org/10.1007/BF00288824",
+          "methods": [
+            "17",
+            "18"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "current_implemented",
+      "statusLabel": "当前可计算",
+      "runtimeModules": [
+        "subgroup",
+        "subgroup_signal"
+      ],
+      "inputsRequired": [
+        "phenotype",
+        "groups"
+      ],
+      "executionScope": "亚群均值、波动与双中心化可运行；材料×条件加性残差版本保留为原支线。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "(\\widehat\\mu,\\widehat{\\mathbf a},\\widehat{\\mathbf b})\n=\n\\arg\\min\n\\sum_{(i,s)\\in\\Omega}\n(y_{is}-\\mu-a_i-b_s)^2,",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "亚群均值、波动与双中心化可运行；材料×条件加性残差版本保留为原支线。"
+        },
+        {
+          "index": 2,
+          "latex": "e_{is}=y_{is}-\\widehat\\mu-\\widehat a_i-\\widehat b_s.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "亚群均值、波动与双中心化可运行；材料×条件加性残差版本保留为原支线。"
+        },
+        {
+          "index": 3,
+          "latex": "\\mathbf C\n=\n\\mathbf H_G\\mathbf M\\mathbf H_S,\n\\qquad\n\\mathbf A=\\mathbf M-\\mathbf C,",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "subgroup",
+            "subgroup_signal"
+          ],
+          "scope": "亚群均值、波动与双中心化可运行；材料×条件加性残差版本保留为原支线。"
+        },
+        {
+          "index": 4,
+          "latex": "C_{gs}\n=\nM_{gs}-\\bar M_{g\\cdot}-\\bar M_{\\cdot s}\n+\\bar M_{\\cdot\\cdot}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "subgroup",
+            "subgroup_signal"
+          ],
+          "scope": "亚群均值、波动与双中心化可运行；材料×条件加性残差版本保留为原支线。"
+        },
+        {
+          "index": 5,
+          "latex": "m=\\frac1n\\sum_i z_i,\n\\quad\nW^2=\\frac1n\\sum_i(z_i-m)^2,\n\\quad\nRMS^2=\\frac1n\\sum_i z_i^2=m^2+W^2.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "subgroup",
+            "subgroup_signal"
+          ],
+          "scope": "亚群均值、波动与双中心化可运行；材料×条件加性残差版本保留为原支线。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M18",
+      "originalId": "",
+      "title": "交互谱分解、收缩与留材料评价",
+      "question": "截断或收缩交互谱能否改善留出材料的预测？",
+      "equations": [],
+      "symbols": "dk：奇异值；r：截断阶数；α：软阈值相对参数；t：整体收缩参数；λ：待比较设置；ℓi：留出损失。",
+      "interpretation": "比较截断、软阈值和整体收缩对响应结构与留出预测的影响；参数按声明的路径评价。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "07"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "GolubReinsch1970",
+          "text": "Golub, G. H. & Reinsch, C. Singular value decomposition and least squares solutions. Numerische Mathematik 14, 403–420 (1970).",
+          "url": "https://doi.org/10.1007/BF02163027",
+          "methods": [
+            "3",
+            "15",
+            "18",
+            "A7"
+          ],
+          "note": ""
+        },
+        {
+          "id": "GauchZobel1988",
+          "text": "Gauch, H. G. Jr. & Zobel, R. W. Predictive and postdictive success of statistical analyses of yield trials. Theoretical and Applied Genetics 76, 1–10 (1988).",
+          "url": "https://doi.org/10.1007/BF00288824",
+          "methods": [
+            "17",
+            "18"
+          ],
+          "note": ""
+        },
+        {
+          "id": "old5",
+          "text": "Cai, J.-F., Candès, E. J. & Shen, Z. A singular value thresholding algorithm for matrix completion. SIAM Journal on Optimization 20, 1956–1982 (2010).",
+          "url": "https://doi.org/10.1137/080738970",
+          "methods": [
+            "18"
+          ]
+        },
+        {
+          "id": "CawleyTalbot2010",
+          "text": "Cawley, G. C. & Talbot, N. L. C. On over-fitting in model selection and subsequent selection bias in performance evaluation. Journal of Machine Learning Research 11, 2079–2107 (2010).",
+          "url": "https://jmlr.org/papers/v11/cawley10a.html",
+          "methods": [
+            "18",
+            "27"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "current_implemented",
+      "statusLabel": "当前可计算",
+      "runtimeModules": [
+        "subgroup_signal"
+      ],
+      "inputsRequired": [
+        "phenotype",
+        "groups",
+        "at_least_two_traits"
+      ],
+      "executionScope": "当前提供SVD、软阈值和重构路径；参数路径为敏感性分析，留材料损失需独立CV运行。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathbf C=\\mathbf U\\operatorname{diag}(d_k)\\mathbf V^\\top.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "subgroup_signal"
+          ],
+          "scope": "当前提供SVD、软阈值和重构路径；参数路径为敏感性分析，留材料损失需独立CV运行。"
+        },
+        {
+          "index": 2,
+          "latex": "\\widetilde{\\mathbf C}_r\n=\n\\mathbf U\\operatorname{diag}\n[d_k\\mathbf1(k\\le r)]\\mathbf V^\\top,",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前提供SVD、软阈值和重构路径；参数路径为敏感性分析，留材料损失需独立CV运行。"
+        },
+        {
+          "index": 3,
+          "latex": "\\widetilde{\\mathbf C}_\\alpha\n=\n\\mathbf U\\operatorname{diag}\n[(d_k-\\alpha d_1)_+]\\mathbf V^\\top,\n\\qquad\n\\widetilde{\\mathbf C}_t=t\\mathbf C.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "subgroup_signal"
+          ],
+          "scope": "当前提供SVD、软阈值和重构路径；参数路径为敏感性分析，留材料损失需独立CV运行。"
+        },
+        {
+          "index": 4,
+          "latex": "\\widetilde{\\mathbf M}\n=\n\\mathbf A+\\widetilde{\\mathbf C}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "subgroup_signal"
+          ],
+          "scope": "当前提供SVD、软阈值和重构路径；参数路径为敏感性分析，留材料损失需独立CV运行。"
+        },
+        {
+          "index": 5,
+          "latex": "\\ell_i(\\lambda)\n=\n\\frac1{|\\mathcal S_i|}\n\\sum_{s\\in\\mathcal S_i}\n\\left[\ny_{is}-\\widetilde M_{g(i),s}^{(-i)}(\\lambda)\n\\right]^2.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前提供SVD、软阈值和重构路径；参数路径为敏感性分析，留材料损失需独立CV运行。"
+        },
+        {
+          "index": 6,
+          "latex": "CV_{\\mathrm{material}}\n=\n\\frac1n\\sum_i\\ell_i,\n\\qquad\nCV_{\\mathrm{subgroup}}\n=\n\\frac1G\\sum_g\\frac1{n_g}\\sum_{i\\in g}\\ell_i.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前提供SVD、软阈值和重构路径；参数路径为敏感性分析，留材料损失需独立CV运行。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M19",
+      "originalId": "",
+      "title": "图傅里叶与 Topology 子空间分解",
+      "question": "响应在菌株图上有多平滑，组间与组内变化分别占多少？",
+      "equations": [],
+      "symbols": "L：图拉普拉斯；λk：图频率；PT：Topology 分组均值投影；J：总体均值投影；ρ：Rayleigh 比。",
+      "interpretation": "描述响应谱的平滑程度、局部变化，以及 Topology 组间与组内结构。原 36 菌株、13 组的维数参照为 \\(23/35\\)；具体归一化字段沿用原图和原定义。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "09"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "old10",
+          "text": "Shuman, D. I., Narang, S. K., Frossard, P., Ortega, A. & Vandergheynst, P. The emerging field of signal processing on graphs: Extending high-dimensional data analysis to networks and other irregular domains. IEEE Signal Processing Magazine 30, 83–98 (2013).",
+          "url": "https://doi.org/10.1109/MSP.2012.2235192",
+          "methods": [
+            "19"
+          ]
+        }
+      ],
+      "status": "exploratory_runnable",
+      "statusLabel": "探索模块可计算",
+      "runtimeModules": [
+        "phenotype_graph"
+      ],
+      "inputsRequired": [
+        "phenotype_matrix_or_effect_profiles",
+        "at_least_three_varying_traits",
+        "optional:topology_groups_for_preserved_projection"
+      ],
+      "executionScope": "性状相关图的图傅里叶、Dirichlet 能量及 Rayleigh 比已接入；采用绝对度的带符号拉普拉斯，并记录最大特征值归一化。Topology 组间/组内投影仍需分组标签和专用投影输入。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathbf L=\\mathbf U_L\\boldsymbol\\Lambda_L\\mathbf U_L^\\top,\n\\qquad\n\\widehat{\\mathbf f}=\\mathbf U_L^\\top\\mathbf f.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "phenotype_graph"
+          ],
+          "scope": "性状相关图的图傅里叶、Dirichlet 能量及 Rayleigh 比已接入；采用绝对度的带符号拉普拉斯，并记录最大特征值归一化。Topology 组间/组内投影仍需分组标签和专用投影输入。"
+        },
+        {
+          "index": 2,
+          "latex": "\\mathbf f^\\top\\mathbf L\\mathbf f\n=\n\\sum_k\\lambda_k\\widehat f_k^2,\n\\qquad\n\\rho(\\mathbf f)\n=\n\\frac{\\mathbf f^\\top\\mathbf L\\mathbf f}\n{\\mathbf f^\\top\\mathbf f}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "phenotype_graph"
+          ],
+          "scope": "性状相关图的图傅里叶、Dirichlet 能量及 Rayleigh 比已接入；采用绝对度的带符号拉普拉斯，并记录最大特征值归一化。Topology 组间/组内投影仍需分组标签和专用投影输入。"
+        },
+        {
+          "index": 3,
+          "latex": "\\mathbf H\n=\n(\\mathbf P_T-\\mathbf J)+(\\mathbf I-\\mathbf P_T).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "Topology 组间/组内投影需要 topology_groups 与投影定义，当前保留原式。"
+        },
+        {
+          "index": 4,
+          "latex": "\\mathbf H\\mathbf f\n=\n\\mathbf f_{\\mathrm{between}}\n+\n\\mathbf f_{\\mathrm{within}},",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "Topology 组间/组内投影需要 topology_groups 与投影定义，当前保留原式。"
+        },
+        {
+          "index": 5,
+          "latex": "F_{\\mathrm{within}}\n=\n\\frac{\\|\\mathbf f_{\\mathrm{within}}\\|^2}\n{\\|\\mathbf H\\mathbf f\\|^2}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "Topology 组间/组内投影需要 topology_groups 与投影定义，当前保留原式。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。",
+      "runtimeView": "phenotype-graph",
+      "variantNote": "公式 1–2 在显式性状相关图上计算；导出归一化与原始拉普拉斯的粗糙度及 Rayleigh 比。公式 3–5 保留原式，当前不执行 Topology 分组投影。",
+      "runtimeDefinitions": [
+        "W_{jk}=\\operatorname{cor}(X_{\\cdot j},X_{\\cdot k}),\\quad W_{jj}=0,\\quad L=\\operatorname{diag}(\\sum_k|W_{jk}|)-W.",
+        "\\widetilde L=L/\\lambda_{\\max}(L),\\quad F=XU,\\quad \\rho_i=X_i\\widetilde L X_i^\\top/\\|X_i\\|^2."
+      ]
+    },
+    {
+      "id": "M20",
+      "originalId": "",
+      "title": "图电阻距离、覆盖与抗感方向分离",
+      "question": "已支持的抗感关系覆盖菌株图哪些区域，两种方向分布是否分开？",
+      "equations": [],
+      "symbols": "L+：广义逆；D：图电阻距离；q：支持集合内归一化分布；Rao：二次覆盖指标；E：方向分离指标。",
+      "interpretation": "描述已有抗感关联在菌株图上的覆盖范围，以及两个方向是否分布于不同图区域。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "03"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "KleinRandic1993",
+          "text": "Klein, D. J. & Randić, M. Resistance distance. Journal of Mathematical Chemistry 12, 81–95 (1993).",
+          "url": "https://doi.org/10.1007/BF01164627",
+          "methods": [
+            "20"
+          ],
+          "note": ""
+        },
+        {
+          "id": "Rao1982",
+          "text": "Rao, C. R. Diversity and dissimilarity coefficients: a unified approach. Theoretical Population Biology 21, 24–43 (1982).",
+          "url": "https://doi.org/10.1016/0040-5809(82)90004-1",
+          "methods": [
+            "20",
+            "A6"
+          ],
+          "note": ""
+        },
+        {
+          "id": "SzekelyRizzo2013",
+          "text": "Székely, G. J. & Rizzo, M. L. Energy statistics: a class of statistics based on distances. Journal of Statistical Planning and Inference 143, 1249–1272 (2013).",
+          "url": "https://doi.org/10.1016/j.jspi.2013.03.018",
+          "methods": [
+            "20"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [
+        "coverage"
+      ],
+      "inputsRequired": [
+        "trait_graph",
+        "supported_response_sets"
+      ],
+      "executionScope": "当前覆盖表汇总响应条件；图电阻距离与图覆盖指标需条件图。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "d_{st}^{R}\n=\n(\\mathbf e_s-\\mathbf e_t)^\\top\n\\mathbf L^+\n(\\mathbf e_s-\\mathbf e_t).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前覆盖表汇总响应条件；图电阻距离与图覆盖指标需条件图。"
+        },
+        {
+          "index": 2,
+          "latex": "q_{hs}\n=\n\\frac{\\mathbf1(s\\in\\mathcal S_h)}{|\\mathcal S_h|},\n\\qquad\nQ_h^{\\mathrm{Rao}}\n=\n\\sum_{s,t}q_{hs}q_{ht}d_{st}^{R}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前覆盖表汇总响应条件；图电阻距离与图覆盖指标需条件图。"
+        },
+        {
+          "index": 3,
+          "latex": "\\mathcal E\n=\n2\\mathbf q^{-\\top}\\mathbf D\\mathbf q^+\n-\n\\mathbf q^{-\\top}\\mathbf D\\mathbf q^-\n-\n\\mathbf q^{+\\top}\\mathbf D\\mathbf q^+.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前覆盖表汇总响应条件；图电阻距离与图覆盖指标需条件图。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M21",
+      "originalId": "",
+      "title": "水稻亚群携带富集与信息论分化",
+      "question": "哪些 Hap 在特定水稻亚群中更常见，其携带分布有多大分化？",
+      "equations": [],
+      "symbols": "fhg：亚群携带频率；fh：总体频率；Z：指定固定频率参照的偏离；I：互信息；H：携带熵。",
+      "interpretation": "描述当前材料中 Hap 携带频率的亚群分布及分化程度。归一化 MI 沿用原来的 \\(I/H(X_h)\\) 定义；非变异携带状态单独处理。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "08"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "Shannon1948",
+          "text": "Shannon, C. E. A mathematical theory of communication. Bell System Technical Journal 27, 379–423 (1948).",
+          "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+          "methods": [
+            "21",
+            "24",
+            "A4"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "current_implemented",
+      "statusLabel": "当前可计算",
+      "runtimeModules": [
+        "subgroup",
+        "carriers"
+      ],
+      "inputsRequired": [
+        "haplotype",
+        "groups"
+      ],
+      "executionScope": "当前输出亚群携带频率；有限总体Z与互信息分化保留原公式，未由频率摘要自动替代。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\Delta f_{hg}=f_{hg}-f_h.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "subgroup",
+            "carriers"
+          ],
+          "scope": "当前输出亚群携带频率；有限总体Z与互信息分化保留原公式，未由频率摘要自动替代。"
+        },
+        {
+          "index": 2,
+          "latex": "\\operatorname{Var}(\\Delta f_{hg})\n=\nf_h(1-f_h)\\frac{N}{N-1}\n\\left(\\frac1{n_g}-\\frac1N\\right),",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前输出亚群携带频率；有限总体Z与互信息分化保留原公式，未由频率摘要自动替代。"
+        },
+        {
+          "index": 3,
+          "latex": "Z_{hg}\n=\n\\frac{\\Delta f_{hg}}\n{\\sqrt{\\operatorname{Var}(\\Delta f_{hg})}}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前输出亚群携带频率；有限总体Z与互信息分化保留原公式，未由频率摘要自动替代。"
+        },
+        {
+          "index": 4,
+          "latex": "I(X_h;G)\n=\n\\sum_{x,g}p(x,g)\n\\log\\frac{p(x,g)}{p(x)p(g)},",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前输出亚群携带频率；有限总体Z与互信息分化保留原公式，未由频率摘要自动替代。"
+        },
+        {
+          "index": 5,
+          "latex": "D_h^{\\mathrm{Host}}\n=\n\\frac{I(X_h;G)}{H(X_h)},\n\\qquad\nH(X_h)=-\\sum_xp(x)\\log p(x).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前输出亚群携带频率；有限总体Z与互信息分化保留原公式，未由频率摘要自动替代。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M22",
+      "originalId": "",
+      "title": "亚群分布与响应模式的共惯量分析",
+      "question": "水稻亚群携带分布与抗感响应模式之间是否存在整体共同变化？",
+      "equations": [],
+      "symbols": "X：亚群分布矩阵；Y：响应指纹矩阵；CXY：交叉协方差；RV：整体耦合；σk：共轴奇异值。",
+      "interpretation": "评价水稻亚群携带分布与抗感响应模式之间的整体耦合，并描述主要共同变化方向。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "08"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "old14",
+          "text": "Dray, S., Chessel, D. & Thioulouse, J. Co-inertia analysis and the linking of ecological data tables. Ecology 84, 3078–3089 (2003).",
+          "url": "https://doi.org/10.1890/03-0178",
+          "methods": [
+            "22"
+          ]
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "host_distribution_matrix",
+        "aligned_response_fingerprint"
+      ],
+      "executionScope": "需要对齐的亚群分布与响应指纹矩阵。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathbf C_{XY}\n=\n\\frac1n\\mathbf X^\\top\\mathbf Y\n=\n\\mathbf U\\boldsymbol\\Sigma\\mathbf V^\\top.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要对齐的亚群分布与响应指纹矩阵。"
+        },
+        {
+          "index": 2,
+          "latex": "RV\n=\n\\frac{\\|\\mathbf C_{XY}\\|_F^2}\n{\\sqrt{\n\\|\\mathbf C_{XX}\\|_F^2\n\\|\\mathbf C_{YY}\\|_F^2\n}}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要对齐的亚群分布与响应指纹矩阵。"
+        },
+        {
+          "index": 3,
+          "latex": "F_1=\\frac{\\sigma_1^2}{\\sum_k\\sigma_k^2}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要对齐的亚群分布与响应指纹矩阵。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M23",
+      "originalId": "",
+      "title": "残差条件关联网络",
+      "question": "去掉已建模结构后，菌株响应还存在哪些局部残差联系？",
+      "equations": [],
+      "symbols": "S：残差样本协方差；δ：Ledoit–Wolf 收缩参数；Θ：精度矩阵；ρst|rest：偏相关。",
+      "interpretation": "描述去除已建模结构后的局部残差依赖，作为响应网络的解释支线。该网络与原菌株关系图分别保存。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "09"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "old11",
+          "text": "Ledoit, O. & Wolf, M. A well-conditioned estimator for large-dimensional covariance matrices. Journal of Multivariate Analysis 88, 365–411 (2004).",
+          "url": "https://doi.org/10.1016/S0047-259X(03)00096-4",
+          "methods": [
+            "23"
+          ]
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "model_residual_matrix"
+      ],
+      "executionScope": "需要可追溯的模型残差矩阵；原始表型相关不能替代残差网络。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\widehat{\\boldsymbol\\Sigma}\n=\n(1-\\delta)\\mathbf S+\\delta\\mu\\mathbf I,\n\\qquad\n\\mu=\\frac{\\operatorname{tr}(\\mathbf S)}S.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要可追溯的模型残差矩阵；原始表型相关不能替代残差网络。"
+        },
+        {
+          "index": 2,
+          "latex": "\\boldsymbol\\Theta\n=\n\\widehat{\\boldsymbol\\Sigma}^{-1}",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要可追溯的模型残差矩阵；原始表型相关不能替代残差网络。"
+        },
+        {
+          "index": 3,
+          "latex": "\\rho_{st\\mid\\mathrm{rest}}\n=\n-\\frac{\\Theta_{st}}{\\sqrt{\\Theta_{ss}\\Theta_{tt}}}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要可追溯的模型残差矩阵；原始表型相关不能替代残差网络。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M24",
+      "originalId": "",
+      "title": "OG 多性状集合统计量及内部贡献",
+      "question": "哪些 OG 具有集合信号，该信号集中在少数成员还是分散在多个成员？",
+      "equations": [],
+      "symbols": "V：多性状协方差；G*、Σ*：原核变换；q_h：成员统计分量；Q_G：集合统计量；p_h：统计贡献份额。",
+      "interpretation": "评价 OG 层面的多性状集合信号，并区分统计贡献集中于少数成员还是分散于多个成员。集合统计量采用冻结的原得分算子；成员贡献按该统计量的非负分量计算。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "10"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "Shannon1948",
+          "text": "Shannon, C. E. A mathematical theory of communication. Bell System Technical Journal 27, 379–423 (1948).",
+          "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+          "methods": [
+            "21",
+            "24",
+            "A4"
+          ],
+          "note": ""
+        },
+        {
+          "id": "Hill1973",
+          "text": "Hill, M. O. Diversity and evenness: a unifying notation and its consequences. Ecology 54, 427–432 (1973).",
+          "url": "https://doi.org/10.2307/1934352",
+          "methods": [
+            "24"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [
+        "og"
+      ],
+      "inputsRequired": [
+        "OG_membership",
+        "set_test_covariance",
+        "planned_test_family"
+      ],
+      "executionScope": "当前OG模块提供成员效应摘要；正式集合统计需集合定义及协方差。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\boldsymbol{\\mathcal V}\n=\n\\mathbf V_g\\otimes\\mathbf K\n+\n\\mathbf V_e\\otimes\\mathbf I,\n\\qquad\n\\mathbf A_0=\\mathbf I_6\\otimes\\mathbf X.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前OG模块提供成员效应摘要；正式集合统计需集合定义及协方差。"
+        },
+        {
+          "index": 2,
+          "latex": "\\boldsymbol{\\mathcal B}\n=\n\\boldsymbol{\\mathcal V}^{-1}\n\\left[\n\\mathbf I-\n\\mathbf A_0(\\mathbf A_0^\\top\\mathbf A_0)^{-1}\n\\mathbf A_0^\\top\n\\right].",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前OG模块提供成员效应摘要；正式集合统计需集合定义及协方差。"
+        },
+        {
+          "index": 3,
+          "latex": "\\mathbf S\n=\n(\\mathbf G^*)^\\top\n\\operatorname{reshape}_{n\\times6}(\\boldsymbol{\\mathcal B}\\mathbf y),",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前OG模块提供成员效应摘要；正式集合统计需集合定义及协方差。"
+        },
+        {
+          "index": 4,
+          "latex": "q_h\n=\n\\mathbf S_{h\\cdot}\n\\boldsymbol\\Sigma^*\n\\mathbf S_{h\\cdot}^{\\top},\n\\qquad\nQ_{\\mathcal G}=\\sum_{h\\in\\mathcal G}q_h.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前OG模块提供成员效应摘要；正式集合统计需集合定义及协方差。"
+        },
+        {
+          "index": 5,
+          "latex": "p_h=\\frac{q_h}{Q_{\\mathcal G}},\n\\quad\nC_1=p_{(1)},\n\\quad\nC_2=p_{(1)}+p_{(2)},",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前OG模块提供成员效应摘要；正式集合统计需集合定义及协方差。"
+        },
+        {
+          "index": 6,
+          "latex": "N_{\\mathrm{Shannon}}\n=\n\\exp\\!\\left(-\\sum_hp_h\\log p_h\\right),\n\\qquad\nN_{\\mathrm{participation}}\n=\n\\frac1{\\sum_hp_h^2}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前OG模块提供成员效应摘要；正式集合统计需集合定义及协方差。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M25",
+      "originalId": "",
+      "title": "非高斯模型及模型尺度上的效应对比",
+      "question": "有界、端点聚集的响应，在非高斯模型和原状态定义下怎样计算效应？",
+      "equations": [],
+      "symbols": "ζ：端点概率；ξ：端点中为 1 的概率；μ：内部 Beta 均值；φ：精度；ψ：保存模型的对比目标。",
+      "interpretation": "处理有界、端点聚集及其他非高斯响应，并在原模型规定的坐标上计算对比。observed、CONTEXT 与 isolated 沿用各自状态定义；原尺度转换和反射按模型记录执行。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "old17",
+          "text": "Bürkner, P.-C. brms ZeroOneInflated distribution documentation. 软件分布定义文档.",
+          "url": "https://paulbuerkner.com/brms/reference/ZeroOneInflated.html",
+          "methods": [
+            "25"
+          ]
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "outcome_family",
+        "endpoint_definition",
+        "nonGaussian_fit"
+      ],
+      "executionScope": "需要结局类型、端点定义及相应非高斯模型拟合。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "Y_i\\mid\\boldsymbol\\vartheta\n\\sim\nf_m(\\,\\cdot\\mid\\boldsymbol\\psi_i),\n\\qquad\ng_{mr}(\\psi_{ir})=\\eta_{ir}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要结局类型、端点定义及相应非高斯模型拟合。"
+        },
+        {
+          "index": 2,
+          "latex": "p(y)=\n\\begin{cases}\n\\zeta(1-\\xi),&y=0,\\\\\n\\zeta\\xi,&y=1,\\\\\n(1-\\zeta)\\operatorname{Beta}\n(y;\\mu\\phi,(1-\\mu)\\phi),&0<y<1.\n\\end{cases}",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要结局类型、端点定义及相应非高斯模型拟合。"
+        },
+        {
+          "index": 3,
+          "latex": "E(Y)=(1-\\zeta)\\mu+\\zeta\\xi.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要结局类型、端点定义及相应非高斯模型拟合。"
+        },
+        {
+          "index": 4,
+          "latex": "\\Delta^{(t)}\n=\n\\psi(\\boldsymbol\\vartheta^{(t)};A)\n-\n\\psi(\\boldsymbol\\vartheta^{(t)};B).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要结局类型、端点定义及相应非高斯模型拟合。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M26",
+      "originalId": "",
+      "title": "后验均值结构与不确定性能量分解",
+      "question": "后验结构能量有多少来自均值结构，又有多少来自估计不确定性？",
+      "equations": [],
+      "symbols": "μ、Σ：后验均值与协方差；W：保存的结构权重或投影；tr：迹；各能量比例使用自己的分母。",
+      "interpretation": "区分后验均值所表达的结构与后验不确定性的能量贡献，并描述不同响应层级的组成。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "09"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "joint_posterior_covariance",
+        "energy_projection"
+      ],
+      "executionScope": "一般投影能量需要联合后验协方差及权重/投影矩阵。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\boldsymbol\\mu=E(\\boldsymbol\\theta\\mid\\mathcal D),\n\\qquad\n\\boldsymbol\\Sigma=\\operatorname{Var}(\\boldsymbol\\theta\\mid\\mathcal D).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "一般投影能量需要联合后验协方差及权重/投影矩阵。"
+        },
+        {
+          "index": 2,
+          "latex": "\\boxed{\nE(\\boldsymbol\\theta^\\top\\mathbf W\\boldsymbol\\theta\\mid\\mathcal D)\n=\n\\boldsymbol\\mu^\\top\\mathbf W\\boldsymbol\\mu\n+\n\\operatorname{tr}(\\mathbf W\\boldsymbol\\Sigma)\n}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "一般投影能量需要联合后验协方差及权重/投影矩阵。"
+        },
+        {
+          "index": 3,
+          "latex": "E_{\\mathrm{total}}\n=\nE_{\\mathrm{mean}}+E_{\\mathrm{uncertainty}}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "一般投影能量需要联合后验协方差及权重/投影矩阵。"
+        },
+        {
+          "index": 4,
+          "latex": "E_{\\mathrm{total}}\n=\nE_{\\mathrm{stableHost}}+E_{\\mathrm{Host}\\times\\mathrm{Strain}},",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "一般投影能量需要联合后验协方差及权重/投影矩阵。"
+        },
+        {
+          "index": 5,
+          "latex": "E_{\\mathrm{Host}\\times\\mathrm{Strain}}\n=\nE_{\\mathrm{Host}\\times\\mathrm{Topology}}\n+\nE_{\\mathrm{withinTopology}}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "一般投影能量需要联合后验协方差及权重/投影矩阵。"
+        },
+        {
+          "index": 6,
+          "latex": "F_{\\mathrm{uncertainty}}\n=\n\\frac{E_{\\mathrm{uncertainty}}}{E_{\\mathrm{total}}},\n\\qquad\nF_{\\mathrm{Topology}}\n=\n\\frac{E_{\\mathrm{Host}\\times\\mathrm{Topology}}}\n{E_{\\mathrm{Host}\\times\\mathrm{Strain}}}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "一般投影能量需要联合后验协方差及权重/投影矩阵。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M27",
+      "originalId": "",
+      "title": "留亚群预测、预测分布评分与 PSIS-LOO",
+      "question": "模型在留出的材料或亚群中，点预测与分布预测表现如何？",
+      "equations": [],
+      "symbols": "t、*：训练与留出；V*t：交叉协方差；CRPS：连续分布评分；NLPD：负对数预测密度；PSIS：平滑重要性权重。",
+      "interpretation": "从点预测、分布拟合和近似留一预测三个角度评价模型。整亚群留出与单观测 PSIS-LOO 分别报告；Pareto-\\(k\\) 筛查沿用原保存阈值。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "CawleyTalbot2010",
+          "text": "Cawley, G. C. & Talbot, N. L. C. On over-fitting in model selection and subsequent selection bias in performance evaluation. Journal of Machine Learning Research 11, 2079–2107 (2010).",
+          "url": "https://jmlr.org/papers/v11/cawley10a.html",
+          "methods": [
+            "18",
+            "27"
+          ],
+          "note": ""
+        },
+        {
+          "id": "old6",
+          "text": "Vehtari, A., Simpson, D., Gelman, A., Yao, Y. & Gabry, J. Pareto smoothed importance sampling. Journal of Machine Learning Research 25(72), 1–58 (2024).",
+          "url": "https://www.jmlr.org/papers/v25/19-556.html",
+          "methods": [
+            "27"
+          ]
+        },
+        {
+          "id": "GneitingRaftery2007",
+          "text": "Gneiting, T. & Raftery, A. E. Strictly proper scoring rules, prediction, and estimation. Journal of the American Statistical Association 102, 359–378 (2007).",
+          "url": "https://doi.org/10.1198/016214506000001437",
+          "methods": [
+            "27"
+          ],
+          "note": "直接支持 CRPS 的独立双抽样表达式及对数预测分数；不是 kriging 公式或 PSIS 实现的来源。已读出版社摘要及作者 PDF https://sites.stat.washington.edu/people/raftery/Research/PDF/Gneiting2007jasa.pdf 。正式发表年为 2007，不采用网页回填的 2012 日期。"
+        },
+        {
+          "id": "Roberts2017",
+          "text": "Roberts, D. R. et al. Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography 40, 913–929 (2017).",
+          "url": "https://doi.org/10.1111/ecog.02881",
+          "methods": [
+            "27"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "heldout_predictions",
+        "predictive_distribution",
+        "pointwise_loglik"
+      ],
+      "executionScope": "需要真正留出预测、预测分布或逐观测对数似然。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\widehat{\\mathbf y}_*\n=\n\\mathbf C_*\\widehat{\\boldsymbol\\gamma}\n+\n\\mathbf V_{*t}\\mathbf V_t^{-1}\n(\\mathbf y_t-\\mathbf C_t\\widehat{\\boldsymbol\\gamma}).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要真正留出预测、预测分布或逐观测对数似然。"
+        },
+        {
+          "index": 2,
+          "latex": "\\boldsymbol\\Sigma_*\n=\n\\mathbf V_{**}\n-\n\\mathbf V_{*t}\\mathbf V_t^{-1}\\mathbf V_{t*}\n+\n\\mathbf A\n(\\mathbf C_t^\\top\\mathbf V_t^{-1}\\mathbf C_t)^{-1}\n\\mathbf A^\\top,",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要真正留出预测、预测分布或逐观测对数似然。"
+        },
+        {
+          "index": 3,
+          "latex": "\\mathbf A\n=\n\\mathbf C_*-\\mathbf V_{*t}\\mathbf V_t^{-1}\\mathbf C_t.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要真正留出预测、预测分布或逐观测对数似然。"
+        },
+        {
+          "index": 4,
+          "latex": "RMSE\n=\n\\sqrt{\\frac1n\\sum_i(y_i-\\widehat y_i)^2},",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要真正留出预测、预测分布或逐观测对数似然。"
+        },
+        {
+          "index": 5,
+          "latex": "CRPS(F,y)\n=\nE_F|X-y|-\\frac12E_F|X-X'|,",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要真正留出预测、预测分布或逐观测对数似然。"
+        },
+        {
+          "index": 6,
+          "latex": "NLPD\n=\n-\\frac1n\\sum_i\\log p(y_i\\mid\\mathcal D_{\\mathrm{train}}).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要真正留出预测、预测分布或逐观测对数似然。"
+        },
+        {
+          "index": 7,
+          "latex": "\\widetilde w_{it}\n\\propto\n\\operatorname{PSIS}\n\\left\\{\n\\frac1{p(y_i\\mid\\boldsymbol\\vartheta^{(t)})}\n\\right\\},",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要真正留出预测、预测分布或逐观测对数似然。"
+        },
+        {
+          "index": 8,
+          "latex": "p(y_i\\mid y_{-i})\n\\approx\n\\sum_t\\widetilde w_{it}\np(y_i\\mid\\boldsymbol\\vartheta^{(t)}).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要真正留出预测、预测分布或逐观测对数似然。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M28",
+      "originalId": "",
+      "title": "后验抽样与数值诊断",
+      "question": "后验抽样是否有足够精度和有效样本量支持所报统计量？",
+      "equations": [],
+      "symbols": "MCSE：Monte Carlo 标准误；Rhat：秩标准化诊断；ESS：有效样本量；bulk/tail：主体/尾部。",
+      "interpretation": "检查效应、事件概率和后验函数的抽样精度。不同运行的诊断阈值分别保存；具体计算沿用 `posterior` 与原采样器实现。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "保留方法公式与文献；尚无对应的新数据计算入口。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "old12",
+          "text": "Vehtari, A., Gelman, A., Simpson, D., Carpenter, B. & Bürkner, P.-C. Rank-normalization, folding, and localization: An improved R-hat for assessing convergence of MCMC (with discussion). Bayesian Analysis 16, 667–718 (2021).",
+          "url": "https://doi.org/10.1214/20-BA1221",
+          "methods": [
+            "28"
+          ]
+        }
+      ],
+      "status": "historical_archive",
+      "statusLabel": "方法参考，尚未接入",
+      "runtimeModules": [
+        "posterior_check"
+      ],
+      "inputsRequired": [
+        "MCMC_chains"
+      ],
+      "executionScope": "原MCMC的Rhat/ESS诊断保留；当前混合直接抽样采用独立抽样误差检查。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "R_{\\mathrm{MCSE}}\n=\n\\frac{\nMCSE\\{\\widehat E(\\theta\\mid\\mathcal D)\\}\n}{\n\\widehat{SD}(\\theta\\mid\\mathcal D)\n}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "原MCMC的Rhat/ESS诊断保留；当前混合直接抽样采用独立抽样误差检查。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M29",
+      "originalId": "",
+      "title": "多重比较、部分合取与模拟校准",
+      "question": "规定的检验族及模拟范围中，如何记录错误控制与校准精度？",
+      "equations": [],
+      "symbols": "M：检验数；cM：BH/BY 因子；u：至少支持条件数；B：模拟次数；Mb：一次全搜索最大值。",
+      "interpretation": "前者记录原检验族的错误控制；后者评价至少 \\(u\\) 个受测条件具有抗性方向信号的证据。若对全部规定的 Pattern–\\(u\\) 家族进一步校正，需保留对应家族定义。\n\n模拟错误率及精度为：\n\n\\[\n\\widehat r\n=\n\\frac1B\\sum_{b=1}^{B}\\mathbf1(\\text{第 }b\\text{ 次发生指定错误}),\n\\]\n\n\\[\nMCSE(\\widehat r)\n=\n\\sqrt{\\frac{\\widehat r(1-\\widehat r)}B}.\n\\]\n\n全搜索最大值校准使用：\n\n\\[\nM_b=\\max_jT_{bj},\n\\qquad\np_j^{\\mathrm{emp}}\n=\n\\frac{1+\\sum_b\\mathbf1(M_b\\ge T_j^{\\mathrm{obs}})}{B+1}.\n\\]\n\n**功能：**评价规定模拟模型和搜索范围内的错误率与 Monte Carlo 不确定性。已有二项区间及多区间同时校正保留对应家族定义。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "old8",
+          "text": "Benjamini, Y. & Hochberg, Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. Journal of the Royal Statistical Society Series B 57, 289–300 (1995).",
+          "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
+          "methods": [
+            "29"
+          ]
+        },
+        {
+          "id": "old9",
+          "text": "Benjamini, Y. & Yekutieli, D. The control of the false discovery rate in multiple testing under dependency. The Annals of Statistics 29, 1165–1188 (2001).",
+          "url": "https://doi.org/10.1214/aos/1013699998",
+          "methods": [
+            "29"
+          ]
+        },
+        {
+          "id": "old18",
+          "text": "R Core Team. p.adjust: Adjust P-values for multiple comparisons. R statistical documentation.",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html",
+          "methods": [
+            "29"
+          ]
+        },
+        {
+          "id": "BenjaminiHeller2008",
+          "text": "Benjamini, Y. & Heller, R. Screening for partial conjunction hypotheses. Biometrics 64, 1215–1222 (2008).",
+          "url": "https://doi.org/10.1111/j.1541-0420.2007.00984.x",
+          "methods": [
+            "29"
+          ],
+          "note": ""
+        },
+        {
+          "id": "Holm1979",
+          "text": "Holm, S. A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics 6, 65–70 (1979).",
+          "url": "https://www.jstor.org/stable/4615733",
+          "methods": [
+            "29"
+          ],
+          "note": ""
+        },
+        {
+          "id": "MorrisWhiteCrowther2019",
+          "text": "Morris, T. P., White, I. R. & Crowther, M. J. Using simulation studies to evaluate statistical methods. Statistics in Medicine 38, 2074–2102 (2019).",
+          "url": "https://doi.org/10.1002/sim.8086",
+          "methods": [
+            "29",
+            "A14"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "current_implemented",
+      "statusLabel": "当前可计算",
+      "runtimeModules": [
+        "association"
+      ],
+      "inputsRequired": [
+        "planned_test_family",
+        "optional:simulation_design"
+      ],
+      "executionScope": "BH参考列已实现；部分合取和全流程模拟校准需规定家族与模拟设计。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "p_{(i)}^{\\mathrm{adj}}\n=\n\\min\\left\\{\n1,\\min_{j\\ge i}\\frac{Mc_M}{j}p_{(j)}\n\\right\\},",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association"
+          ],
+          "scope": "BH参考列已实现；部分合取和全流程模拟校准需规定家族与模拟设计。"
+        },
+        {
+          "index": 2,
+          "latex": "p_h^{u/S}\n=\n\\min\\{1,(S-u+1)p_{h,(u)}^{R}\\}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "BH参考列已实现；部分合取和全流程模拟校准需规定家族与模拟设计。"
+        },
+        {
+          "index": 3,
+          "latex": "\\widehat r\n=\n\\frac1B\\sum_{b=1}^{B}\\mathbf1(\\text{第 }b\\text{ 次发生指定错误}),",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "BH参考列已实现；部分合取和全流程模拟校准需规定家族与模拟设计。"
+        },
+        {
+          "index": 4,
+          "latex": "MCSE(\\widehat r)\n=\n\\sqrt{\\frac{\\widehat r(1-\\widehat r)}B}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "BH参考列已实现；部分合取和全流程模拟校准需规定家族与模拟设计。"
+        },
+        {
+          "index": 5,
+          "latex": "M_b=\\max_jT_{bj},\n\\qquad\np_j^{\\mathrm{emp}}\n=\n\\frac{1+\\sum_b\\mathbf1(M_b\\ge T_j^{\\mathrm{obs}})}{B+1}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "BH参考列已实现；部分合取和全流程模拟校准需规定家族与模拟设计。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "M30",
+      "originalId": "",
+      "title": "描述性秩优势、响应谱互补与最小覆盖",
+      "question": "原始响应方向、跨菌株互补和最小代表集合怎样描述？",
+      "equations": [],
+      "symbols": "Lg：携带者病级较低的材料对数；Tg：平局；A：秩优势；S_h：对应规则支持菌株集合；J：集合 Jaccard。",
+      "interpretation": "保留原始响应的描述性方向参照，概括已支持响应谱的重叠、互补和最小代表集合。它们用于专属生物学清单，单菌株主榜仍按对应效应排序。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "11"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "MannWhitney1947",
+          "text": "Mann, H. B. & Whitney, D. R. On a test of whether one of two random variables is stochastically larger than the other. The Annals of Mathematical Statistics 18, 50–60 (1947).",
+          "url": "https://doi.org/10.1214/aoms/1177730491",
+          "methods": [
+            "30"
+          ],
+          "note": ""
+        },
+        {
+          "id": "VarghaDelaney2000",
+          "text": "Vargha, A. & Delaney, H. D. A critique and improvement of the CL common language effect size statistics of McGraw and Wong. Journal of Educational and Behavioral Statistics 25, 101–132 (2000).",
+          "url": "https://doi.org/10.3102/10769986025002101",
+          "methods": [
+            "30"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "current_implemented",
+      "statusLabel": "当前可计算",
+      "runtimeModules": [
+        "coverage",
+        "tradeoff"
+      ],
+      "inputsRequired": [
+        "phenotype",
+        "haplotype",
+        "supported_response_sets"
+      ],
+      "executionScope": "响应条件集合已输出；秩优势、最小覆盖与互补优化保留原公式。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "A_g\n=\n\\frac{L_g+T_g/2}{n_{1g}n_{0g}}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "响应条件集合已输出；秩优势、最小覆盖与互补优化保留原公式。"
+        },
+        {
+          "index": 2,
+          "latex": "A_{\\mathrm{pair}}\n=\n\\frac{\\sum_g(L_g+T_g/2)}\n{\\sum_gn_{1g}n_{0g}},",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "响应条件集合已输出；秩优势、最小覆盖与互补优化保留原公式。"
+        },
+        {
+          "index": 3,
+          "latex": "A_{\\mathrm{overlap}}\n=\n\\frac{\\sum_gw_gA_g}{\\sum_gw_g},\n\\qquad\nw_g=\\frac{n_{1g}n_{0g}}{n_{1g}+n_{0g}}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "响应条件集合已输出；秩优势、最小覆盖与互补优化保留原公式。"
+        },
+        {
+          "index": 4,
+          "latex": "J_{ab}\n=\n\\frac{|\\mathcal S_a\\cap\\mathcal S_b|}\n{|\\mathcal S_a\\cup\\mathcal S_b|},\n\\qquad\nN_{b\\setminus a}=|\\mathcal S_b\\setminus\\mathcal S_a|.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "响应条件集合已输出；秩优势、最小覆盖与互补优化保留原公式。"
+        },
+        {
+          "index": 5,
+          "latex": "\\min_{\\mathcal H'}|\\mathcal H'|\n\\quad\n\\text{s.t.}\\quad\n\\bigcup_{h\\in\\mathcal H'}\\mathcal S_h\n=\n\\bigcup_{h\\in\\mathcal H}\\mathcal S_h.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "响应条件集合已输出；秩优势、最小覆盖与互补优化保留原公式。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "H01",
+      "originalId": "",
+      "title": "Cantelli 后验矩界与 Pareto 比较",
+      "question": "只有均值与方差时，方法怎样给出保守矩界？",
+      "equations": [],
+      "symbols": "符号沿用各式中的原分析定义；相关参数为原工作版设置，非本次重新选择。",
+      "interpretation": "在只有均值和方差时构造单侧保守矩界；保留为排序参考，不写成后验精确分位数。",
+      "role": "historical",
+      "roleLabel": "方法参考",
+      "evidenceScope": "保留方法公式与文献；尚无对应的新数据计算入口。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "BertsimasPopescu2005",
+          "text": "Bertsimas, D. & Popescu, I. Optimal inequalities in probability theory: A convex optimization approach. SIAM Journal on Optimization 15, 780–804 (2005).",
+          "url": "https://doi.org/10.1137/S1052623401399903",
+          "methods": [
+            "A1"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "historical_archive",
+      "statusLabel": "方法参考，尚未接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "posterior_mean_and_variance"
+      ],
+      "executionScope": "完整混合可取得时优先直接CDF；矩界保留用于只有二阶矩的历史情况。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "L_{jm}^{\\mathrm{moment}}\n=\n\\mu_{jm}\n-\n\\sigma_{jm}\\sqrt{\\frac{1-\\tau}{\\tau}},\n\\qquad\nL_j^{\\mathrm{moment}}=\\min_mL_{jm}^{\\mathrm{moment}}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "完整混合可取得时优先直接CDF；矩界保留用于只有二阶矩的历史情况。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "H02",
+      "originalId": "",
+      "title": "三指标调和与几何综合分",
+      "question": "综合分怎样平衡效应、方向支持和删除保留幅度？",
+      "equations": [],
+      "symbols": "符号沿用各式中的原分析定义；相关参数为原工作版设置，非本次重新选择。",
+      "interpretation": "比较效应、方向支持与删除保留幅度的不同偏好组合。原基准采用等权，\\(c\\) 来自冻结候选的幅度中位数；属于已被当前效应主序替代的综合评价工作版。",
+      "role": "historical",
+      "roleLabel": "方法参考",
+      "evidenceScope": "保留方法公式与文献；尚无对应的新数据计算入口。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "historical_archive",
+      "statusLabel": "方法参考，尚未接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "historical_score_definitions"
+      ],
+      "executionScope": "原调和/几何分保留，不改写当前效应主榜。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "e_j=\\min_m\\mu_{jm},\n\\qquad\nq_j=\\min_mP_{jm}^{R},",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "原调和/几何分保留，不改写当前效应主榜。"
+        },
+        {
+          "index": 2,
+          "latex": "d_j=\n\\min\\left\\{\n\\widehat B_j^{\\mathrm{full}},\n\\min_i\\widehat B_j^{(-i)}\n\\right\\}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "原调和/几何分保留，不改写当前效应主榜。"
+        },
+        {
+          "index": 3,
+          "latex": "f(x;c)=\\frac{\\max(x,0)}{\\max(x,0)+c},\n\\qquad\n\\mathbf z_j=(f(e_j;c),q_j,f(d_j;c)).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "原调和/几何分保留，不改写当前效应主榜。"
+        },
+        {
+          "index": 4,
+          "latex": "C_{H,j}\n=\n100\\left(\\sum_k\\frac{w_k}{z_{jk}}\\right)^{-1},\n\\qquad\nC_{G,j}\n=\n100\\prod_kz_{jk}^{w_k}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "原调和/几何分保留，不改写当前效应主榜。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "H03",
+      "originalId": "",
+      "title": "权重情景与连续参数名次界",
+      "question": "名次对权重和尺度的偏好有多敏感？",
+      "equations": [],
+      "symbols": "符号沿用各式中的原分析定义；相关参数为原工作版设置，非本次重新选择。",
+      "interpretation": "评价名次是否依赖权重与尺度选择；情景比例描述偏好敏感性。",
+      "role": "historical",
+      "roleLabel": "方法参考",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "exploratory_runnable",
+      "statusLabel": "探索模块可计算",
+      "runtimeModules": [
+        "ranking_sensitivity"
+      ],
+      "inputsRequired": [
+        "current_candidate_metrics"
+      ],
+      "executionScope": "在明确的离散权重格点统计名次范围及top-k频率；不是连续参数域的解析上下界。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "R_j^{\\min}=\\min_\\omega R_j(\\omega),\n\\qquad\nR_j^{\\max}=\\max_\\omega R_j(\\omega),",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "ranking_sensitivity"
+          ],
+          "scope": "在明确的离散权重格点统计名次范围及top-k频率；不是连续参数域的解析上下界。"
+        },
+        {
+          "index": 2,
+          "latex": "A_j(K)=\\frac1{96}\\sum_\\omega\\mathbf1\\{R_j(\\omega)\\le K\\}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "ranking_sensitivity"
+          ],
+          "scope": "在明确的离散权重格点统计名次范围及top-k频率；不是连续参数域的解析上下界。"
+        },
+        {
+          "index": 3,
+          "latex": "D_j(w,c)\n=\nw_1\\left(1+\\frac c{e_j}\\right)\n+\n\\frac{w_2}{q_j}\n+\nw_3\\left(1+\\frac c{d_j}\\right).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "在明确的离散权重格点统计名次范围及top-k频率；不是连续参数域的解析上下界。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。",
+      "variantNote": "当前Top-k份额按并列比例分配；权重为有限simplex格点，原公式中的96替换为实际有效情景数。"
+    },
+    {
+      "id": "H04",
+      "originalId": "",
+      "title": "CRITIC、熵权与 CRITID 数据驱动赋权",
+      "question": "指标区分度、冗余与分布形态怎样影响数据驱动赋权？",
+      "equations": [],
+      "symbols": "符号沿用各式中的原分析定义；相关参数为原工作版设置，非本次重新选择。",
+      "interpretation": "分别评价指标区分度、分布均匀性及非线性冗余。跨菌株 CRITID 净分与后来的三指标 CRITIC／熵权诊断是两套分析，分别保留。",
+      "role": "historical",
+      "roleLabel": "方法参考",
+      "evidenceScope": "保留方法公式与文献；尚无对应的新数据计算入口。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "Shannon1948",
+          "text": "Shannon, C. E. A mathematical theory of communication. Bell System Technical Journal 27, 379–423 (1948).",
+          "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+          "methods": [
+            "21",
+            "24",
+            "A4"
+          ],
+          "note": ""
+        },
+        {
+          "id": "old15",
+          "text": "Diakoulaki, D., Mavrotas, G. & Papayannakis, L. Determining objective weights in multiple criteria problems: The CRITIC method. Computers & Operations Research 22, 763–770 (1995).",
+          "url": "https://doi.org/10.1016/0305-0548(94)00059-H",
+          "methods": [
+            "A4"
+          ]
+        },
+        {
+          "id": "old19",
+          "text": "Zhang, Q., Fan, J. & Gao, C. CRITID: enhancing CRITIC with advanced independence testing for robust multi-criteria decision-making. Scientific Reports 14, 25094 (2024).",
+          "url": "https://doi.org/10.1038/s41598-024-75992-z",
+          "methods": [
+            "A4"
+          ]
+        },
+        {
+          "id": "SzekelyRizzoBakirov2007",
+          "text": "Székely, G. J., Rizzo, M. L. & Bakirov, N. K. Measuring and testing dependence by correlation of distances. The Annals of Statistics 35, 2769–2794 (2007).",
+          "url": "https://doi.org/10.1214/009053607000000505",
+          "methods": [
+            "A4"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "historical_archive",
+      "statusLabel": "方法参考，尚未接入",
+      "runtimeModules": [
+        "ranking_sensitivity"
+      ],
+      "inputsRequired": [
+        "criterion_matrix",
+        "explicit_weight_method"
+      ],
+      "executionScope": "当前权重情景是敏感性；只有实现并记录相应赋权公式时才称CRITIC、熵权或CRITID。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "I_k=s_k\\sum_\\ell(1-\\rho_{k\\ell}),\n\\qquad\nw_k=\\frac{I_k}{\\sum_\\ell I_\\ell}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前权重情景是敏感性；只有实现并记录相应赋权公式时才称CRITIC、熵权或CRITID。"
+        },
+        {
+          "index": 2,
+          "latex": "p_{jk}=\\frac{z_{jk}}{\\sum_jz_{jk}},\n\\qquad\nH_k=-\\frac{\\sum_jp_{jk}\\log p_{jk}}{\\log N},",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前权重情景是敏感性；只有实现并记录相应赋权公式时才称CRITIC、熵权或CRITID。"
+        },
+        {
+          "index": 3,
+          "latex": "w_k=\\frac{1-H_k}{\\sum_\\ell(1-H_\\ell)}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前权重情景是敏感性；只有实现并记录相应赋权公式时才称CRITIC、熵权或CRITID。"
+        },
+        {
+          "index": 4,
+          "latex": "I_k^{\\mathrm{CRITID}}\n=\ns_k\\sum_\\ell(1-\\operatorname{dCor}_{k\\ell}).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前权重情景是敏感性；只有实现并记录相应赋权公式时才称CRITIC、熵权或CRITID。"
+        },
+        {
+          "index": 5,
+          "latex": "B_j=\\sum_sw_s\\max(E_{js},0),\n\\qquad\nA_j=\\sum_sw_s\\max(-E_{js},0),",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前权重情景是敏感性；只有实现并记录相应赋权公式时才称CRITIC、熵权或CRITID。"
+        },
+        {
+          "index": 6,
+          "latex": "Net_j(\\lambda)=B_j-\\lambda A_j.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "当前权重情景是敏感性；只有实现并记录相应赋权公式时才称CRITIC、熵权或CRITID。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "H05",
+      "originalId": "",
+      "title": "权重构成重抽样",
+      "question": "候选构成改变后，赋权是否仍稳定？",
+      "equations": [],
+      "symbols": "符号沿用各式中的原分析定义；相关参数为原工作版设置，非本次重新选择。",
+      "interpretation": "评估赋权对候选构成和菌株分组的敏感性。原 500 次重抽样属于权重诊断，未重拟合材料层模型。",
+      "role": "historical",
+      "roleLabel": "方法参考",
+      "evidenceScope": "保留方法公式与文献；尚无对应的新数据计算入口。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "Efron1979",
+          "text": "Efron, B. Bootstrap methods: Another look at the jackknife. The Annals of Statistics 7, 1–26 (1979).",
+          "url": "https://doi.org/10.1214/aos/1176344552",
+          "methods": [
+            "A5"
+          ],
+          "note": "bootstrap 的原始方法依据。引用应置于重抽样原则旁；项目以 Pattern 为块、500 次抽样和冻结上游结果为项目实际设置，原论文不为这三个设置背书。出版社 DOI 及官方托管论文入口经 Crossref 核实。"
+        }
+      ],
+      "status": "historical_archive",
+      "statusLabel": "方法参考，尚未接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "resampling_design",
+        "weight_estimation_pipeline"
+      ],
+      "executionScope": "权重构成重抽样保留，需要定义重抽样对象与完整权重重估流程。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathbf Z^{*(b)}\n=\n\\operatorname{stack}\n\\left(\n\\mathbf Z_{\\mathcal I_{g_1^{(b)}}},\n\\ldots,\n\\mathbf Z_{\\mathcal I_{g_G^{(b)}}}\n\\right),",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "权重构成重抽样保留，需要定义重抽样对象与完整权重重估流程。"
+        },
+        {
+          "index": 2,
+          "latex": "\\mathbf w^{*(b)}=\\mathcal A(\\mathbf Z^{*(b)}).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "权重构成重抽样保留，需要定义重抽样对象与完整权重重估流程。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "H06",
+      "originalId": "",
+      "title": "幅度加权 Rao 与图热核",
+      "question": "图覆盖的幅度权重及图平滑参数如何改变结构描述？",
+      "equations": [],
+      "symbols": "符号沿用各式中的原分析定义；相关参数为原工作版设置，非本次重新选择。",
+      "interpretation": "前者比较效应能量的图覆盖，后者考察图平滑协方差。幅度 Rao 已降级为敏感性结果；图热核的最优参数及比较结果单独报告。",
+      "role": "historical",
+      "roleLabel": "方法参考",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "Rao1982",
+          "text": "Rao, C. R. Diversity and dissimilarity coefficients: a unified approach. Theoretical Population Biology 21, 24–43 (1982).",
+          "url": "https://doi.org/10.1016/0040-5809(82)90004-1",
+          "methods": [
+            "20",
+            "A6"
+          ],
+          "note": ""
+        },
+        {
+          "id": "KondorLafferty2002",
+          "text": "Kondor, R. I. & Lafferty, J. Diffusion kernels on graphs and other discrete input spaces. In Proceedings of the Nineteenth International Conference on Machine Learning, 315–322 (2002).",
+          "url": "https://people.cs.uchicago.edu/~risi/papers/diffusion.html",
+          "methods": [
+            "A6"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "trait_graph",
+        "amplitude_weights"
+      ],
+      "executionScope": "需要图距离或拉普拉斯与幅度权重。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "q_{hs}\n=\n\\frac{\\beta_{hs}^{2}}{\\sum_t\\beta_{ht}^{2}},\n\\qquad\nQ_h=\\mathbf q_h^\\top\\mathbf D\\mathbf q_h.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要图距离或拉普拉斯与幅度权重。"
+        },
+        {
+          "index": 2,
+          "latex": "\\boldsymbol\\Omega(t)\n=\n\\mathbf U_L\n\\operatorname{diag}(e^{-t\\lambda_k})\n\\mathbf U_L^\\top.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要图距离或拉普拉斯与幅度权重。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "H07",
+      "originalId": "",
+      "title": "广义模态与局域化",
+      "question": "相对亲缘背景突出的模式是否仅集中在少数材料？",
+      "equations": [],
+      "symbols": "符号沿用各式中的原分析定义；相关参数为原工作版设置，非本次重新选择。",
+      "interpretation": "寻找相对于亲缘结构较突出的方向，并判断该方向是否主要集中于少数材料；保留为架构敏感性分析。",
+      "role": "historical",
+      "roleLabel": "方法参考",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "GolubReinsch1970",
+          "text": "Golub, G. H. & Reinsch, C. Singular value decomposition and least squares solutions. Numerische Mathematik 14, 403–420 (1970).",
+          "url": "https://doi.org/10.1007/BF02163027",
+          "methods": [
+            "3",
+            "15",
+            "18",
+            "A7"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "kinship",
+        "pattern_kernel"
+      ],
+      "executionScope": "需要模式核和亲缘背景的广义特征分解。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathbf K_R\\mathbf v\n=\n\\lambda\\mathbf K_K\\mathbf v.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要模式核和亲缘背景的广义特征分解。"
+        },
+        {
+          "index": 2,
+          "latex": "\\mathbf W=\\mathbf Q\\boldsymbol\\Gamma^{-1/2},\n\\qquad\n\\mathbf M=\\mathbf W^\\top\\mathbf K_R\\mathbf W.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要模式核和亲缘背景的广义特征分解。"
+        },
+        {
+          "index": 3,
+          "latex": "p_i=\\frac{v_i^2}{\\sum_jv_j^2},\n\\qquad\nIPR=\\sum_ip_i^2,\n\\qquad\nPR=\\frac1{IPR}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要模式核和亲缘背景的广义特征分解。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "H08",
+      "originalId": "",
+      "title": "精确二阶交互核",
+      "question": "怎样构造所有二阶交互的整体核，而不用显式列出全部交互列？",
+      "equations": [],
+      "symbols": "符号沿用各式中的原分析定义；相关参数为原工作版设置，非本次重新选择。",
+      "interpretation": "无需逐一生成全部二阶交互列，即可计算对应 Gram 矩阵，用于整体非加性架构比较。",
+      "role": "historical",
+      "roleLabel": "方法参考",
+      "evidenceScope": "保留方法公式与文献；尚无对应的新数据计算入口。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "historical_archive",
+      "statusLabel": "方法参考，尚未接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "standardized_haplotype_matrix",
+        "joint_interaction_model"
+      ],
+      "executionScope": "精确二阶交互核恒等式完整保留；当前自动候选榜不把核值当组合效应。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathbf K_{AA}\n=\n\\frac12\n\\left[\n(\\mathbf Z\\mathbf Z^\\top)\\circ(\\mathbf Z\\mathbf Z^\\top)\n-\n(\\mathbf Z\\circ\\mathbf Z)(\\mathbf Z\\circ\\mathbf Z)^\\top\n\\right].",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "精确二阶交互核恒等式完整保留；当前自动候选榜不把核值当组合效应。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "H09",
+      "originalId": "",
+      "title": "匹配滤波与多菌株联合能量",
+      "question": "怎样在相关噪声中提取与指定模板一致的响应分量？",
+      "equations": [
+        "a_j = D(\\widehat\\beta_j/s_j),\\quad \\Omega_j=(D V_j D)^{-1}",
+        "T_{h,\\mathbf c}\n=\n\\frac{\\mathbf c^\\top\\boldsymbol\\Omega\\mathbf a_h}\n{\\sqrt{\\mathbf c^\\top\\boldsymbol\\Omega\\mathbf c}},",
+        "Q_h=\\mathbf a_h^\\top\\boldsymbol\\Omega\\mathbf a_h,\n\\qquad\nQ_h^{\\mathrm{shape}}\n=\nQ_h-T_{h,\\mathbf1}^{2}.",
+        "\\operatorname{Align}\n=\n\\frac{\n(\\mathbf c_1^\\top\\boldsymbol\\Omega\\mathbf c_2)^2\n}{\n(\\mathbf c_1^\\top\\boldsymbol\\Omega\\mathbf c_1)\n(\\mathbf c_2^\\top\\boldsymbol\\Omega\\mathbf c_2)\n}."
+      ],
+      "symbols": "符号沿用各式中的原分析定义；相关参数为原工作版设置，非本次重新选择。",
+      "interpretation": "从相关误差模型中提取与指定形状一致的分量，分解共享方向与剩余形状能量。",
+      "role": "historical",
+      "roleLabel": "方法参考",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "old7",
+          "text": "Scharf, L. L. & Friedlander, B. Matched subspace detectors. IEEE Transactions on Signal Processing 42, 2146–2157 (1994).",
+          "url": "https://doi.org/10.1109/78.301849",
+          "methods": [
+            "A9"
+          ]
+        }
+      ],
+      "status": "exploratory_runnable",
+      "statusLabel": "探索模块可计算",
+      "runtimeModules": [
+        "matched_signal"
+      ],
+      "inputsRequired": [
+        "raw_adjusted_beta_and_se",
+        "native_mash_V"
+      ],
+      "executionScope": "新探索模块在z=调整效应/SE尺度上，以真实mash误差相关V白化并匹配模板；原√I尺度公式同时保留。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathbf a_h=\\sqrt{I_h}\\,\\widehat{\\boldsymbol\\beta}_h,\n\\qquad\n\\boldsymbol\\Omega=\\boldsymbol\\Sigma^{-1}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "新探索模块在z=调整效应/SE尺度上，以真实mash误差相关V白化并匹配模板；原√I尺度公式同时保留。"
+        },
+        {
+          "index": 2,
+          "latex": "T_{h,\\mathbf c}\n=\n\\frac{\\mathbf c^\\top\\boldsymbol\\Omega\\mathbf a_h}\n{\\sqrt{\\mathbf c^\\top\\boldsymbol\\Omega\\mathbf c}},",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "matched_signal"
+          ],
+          "scope": "新探索模块在z=调整效应/SE尺度上，以真实mash误差相关V白化并匹配模板；原√I尺度公式同时保留。"
+        },
+        {
+          "index": 3,
+          "latex": "Q_h=\\mathbf a_h^\\top\\boldsymbol\\Omega\\mathbf a_h,\n\\qquad\nQ_h^{\\mathrm{shape}}\n=\nQ_h-T_{h,\\mathbf1}^{2}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "matched_signal"
+          ],
+          "scope": "新探索模块在z=调整效应/SE尺度上，以真实mash误差相关V白化并匹配模板；原√I尺度公式同时保留。"
+        },
+        {
+          "index": 4,
+          "latex": "\\operatorname{Align}\n=\n\\frac{\n(\\mathbf c_1^\\top\\boldsymbol\\Omega\\mathbf c_2)^2\n}{\n(\\mathbf c_1^\\top\\boldsymbol\\Omega\\mathbf c_1)\n(\\mathbf c_2^\\top\\boldsymbol\\Omega\\mathbf c_2)\n}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "matched_signal"
+          ],
+          "scope": "新探索模块在z=调整效应/SE尺度上，以真实mash误差相关V白化并匹配模板；原√I尺度公式同时保留。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。",
+      "runtimeDefinitions": [
+        "\\mathbf a_h=\\mathbf D\\,(\\widehat{\\boldsymbol\\beta}_h/\\mathbf {SE}_h),\\quad \\mathbf V^*=\\mathbf D\\mathbf V\\mathbf D,\\quad\\boldsymbol\\Omega=(\\mathbf V^*)^{-1}.",
+        "\\mathbf D=\\operatorname{diag}(d_1,\\ldots,d_r),\\quad d_s\\in\\{-1,1\\}."
+      ],
+      "variantNote": "新项目采用噪声标准化尺度，并同步变换效应和相关矩阵；模板统计量只作响应结构描述。"
+    },
+    {
+      "id": "H10",
+      "originalId": "",
+      "title": "秩正态参考模型与稀疏混合模型预测",
+      "question": "秩正态变换或稀疏联合建模能否提高留出预测？",
+      "equations": [],
+      "symbols": "符号沿用各式中的原分析定义；相关参数为原工作版设置，非本次重新选择。",
+      "interpretation": "比较响应尺度变换和稀疏联合建模的预测表现。惩罚参数在训练内的亚群留出评价中选择，保留原嵌套验证结果。",
+      "role": "historical",
+      "roleLabel": "方法参考",
+      "evidenceScope": "保留方法公式与文献；尚无对应的新数据计算入口。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "Rakitsch2013",
+          "text": "Rakitsch, B., Lippert, C., Stegle, O. & Borgwardt, K. A Lasso multi-marker mixed model for association mapping with population structure correction. Bioinformatics 29, 206–214 (2013).",
+          "url": "https://doi.org/10.1093/bioinformatics/bts669",
+          "methods": [
+            "A10"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "historical_archive",
+      "statusLabel": "方法参考，尚未接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "training_validation_split",
+        "joint_predictive_model"
+      ],
+      "executionScope": "保留秩正态与稀疏混合预测支线；需要预先定义训练/验证拆分后运行。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "z_{is}\n=\n\\Phi^{-1}\n\\left(\n\\frac{\\operatorname{rank}_{\\mathrm{average}}(y_{is})}{n+1}\n\\right).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "保留秩正态与稀疏混合预测支线；需要预先定义训练/验证拆分后运行。"
+        },
+        {
+          "index": 2,
+          "latex": "\\widehat{\\mathbf b}_{\\lambda}\n=\n\\arg\\min_{\\mathbf b}\n\\left\\{\n\\frac1{2n}\\|\\mathbf y_r-\\mathbf X_r\\mathbf b\\|^2\n+\n\\lambda\\|\\mathbf b\\|_1\n\\right\\}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "保留秩正态与稀疏混合预测支线；需要预先定义训练/验证拆分后运行。"
+        },
+        {
+          "index": 3,
+          "latex": "\\lambda_{\\max}\n=\n\\frac{\\|\\mathbf X_r^\\top\\mathbf y_r\\|_\\infty}{n}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "保留秩正态与稀疏混合预测支线；需要预先定义训练/验证拆分后运行。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "H11",
+      "originalId": "",
+      "title": "有界响应与稳健损失检查",
+      "question": "预测是否适配有界病级，稳健损失与再校准是否有改善？",
+      "equations": [],
+      "symbols": "符号沿用各式中的原分析定义；相关参数为原工作版设置，非本次重新选择。",
+      "interpretation": "检查 Gaussian 预测的范围适配、比较稳健损失，并对已有留出预测作统一边界处理。位置—尺度再校准作为预测敏感性分析，与原预测进行配对比较。",
+      "role": "historical",
+      "roleLabel": "方法参考",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "Huber1964",
+          "text": "Huber, P. J. Robust estimation of a location parameter. The Annals of Mathematical Statistics 35, 73–101 (1964).",
+          "url": "https://doi.org/10.1214/aoms/1177703732",
+          "methods": [
+            "A11"
+          ],
+          "note": "直接支持二次—线性分段的 Huber 损失与稳健位置估计思想。并不支持此节另外的有界方差、裁剪和位置—尺度校准公式；引用放在 Huber 公式邻近。出版社 DOI/卷页经 Crossref 核实。"
+        },
+        {
+          "id": "BhatiaDavis2000",
+          "text": "Bhatia, R. & Davis, C. A better bound on the variance. The American Mathematical Monthly 107, 353–357 (2000).",
+          "url": "https://doi.org/10.1080/00029890.2000.12005203",
+          "methods": [
+            "A11"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "phenotype_bounds",
+        "heldout_predictions"
+      ],
+      "executionScope": "需要表型上下界、留出预测与再校准方案。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\operatorname{Var}(Y)\\le(4-\\mu)\\mu.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要表型上下界、留出预测与再校准方案。"
+        },
+        {
+          "index": 2,
+          "latex": "\\widehat y_{\\mathrm{bounded}}\n=\n\\min(4,\\max(0,\\widehat y)).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要表型上下界、留出预测与再校准方案。"
+        },
+        {
+          "index": 3,
+          "latex": "\\rho_\\delta(r)=\n\\begin{cases}\nr^2/2,&|r|\\le\\delta,\\\\\n\\delta(|r|-\\delta/2),&|r|>\\delta.\n\\end{cases}",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要表型上下界、留出预测与再校准方案。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "H12",
+      "originalId": "",
+      "title": "后验 RMS 的矩上界",
+      "question": "仅凭后验二阶矩，整体响应幅度最多能支持什么保守结论？",
+      "equations": [],
+      "symbols": "符号沿用各式中的原分析定义；相关参数为原工作版设置，非本次重新选择。",
+      "interpretation": "利用已保存的后验二阶矩描述整体幅度的保守上界，作为弱幅度分析的辅助量。",
+      "role": "historical",
+      "roleLabel": "方法参考",
+      "evidenceScope": "保留方法公式与文献；尚无对应的新数据计算入口。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "historical_archive",
+      "statusLabel": "方法参考，尚未接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "posterior_second_moments"
+      ],
+      "executionScope": "保留后验RMS矩界；当联合协方差可用时可直接计算目标。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "M_h\n=\n\\frac1{S_h}\n\\sum_s\n\\left(\\mu_{hs}^2+\\sigma_{hs}^2\\right)\n=\nE(RMS_h^2\\mid\\mathcal D).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "保留后验RMS矩界；当联合协方差可用时可直接计算目标。"
+        },
+        {
+          "index": 2,
+          "latex": "\\Pr(RMS_h\\le\\delta\\mid\\mathcal D)\n\\ge\n\\max\\left(0,1-\\frac{M_h}{\\delta^2}\\right).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "保留后验RMS矩界；当联合协方差可用时可直接计算目标。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "H13",
+      "originalId": "",
+      "title": "探索性得分检验与 ACAT 汇总",
+      "question": "探索性得分检验和跨检验汇总怎样计算？",
+      "equations": [],
+      "symbols": "符号沿用各式中的原分析定义；相关参数为原工作版设置，非本次重新选择。",
+      "interpretation": "近似得分与 ACAT 用于跨检验汇总比较；需声明各检验、权重及适用范围。",
+      "role": "historical",
+      "roleLabel": "方法参考",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "old13",
+          "text": "Liu, Y. et al. ACAT: A fast and powerful p value combination method for rare-variant analysis in sequencing studies. The American Journal of Human Genetics 104, 410–421 (2019).",
+          "url": "https://doi.org/10.1016/j.ajhg.2019.01.002",
+          "methods": [
+            "A13"
+          ]
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "score_test_inputs",
+        "valid_component_pvalues"
+      ],
+      "executionScope": "需要有效得分检验或来源明确的P 值及预先规定的合并集合。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "T_{\\mathrm{score}}\n=\n\\mathbf U^\\top\\mathbf I^+\\mathbf U,",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要有效得分检验或来源明确的P 值及预先规定的合并集合。"
+        },
+        {
+          "index": 2,
+          "latex": "T_{\\mathrm{ACAT}}\n=\n\\sum_kw_k\\tan\\{\\pi(1/2-p_k)\\},",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要有效得分检验或来源明确的P 值及预先规定的合并集合。"
+        },
+        {
+          "index": 3,
+          "latex": "p_{\\mathrm{ACAT}}\n=\n\\frac12-\\frac1\\pi\\arctan(T_{\\mathrm{ACAT}}).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要有效得分检验或来源明确的P 值及预先规定的合并集合。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "H14",
+      "originalId": "",
+      "title": "有限模拟阈值与配对检测器比较",
+      "question": "有限模拟精度下，怎样比较两种检测器的表现？",
+      "equations": [],
+      "symbols": "符号沿用各式中的原分析定义；相关参数为原工作版设置，非本次重新选择。",
+      "interpretation": "评价有限模拟次数下阈值的精度，并利用配对重复比较检测方法。保留为方法学校准附件，与候选本身的效应排名分别解释。",
+      "role": "historical",
+      "roleLabel": "方法参考",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "15"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "MorrisWhiteCrowther2019",
+          "text": "Morris, T. P., White, I. R. & Crowther, M. J. Using simulation studies to evaluate statistical methods. Statistics in Medicine 38, 2074–2102 (2019).",
+          "url": "https://doi.org/10.1002/sim.8086",
+          "methods": [
+            "29",
+            "A14"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "paired_simulation_results",
+        "simulation_design"
+      ],
+      "executionScope": "需要同一模拟单元上的配对检测器结果和重复设计。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\Pr\\{\\operatorname{Bin}(B,1-\\alpha)\\ge k\\}\n\\le\\varepsilon",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要同一模拟单元上的配对检测器结果和重复设计。"
+        },
+        {
+          "index": 2,
+          "latex": "\\widehat\\Delta\n=\n\\frac{n_{01}-n_{10}}B.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要同一模拟单元上的配对检测器结果和重复设计。"
+        },
+        {
+          "index": 3,
+          "latex": "n_{01}\n\\mid(n_{01}+n_{10})\n\\sim\n\\operatorname{Bin}(n_{01}+n_{10},1/2)",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "scope": "需要同一模拟单元上的配对检测器结果和重复设计。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "N01",
+      "title": "完整混合后验的恢复",
+      "question": "“贝叶斯恢复”本次实际恢复了什么？",
+      "equations": [],
+      "symbols": "w：每候选的后验分量权重；μk、sk：恢复到 B 原单位后的分量参数；s=0 是保留的点质量；F：完整 CDF。",
+      "interpretation": "从保存的完整混合后验计算均值、风险和区间，保留零点质量。",
+      "role": "current",
+      "roleLabel": "当前主线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "01"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "old2",
+          "text": "Urbut, S. M., Wang, G., Carbonetto, P. & Stephens, M. Flexible statistical methods for estimating and testing effects in genomic studies with multiple conditions. Nature Genetics 51, 187–195 (2019).",
+          "url": "https://doi.org/10.1038/s41588-018-0268-8",
+          "methods": [
+            "5"
+          ]
+        },
+        {
+          "id": "old16",
+          "text": "mashr developers. Introduction to mashr. 软件方法与实现文档.",
+          "url": "https://stephenslab.github.io/mashr/articles/intro_mash.html",
+          "methods": [
+            "5"
+          ]
+        }
+      ],
+      "status": "current_implemented",
+      "statusLabel": "当前可计算",
+      "runtimeModules": [
+        "association"
+      ],
+      "inputsRequired": [
+        "fitted_posterior_components"
+      ],
+      "executionScope": "完整混合分量恢复，保留点质量并核对原生均值、SD、lfsr。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "p_m(B_j\\mid\\mathcal D)=\\sum_k w_{jkm}\\,\\mathcal N(B_j;\\mu_{jkm},s_{jkm}^2),\\quad \\sum_k w_{jkm}=1.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association"
+          ],
+          "scope": "完整混合分量恢复，保留点质量并核对原生均值、SD、lfsr。"
+        },
+        {
+          "index": 2,
+          "latex": "F_{jm}(b)=\\sum_{k:s_k>0}w_k\\Phi((b-\\mu_k)/s_k)+\\sum_{k:s_k=0}w_k\\mathbf1(\\mu_k\\le b).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association"
+          ],
+          "scope": "完整混合分量恢复，保留点质量并核对原生均值、SD、lfsr。"
+        },
+        {
+          "index": 3,
+          "latex": "E_m(B_j)=\\sum_kw_k\\mu_k,\\quad \\operatorname{Var}_m(B_j)=\\sum_kw_k(s_k^2+\\mu_k^2)-E_m(B_j)^2.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association"
+          ],
+          "scope": "完整混合分量恢复，保留点质量并核对原生均值、SD、lfsr。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "N02",
+      "title": "精确分位数、方向风险与设置包络",
+      "question": "除了效应均值，区间与风险怎样读取？",
+      "equations": [],
+      "symbols": "a=.05：既定显示惯例；δ=0：当前抗病方向边界；Q05/Q95：各设置的分位数；L：保守下界；rmax：较大方向风险。",
+      "interpretation": "两设置各自显示 90% 中央可信区间；Q05 是单侧 95% 下界。跨设置取小下界和大风险是敏感性包络，不形成一个新混合后验，也不能把 min(Q05) 到 max(Q95) 标为单个模型的 90% 区间。当前 δ=0 只判断方向，尚未设定正的实用效应门槛。",
+      "role": "current",
+      "roleLabel": "当前主线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "01"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "current_implemented",
+      "statusLabel": "当前可计算",
+      "runtimeModules": [
+        "association"
+      ],
+      "inputsRequired": [
+        "fitted_posterior_components"
+      ],
+      "executionScope": "逐设置精确分位数和阈值风险，以及两设置敏感性包络。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "Q_{jm}(a)=\\inf\\{b:F_{jm}(b)\\ge a\\},\\quad CI_{90\\%,jm}=[Q_{jm}(0.05),Q_{jm}(0.95)].",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association"
+          ],
+          "scope": "逐设置精确分位数和阈值风险，以及两设置敏感性包络。"
+        },
+        {
+          "index": 2,
+          "latex": "r_{jm}(\\delta)=F_{jm}(\\delta),\\quad L_j=\\min_mQ_{jm}(0.05),\\quad r_j^{\\max}=\\max_mr_{jm}(0).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association"
+          ],
+          "scope": "逐设置精确分位数和阈值风险，以及两设置敏感性包络。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "N03",
+      "title": "后验下尾均值与阈值损失",
+      "question": "效应处于不利尾部时有多弱，距离指定目标还有多大缺口？",
+      "equations": [],
+      "symbols": "ES−：最弱 a 概率质量的平均效应；a=.05；(x)+=max(x,0)；Uδ：超过阈值的期望幅度；Dδ：未达阈值的期望缺口。",
+      "interpretation": "从完整混合后验计算；分位数落在点质量上时只使用填满 a 所需的部分质量。当前这些量属于补充效应信息，不进入现有主排序。δ=0 的尾部损失不能自动解释为实验成功或失败代价。",
+      "role": "current",
+      "roleLabel": "当前主线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "01"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "exploratory_runnable",
+      "statusLabel": "探索模块可计算",
+      "runtimeModules": [
+        "posterior_value"
+      ],
+      "inputsRequired": [
+        "fitted_posterior_components"
+      ],
+      "executionScope": "由完整混合计算最弱尾部平均效应、超过目标的期望幅度及未达目标缺口。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "ES^-_a(B)=a^{-1}\\int_0^aQ_B(u)\\,du.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "posterior_value"
+          ],
+          "scope": "由完整混合计算最弱尾部平均效应、超过目标的期望幅度及未达目标缺口。"
+        },
+        {
+          "index": 2,
+          "latex": "U_\\delta=E[(B-\\delta)_+],\\quad D_\\delta=E[(\\delta-B)_+],\\quad U_\\delta-D_\\delta=E(B)-\\delta.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "posterior_value"
+          ],
+          "scope": "由完整混合计算最弱尾部平均效应、超过目标的期望幅度及未达目标缺口。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "N04",
+      "title": "无权重 Pareto 综合支持层",
+      "question": "效应下界、方向风险和删除敏感性如何综合，而不随意设权重？",
+      "equations": [],
+      "symbols": "风险小、下界大、删除变化小分别较好；同一比较家族内逐层移去不受支配者。",
+      "interpretation": "Pareto 层同时比较风险、下界及可用的删除敏感性；主排名仍按效应均值。",
+      "role": "current",
+      "roleLabel": "当前主线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "01"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "current_implemented",
+      "statusLabel": "当前可计算",
+      "runtimeModules": [
+        "association",
+        "stability"
+      ],
+      "inputsRequired": [
+        "current_candidate_metrics"
+      ],
+      "executionScope": "风险、下界和已计算删除变化的Pareto分层，与效应名次并列。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathbf z_j=(r_j^{\\max},-L_j,V_j^{\\mathrm{LMM}}).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association",
+            "stability"
+          ],
+          "scope": "风险、下界和已计算删除变化的Pareto分层，与效应名次并列。"
+        },
+        {
+          "index": 2,
+          "latex": "a\\prec b\\iff z_{ak}\\le z_{bk}\\ \\forall k,\\quad z_{ak}<z_{bk}\\ \\text{for some }k.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association",
+            "stability"
+          ],
+          "scope": "风险、下界和已计算删除变化的Pareto分层，与效应名次并列。"
+        },
+        {
+          "index": 3,
+          "latex": "F_1=\\{j:\\nexists k\\text{ dominating }j\\};\\quad F_{\\ell+1}=\\operatorname{nondominated}(\\mathcal C\\setminus\\cup_{v\\le\\ell}F_v).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "association",
+            "stability"
+          ],
+          "scope": "风险、下界和已计算删除变化的Pareto分层，与效应名次并列。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "N05",
+      "title": "两种名单风险曲线",
+      "question": "“越选越多”的名单应怎样查看整体方向风险？",
+      "equations": [],
+      "symbols": "L：同家族、去重复证据单位并完整纳入并列组的名单；平均风险：每条关系的条件后验风险包络；R：期望错误数包络。",
+      "interpretation": "13 目录按效应降序构建名单，12 目录按风险升序构建名单；两者回答不同问题。曲线没有自动采纳截断值，也不是 BH q 值。用户改变列表排序后不能把原曲线冒充新排序的曲线；筛选后的即时风险若另算，须明确为当前显示子集的描述性包络。",
+      "role": "current",
+      "roleLabel": "当前主线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "01"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "id": "MullerParmigianiRice2007",
+          "text": "Müller, P., Parmigiani, G. & Rice, K. FDR and Bayesian multiple comparisons rules. In Bayesian Statistics 8, 349–370 (Oxford University Press, 2007).",
+          "url": "https://doi.org/10.1093/oso/9780199214655.003.0014",
+          "methods": [
+            "7"
+          ],
+          "note": ""
+        }
+      ],
+      "status": "exploratory_runnable",
+      "statusLabel": "探索模块可计算",
+      "runtimeModules": [
+        "list_risk"
+      ],
+      "inputsRequired": [
+        "fitted_posterior_components",
+        "candidate_order"
+      ],
+      "executionScope": "效应顺序和风险顺序各生成名单曲线；完整保留并列组、按唯一Pattern计数。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\bar r_{\\mathcal L}=|\\mathcal L|^{-1}\\sum_{j\\in\\mathcal L}\\max_mr_{jm}(0),\\quad R_{\\mathcal L}=\\sum_{j\\in\\mathcal L}\\max_mr_{jm}(0).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "list_risk"
+          ],
+          "scope": "效应顺序和风险顺序各生成名单曲线；完整保留并列组、按唯一Pattern计数。"
+        },
+        {
+          "index": 2,
+          "latex": "\\max_m\\left\\{|\\mathcal L|^{-1}\\sum_{j\\in\\mathcal L}r_{jm}(0)\\right\\}\\le\\bar r_{\\mathcal L}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "list_risk"
+          ],
+          "scope": "效应顺序和风险顺序各生成名单曲线；完整保留并列组、按唯一Pattern计数。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "N06",
+      "title": "后验分布抽样与数值检查",
+      "question": "直方图里的模拟值代表什么？",
+      "equations": [],
+      "symbols": "n=4096：每个后验抽样数；η=.05：单个后验 CDF 数值检查的错误概率；s=0 时直接取分量点值。",
+      "interpretation": "后验抽样用于数值检查；DKW 界衡量经验 CDF 的误差，不增加观测材料。",
+      "role": "support",
+      "roleLabel": "有效支线",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "01"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "exploratory_runnable",
+      "statusLabel": "探索模块可计算",
+      "runtimeModules": [
+        "posterior_check"
+      ],
+      "inputsRequired": [
+        "fitted_posterior_components"
+      ],
+      "executionScope": "确定种子从完整混合直接抽样；保存直方图、经验CDF误差和逐分布DKW检查。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "K\\sim\\operatorname{Categorical}(w_1,\\ldots,w_K),\\quad B\\mid K=k\\sim\\mathcal N(\\mu_k,s_k^2).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "posterior_check"
+          ],
+          "scope": "确定种子从完整混合直接抽样；保存直方图、经验CDF误差和逐分布DKW检查。"
+        },
+        {
+          "index": 2,
+          "latex": "\\epsilon_n=\\sqrt{\\log(2/\\eta)/(2n)}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "posterior_check"
+          ],
+          "scope": "确定种子从完整混合直接抽样；保存直方图、经验CDF误差和逐分布DKW检查。"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "B01",
+      "originalId": "",
+      "title": "联合后验的条件差异与协方差",
+      "question": "两条件的效应是否真的不同，而不只是分别显著？",
+      "equations": [
+        "\\hat{\\boldsymbol\\beta}_{O}\\mid\\boldsymbol\\beta_O\\sim N(\\boldsymbol\\beta_O,S_O),\\quad S_O=\\mathrm{diag}(s_O)V_O\\mathrm{diag}(s_O).",
+        "\\boldsymbol\\beta\\sim\\sum_k\\pi_kN(0,U_k),\\quad T_k=S_O+U_{k,OO}.",
+        "m_k=U_{k,:,O}T_k^{-1}\\hat\\beta_O,\\quad C_k=U_k-U_{k,:,O}T_k^{-1}U_{k,O,:}.",
+        "w_k\\propto\\pi_k|T_k|^{-1/2}\\exp\\{-\\tfrac12\\hat\\beta_O^TT_k^{-1}\\hat\\beta_O\\},\\quad\\sum_kw_k=1.",
+        "d=c^T\\beta\\mid y\\sim\\sum_kw_kN(c^Tm_k,c^TC_kc).",
+        "\\bar m=\\sum_kw_km_k,\\quad\\Sigma_{post}=\\sum_kw_k\\{C_k+(m_k-\\bar m)(m_k-\\bar m)^T\\}.",
+        "\\mathrm{Var}(\\beta_A-\\beta_B\\mid y)=\\Sigma_{AA}+\\Sigma_{BB}-2\\Sigma_{AB}."
+      ],
+      "symbols": "O：可估条件集合；s：效应SE；V：原生mash误差相关；U_k、π_k：拟合先验；w_k：条件后验权重；c：明确指定的对比系数。",
+      "interpretation": "从同一原生联合混合后验计算线性条件差异、区间和方向概率。目标条件缺失时不填0；SIMPLE/EM分别计算；相减前须明确量纲与方向。",
+      "role": "extension",
+      "roleLabel": "生物学支线扩展",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "biology"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "title": "mashr 官方方法与相关误差说明",
+          "url": "https://stephenslab.github.io/mashr/articles/intro_correlations.html",
+          "verification": "official documentation opened 2026-10-14"
+        }
+      ],
+      "status": "exploratory_runnable",
+      "statusLabel": "探索模块可计算",
+      "runtimeModules": [
+        "joint_contrasts"
+      ],
+      "inputsRequired": [
+        "native_mash_fit",
+        "adjusted_beta_SE",
+        "contrast_definition",
+        "commensurate_units"
+      ],
+      "executionScope": "在当前输入与明确配置满足时由新模块计算；实际状态见运行回执。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\hat{\\boldsymbol\\beta}_{O}\\mid\\boldsymbol\\beta_O\\sim N(\\boldsymbol\\beta_O,S_O),\\quad S_O=\\mathrm{diag}(s_O)V_O\\mathrm{diag}(s_O).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "joint_contrasts"
+          ],
+          "inputsRequired": [
+            "native_mash_fit",
+            "adjusted_beta_SE",
+            "contrast_definition",
+            "commensurate_units"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": "covariance"
+        },
+        {
+          "index": 2,
+          "latex": "\\boldsymbol\\beta\\sim\\sum_k\\pi_kN(0,U_k),\\quad T_k=S_O+U_{k,OO}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "joint_contrasts"
+          ],
+          "inputsRequired": [
+            "native_mash_fit",
+            "adjusted_beta_SE",
+            "contrast_definition",
+            "commensurate_units"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": "covariance"
+        },
+        {
+          "index": 3,
+          "latex": "m_k=U_{k,:,O}T_k^{-1}\\hat\\beta_O,\\quad C_k=U_k-U_{k,:,O}T_k^{-1}U_{k,O,:}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "joint_contrasts"
+          ],
+          "inputsRequired": [
+            "native_mash_fit",
+            "adjusted_beta_SE",
+            "contrast_definition",
+            "commensurate_units"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": "covariance"
+        },
+        {
+          "index": 4,
+          "latex": "w_k\\propto\\pi_k|T_k|^{-1/2}\\exp\\{-\\tfrac12\\hat\\beta_O^TT_k^{-1}\\hat\\beta_O\\},\\quad\\sum_kw_k=1.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "joint_contrasts"
+          ],
+          "inputsRequired": [
+            "native_mash_fit",
+            "adjusted_beta_SE",
+            "contrast_definition",
+            "commensurate_units"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": "covariance"
+        },
+        {
+          "index": 5,
+          "latex": "d=c^T\\beta\\mid y\\sim\\sum_kw_kN(c^Tm_k,c^TC_kc).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "joint_contrasts"
+          ],
+          "inputsRequired": [
+            "native_mash_fit",
+            "adjusted_beta_SE",
+            "contrast_definition",
+            "commensurate_units"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": "covariance"
+        },
+        {
+          "index": 6,
+          "latex": "\\bar m=\\sum_kw_km_k,\\quad\\Sigma_{post}=\\sum_kw_k\\{C_k+(m_k-\\bar m)(m_k-\\bar m)^T\\}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "joint_contrasts"
+          ],
+          "inputsRequired": [
+            "native_mash_fit",
+            "adjusted_beta_SE",
+            "contrast_definition",
+            "commensurate_units"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": "covariance"
+        },
+        {
+          "index": 7,
+          "latex": "\\mathrm{Var}(\\beta_A-\\beta_B\\mid y)=\\Sigma_{AA}+\\Sigma_{BB}-2\\Sigma_{AB}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "joint_contrasts"
+          ],
+          "inputsRequired": [
+            "native_mash_fit",
+            "adjusted_beta_SE",
+            "contrast_definition",
+            "commensurate_units"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": "covariance"
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "B02",
+      "originalId": "",
+      "title": "携带者亚群支持与条件可辨识性",
+      "question": "效应是否拥有跨亚群可比较的携带与非携带材料？",
+      "equations": [
+        "P=V_0^{-1},\\quad Q_D=P-PD(D^TPD)^+D^TP.",
+        "I_D(x)=x^TQ_Dx\\ge0,\\quad D_+=\\mathrm{span}(D,\\mathrm{subgroup\\ indicators}).",
+        "R_I=I_{D_+}(x)/I_D(x)\\quad(I_D(x)>0).",
+        "n_{g,1}=\\sum_i\\mathbf1(g_i=g,x_i>0,Y_i\\ observed),\\quad n_{g,0}=\\sum_i\\mathbf1(g_i=g,x_i=0,Y_i\\ observed)."
+      ],
+      "symbols": "V_0：保存的null协方差形状；D：上传协变量与截距；+：对真实列空间取广义逆；I：固定协方差下的设计信息；n：实际材料数量。",
+      "interpretation": "先检查每个亚群的携带/非携带重叠，再比较追加亚群调整前后的残余基因型信息。亚群频率集中不等于亚群特异功能。追加亚群调整为可辨识性诊断，未拟合亚群效应。",
+      "role": "extension",
+      "roleLabel": "生物学支线扩展",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "biology"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "exploratory_runnable",
+      "statusLabel": "探索模块可计算",
+      "runtimeModules": [
+        "subgroup_support"
+      ],
+      "inputsRequired": [
+        "haplotype",
+        "phenotype",
+        "subgroup",
+        "covariates_optional",
+        "saved_null_covariance"
+      ],
+      "executionScope": "在当前输入与明确配置满足时由新模块计算；实际状态见运行回执。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "P=V_0^{-1},\\quad Q_D=P-PD(D^TPD)^+D^TP.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "subgroup_support"
+          ],
+          "inputsRequired": [
+            "haplotype",
+            "phenotype",
+            "subgroup",
+            "covariates_optional",
+            "saved_null_covariance"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": null
+        },
+        {
+          "index": 2,
+          "latex": "I_D(x)=x^TQ_Dx\\ge0,\\quad D_+=\\mathrm{span}(D,\\mathrm{subgroup\\ indicators}).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "subgroup_support"
+          ],
+          "inputsRequired": [
+            "haplotype",
+            "phenotype",
+            "subgroup",
+            "covariates_optional",
+            "saved_null_covariance"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": null
+        },
+        {
+          "index": 3,
+          "latex": "R_I=I_{D_+}(x)/I_D(x)\\quad(I_D(x)>0).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "subgroup_support"
+          ],
+          "inputsRequired": [
+            "haplotype",
+            "phenotype",
+            "subgroup",
+            "covariates_optional",
+            "saved_null_covariance"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": null
+        },
+        {
+          "index": 4,
+          "latex": "n_{g,1}=\\sum_i\\mathbf1(g_i=g,x_i>0,Y_i\\ observed),\\quad n_{g,0}=\\sum_i\\mathbf1(g_i=g,x_i=0,Y_i\\ observed).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "subgroup_support"
+          ],
+          "inputsRequired": [
+            "haplotype",
+            "phenotype",
+            "subgroup",
+            "covariates_optional",
+            "saved_null_covariance"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": null
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "B03",
+      "originalId": "",
+      "title": "精确参考注释与共同携带归因边界",
+      "question": "候选只是未注释，还是有可追溯的参考映射？",
+      "equations": [
+        "\\mathcal A(h)=\\{a:a.\\mathrm{hap\\_id}=h\\},\\quad\\mathrm{reference\\ absence}\\not\\Rightarrow\\mathrm{novel\\ causal\\ gene}.",
+        "x_h=x_{h\\prime}\\Rightarrow\\mathrm{association\\ attribution}=\\{h,h\\prime,\\ldots\\}."
+      ],
+      "symbols": "A(h)：以精确HapID匹配的上传注释集合；需gene/OG ID、参考来源、版本；同一携带Pattern中的成员共享关联信号。",
+      "interpretation": "分别保留精确ID映射、OG映射、标签、参考缺失和重复冲突。已知参考重叠不证明机制，outside-reference不证明新基因。当前不调用未声明的外部映射。",
+      "role": "extension",
+      "roleLabel": "生物学支线扩展",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "biology"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "title": "Rice Annotation Project Database: 2008 update",
+          "doi": "10.1093/nar/gkm978",
+          "url": "https://doi.org/10.1093/nar/gkm978"
+        }
+      ],
+      "status": "exploratory_runnable",
+      "statusLabel": "探索模块可计算",
+      "runtimeModules": [
+        "annotation_discrimination"
+      ],
+      "inputsRequired": [
+        "annotation",
+        "reference_source",
+        "reference_version"
+      ],
+      "executionScope": "在当前输入与明确配置满足时由新模块计算；实际状态见运行回执。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathcal A(h)=\\{a:a.\\mathrm{hap\\_id}=h\\},\\quad\\mathrm{reference\\ absence}\\not\\Rightarrow\\mathrm{novel\\ causal\\ gene}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "annotation_discrimination"
+          ],
+          "inputsRequired": [
+            "annotation",
+            "reference_source",
+            "reference_version"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": null
+        },
+        {
+          "index": 2,
+          "latex": "x_h=x_{h\\prime}\\Rightarrow\\mathrm{association\\ attribution}=\\{h,h\\prime,\\ldots\\}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "annotation_discrimination"
+          ],
+          "inputsRequired": [
+            "annotation",
+            "reference_source",
+            "reference_version"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": null
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "B04",
+      "originalId": "",
+      "title": "连续响应谱：幅度、有效条件数与抵消",
+      "question": "同样的受影响条件数，是否来自相同的响应谱？",
+      "equations": [],
+      "symbols": "R：已定义可比较条件数量；β：同一标度的条件效应；p：绝对幅度构成；N_eff：等幅条件数的描述量；C：方向一致性。",
+      "interpretation": "从同量纲完整响应谱计算后验均值幅度、有效条件数与方向抵消；有利条件期望数采用 δ=0。",
+      "role": "extension",
+      "roleLabel": "生物学支线扩展",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "biology"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "title": "Hill (1973). Diversity and Evenness: A Unifying Notation and Its Consequences",
+          "url": "https://doi.org/10.2307/1934352"
+        }
+      ],
+      "status": "exploratory_runnable",
+      "statusLabel": "探索模块可计算",
+      "runtimeModules": [
+        "response_geometry"
+      ],
+      "inputsRequired": [
+        "complete_condition_profile",
+        "commensurate_units",
+        "saved_posterior_mean_and_optional_marginals"
+      ],
+      "executionScope": "从同量纲完整响应谱计算后验均值幅度、有效条件数与方向抵消；有利条件期望数采用 δ=0。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "RMS_g=\\sqrt{R^{-1}\\sum_s\\beta_{gs}^2}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "response_geometry"
+          ],
+          "inputsRequired": [
+            "complete_condition_profile",
+            "commensurate_units",
+            "saved_posterior_mean_and_optional_marginals"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": null,
+          "scope": "从同量纲完整响应谱计算后验均值幅度、有效条件数与方向抵消；有利条件期望数采用 δ=0。"
+        },
+        {
+          "index": 2,
+          "latex": "p_{gs}=|\\beta_{gs}|/\\sum_t|\\beta_{gt}|,\\quad N_{eff,g}=1/\\sum_sp_{gs}^2.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "response_geometry"
+          ],
+          "inputsRequired": [
+            "complete_condition_profile",
+            "commensurate_units",
+            "saved_posterior_mean_and_optional_marginals"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": null,
+          "scope": "从同量纲完整响应谱计算后验均值幅度、有效条件数与方向抵消；有利条件期望数采用 δ=0。"
+        },
+        {
+          "index": 3,
+          "latex": "C_g=\\left|\\sum_s\\beta_{gs}\\right|/\\sum_s|\\beta_{gs}|.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "response_geometry"
+          ],
+          "inputsRequired": [
+            "complete_condition_profile",
+            "commensurate_units",
+            "saved_posterior_mean_and_optional_marginals"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": null,
+          "scope": "从同量纲完整响应谱计算后验均值幅度、有效条件数与方向抵消；有利条件期望数采用 δ=0。"
+        },
+        {
+          "index": 4,
+          "latex": "E[N_g^{fav}\\mid y]=\\sum_sP(\\beta_{gs}^{fav}>\\delta_s\\mid y).",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "response_geometry"
+          ],
+          "inputsRequired": [
+            "complete_condition_profile",
+            "commensurate_units",
+            "saved_posterior_mean_and_optional_marginals"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": null,
+          "scope": "此处计算 δ=0 的期望有利条件数；正阈值覆盖沿用主分析的 coverage 输出。"
+        }
+      ],
+      "runtimeView": "crossdisciplinary",
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "B05",
+      "originalId": "",
+      "title": "模型设置之间的符号状态共享质量",
+      "question": "SIMPLE与EM在哪些条件给出相似的方向支持？",
+      "equations": [],
+      "symbols": "P、Q：同数据两套模型设置的三状态分布；零点质量保留；S/E：SIMPLE/EM。",
+      "interpretation": "对同一模式与条件的两套保存后验计算三状态差异及共享质量，逐条件报告共享有利质量。",
+      "role": "extension",
+      "roleLabel": "生物学支线扩展",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "biology"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "title": "mashr 官方方法与相关误差说明",
+          "url": "https://stephenslab.github.io/mashr/articles/intro_correlations.html",
+          "verification": "official documentation opened 2026-10-14"
+        }
+      ],
+      "status": "exploratory_runnable",
+      "statusLabel": "探索模块可计算",
+      "runtimeModules": [
+        "sign_state_agreement"
+      ],
+      "inputsRequired": [
+        "two_matched_saved_marginal_posteriors",
+        "same_effect_definition"
+      ],
+      "executionScope": "对同一模式与条件的两套保存后验计算三状态差异及共享质量，逐条件报告共享有利质量。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "z\\in\\{-,0,+\\},\\quad TV(P,Q)=\\tfrac12\\sum_z|P(z)-Q(z)|.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "sign_state_agreement"
+          ],
+          "inputsRequired": [
+            "two_matched_saved_marginal_posteriors",
+            "same_effect_definition"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": null,
+          "scope": "对同一模式与条件的两套保存后验计算三状态差异及共享质量，逐条件报告共享有利质量。"
+        },
+        {
+          "index": 2,
+          "latex": "1-TV(P,Q)=\\sum_z\\min\\{P(z),Q(z)\\}.",
+          "status": "runnable_expression_or_declared_variant",
+          "runtimeModules": [
+            "sign_state_agreement"
+          ],
+          "inputsRequired": [
+            "two_matched_saved_marginal_posteriors",
+            "same_effect_definition"
+          ],
+          "sourcePaths": [],
+          "executionState": "conditional_on_required_inputs",
+          "demoWidget": null,
+          "scope": "对同一模式与条件的两套保存后验计算三状态差异及共享质量，逐条件报告共享有利质量。"
+        },
+        {
+          "index": 3,
+          "latex": "B_g^{fav,shared}=\\sum_s\\min\\{P_S(\\beta_{gs}^{fav}>0),P_E(\\beta_{gs}^{fav}>0)\\}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "two_matched_saved_marginal_posteriors",
+            "same_effect_definition"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_automatically_aggregated",
+          "demoWidget": null,
+          "scope": "当前输出逐条件共享有利质量；此跨条件求和公式保留，未自动汇总。"
+        }
+      ],
+      "runtimeView": "crossdisciplinary",
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "B06",
+      "originalId": "",
+      "title": "ExactOG多表型集合关联与混合卡方校准",
+      "question": "同一ExactOG的多个独立携带模式是否共同关联多个响应轴？",
+      "equations": [],
+      "symbols": "G：去重载体集合；Σ_G/Σ_P：基因型/表型核；K：亲缘；V_G/V_E：多表型方差；λ_j：null下白化二次型谱。",
+      "interpretation": "Multi-SKAT 用亲缘和表型核检验集合关联；通用计算入口尚未接入。",
+      "role": "extension",
+      "roleLabel": "生物学支线扩展",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "biology"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "title": "Dutta et al. 2019. Multi-SKAT: General framework to test for rare variant association with multiple phenotypes",
+          "doi": "10.1002/gepi.22156",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6330125/",
+          "verification": "primary paper checked 2026-10-14"
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "ExactOG_mapping",
+        "independent_carrier_patterns",
+        "kinship",
+        "multivariate_null_variance",
+        "calibrated_kernel_score_engine"
+      ],
+      "executionScope": "方法公式参考；当前通用工作站没有执行此专用模型。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "Y=CB+G\\Gamma+E,\\quad\\mathrm{vec}(\\Gamma)\\sim N(0,\\tau\\Sigma_P\\otimes\\Sigma_G).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "ExactOG_mapping",
+            "independent_carrier_patterns",
+            "kinship",
+            "multivariate_null_variance",
+            "calibrated_kernel_score_engine"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 2,
+          "latex": "\\mathrm{vec}(E)\\sim N(0,V_G\\otimes K+V_E\\otimes I_n).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "ExactOG_mapping",
+            "independent_carrier_patterns",
+            "kinship",
+            "multivariate_null_variance",
+            "calibrated_kernel_score_engine"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 3,
+          "latex": "Q=r^TAr\\overset{H_0}{\\sim}\\sum_j\\lambda_j\\chi^2_{1,j}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "ExactOG_mapping",
+            "independent_carrier_patterns",
+            "kinship",
+            "multivariate_null_variance",
+            "calibrated_kernel_score_engine"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 4,
+          "latex": "\\mathrm{test\\ family}=\\{\\mathrm{ExactOG}\\times\\mathrm{declared\\ phenotype\\ kernel}\\}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "ExactOG_mapping",
+            "independent_carrier_patterns",
+            "kinship",
+            "multivariate_null_variance",
+            "calibrated_kernel_score_engine"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "B07",
+      "originalId": "",
+      "title": "集合得分贡献与有效贡献者数",
+      "question": "集合信号集中在一个携带模式，还是分布于多个成员？",
+      "equations": [],
+      "symbols": "Q_gj：同一线性核下可加得分贡献；p：贡献构成；0log0取0。",
+      "interpretation": "得分可加分解描述信号集中程度。QFraction不是PIP，累计95%得分不是95%可信集；不能据此认定因果成员。",
+      "role": "extension",
+      "roleLabel": "生物学支线扩展",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "biology"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "title": "Dutta et al. 2019. Multi-SKAT: General framework to test for rare variant association with multiple phenotypes",
+          "doi": "10.1002/gepi.22156",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6330125/",
+          "verification": "primary paper checked 2026-10-14"
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "actual_set_score",
+        "exact_linear_kernel_contributions"
+      ],
+      "executionScope": "方法公式参考；当前通用工作站没有执行此专用模型。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "Q_g=\\sum_jQ_{gj}\\quad\\mathrm{under\\ the\\ declared\\ linear\\ kernel}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "actual_set_score",
+            "exact_linear_kernel_contributions"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 2,
+          "latex": "p_{gj}=Q_{gj}/Q_g,\\quad Q_g>0.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "actual_set_score",
+            "exact_linear_kernel_contributions"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 3,
+          "latex": "N_{Shannon}=\\exp\\{-\\sum_jp_j\\log p_j\\},\\quad N_{part}=1/\\sum_jp_j^2.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "actual_set_score",
+            "exact_linear_kernel_contributions"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 4,
+          "latex": "\\mathrm{cumulative\\ QFraction}\\ne\\mathrm{posterior\\ credible\\ set\\ probability}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "actual_set_score",
+            "exact_linear_kernel_contributions"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "B08",
+      "originalId": "",
+      "title": "亲缘感知的多表型精确白化",
+      "question": "条件定位是否保留原多表型和材料协方差？",
+      "equations": [],
+      "symbols": "R：按名称对齐的表型维度；vec按R列优先；Q2为Aw列空间的正交补；Zg为集合载体矩阵。",
+      "interpretation": "联合回归的白化需使用同名同维的表型、遗传与残差协方差。",
+      "role": "extension",
+      "roleLabel": "生物学支线扩展",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "biology"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "named_multivariate_phenotypes",
+        "V_G",
+        "V_E",
+        "kinship",
+        "covariates",
+        "ExactOG_carrier_matrix"
+      ],
+      "executionScope": "方法公式参考；当前通用工作站没有执行此专用模型。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "y=\\mathrm{vec}(Y),\\quad V_0=V_G\\otimes K+V_E\\otimes I_n.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "named_multivariate_phenotypes",
+            "V_G",
+            "V_E",
+            "kinship",
+            "covariates",
+            "ExactOG_carrier_matrix"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 2,
+          "latex": "A=I_R\\otimes C,\\quad D_g=I_R\\otimes Z_g.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "named_multivariate_phenotypes",
+            "V_G",
+            "V_E",
+            "kinship",
+            "covariates",
+            "ExactOG_carrier_matrix"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 3,
+          "latex": "V_0=LL^T,\\quad y_w=L^{-1}y,\\quad A_w=L^{-1}A,\\quad D_w=L^{-1}D_g.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "named_multivariate_phenotypes",
+            "V_G",
+            "V_E",
+            "kinship",
+            "covariates",
+            "ExactOG_carrier_matrix"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 4,
+          "latex": "y^*=Q_2^Ty_w,\\quad X_g^*=Q_2^TD_w,\\quad y^*=X_g^*\\beta_g+\\varepsilon,\\ \\varepsilon\\sim N(0,I).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "named_multivariate_phenotypes",
+            "V_G",
+            "V_E",
+            "kinship",
+            "covariates",
+            "ExactOG_carrier_matrix"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "B09",
+      "originalId": "",
+      "title": "条件SuSiE定位、PIP和可信集",
+      "question": "边际得分最高的成员在联合条件回归中是否仍被支持？",
+      "equations": [],
+      "symbols": "α_lj：slot在系数j的后验质量；c_l：历史扩展中的slot活跃概率；h：同Pattern的多轴系数集合；q：声明可信度。",
+      "interpretation": "SuSiE支持相关变量定位不确定性。活跃slot扩展及Pattern聚合PIP属于项目模型，不能冒充通用susieR默认公式。当前没有白化输入、slot后验或校准回执，不生成PIP。",
+      "role": "extension",
+      "roleLabel": "生物学支线扩展",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "biology"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "title": "Wang et al. 2020. A simple new approach to variable selection in regression, with application to genetic fine mapping",
+          "doi": "10.1111/rssb.12388",
+          "url": "https://stephenslab.github.io/susieR/",
+          "verification": "official implementation and primary paper abstract checked 2026-10-14"
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "whitened_joint_regression",
+        "saved_slot_posteriors",
+        "activity_model",
+        "CS_purity_and_coverage_audit"
+      ],
+      "executionScope": "方法公式参考；当前通用工作站没有执行此专用模型。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\beta_g=\\sum_{\\ell=1}^{L_g}b_\\ell\\quad\\mathrm{(single\\ effect\\ slots)}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "whitened_joint_regression",
+            "saved_slot_posteriors",
+            "activity_model",
+            "CS_purity_and_coverage_audit"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 2,
+          "latex": "PIP_j=1-\\prod_\\ell(1-c_\\ell\\alpha_{\\ell j}).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "whitened_joint_regression",
+            "saved_slot_posteriors",
+            "activity_model",
+            "CS_purity_and_coverage_audit"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 3,
+          "latex": "PIP_h=1-\\prod_\\ell\\{1-c_\\ell\\sum_{j\\in h}\\alpha_{\\ell j}\\}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "whitened_joint_regression",
+            "saved_slot_posteriors",
+            "activity_model",
+            "CS_purity_and_coverage_audit"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 4,
+          "latex": "\\rho\\sim\\mathrm{Beta}(1,1)\\quad\\mathrm{(historical\\ active\\ slot\\ extension)}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "whitened_joint_regression",
+            "saved_slot_posteriors",
+            "activity_model",
+            "CS_purity_and_coverage_audit"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 5,
+          "latex": "P(\\mathcal{CS}\\ \\mathrm{contains\\ an\\ effect}\\mid y,\\mathrm{model})\\ge q.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "whitened_joint_regression",
+            "saved_slot_posteriors",
+            "activity_model",
+            "CS_purity_and_coverage_audit"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "B10",
+      "originalId": "",
+      "title": "可信定位集的经验覆盖检验",
+      "question": "名义可信度在当前亲缘和载体结构下是否校准？",
+      "equations": [],
+      "symbols": "B：实际模拟重复数；T：模拟真实效应变量；CS：相同完整分析流程产生的集合。",
+      "interpretation": "校准需要保持真实依赖结构并重跑完整定位流程。检查coverage、集合大小与失败率；后验抽样CDF检查不替代可信集覆盖检验。",
+      "role": "extension",
+      "roleLabel": "生物学支线扩展",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "biology"
+      ],
+      "sourcePaths": [],
+      "references": [
+        {
+          "title": "Wang et al. 2020. A simple new approach to variable selection in regression, with application to genetic fine mapping",
+          "doi": "10.1111/rssb.12388",
+          "url": "https://stephenslab.github.io/susieR/",
+          "verification": "official implementation and primary paper abstract checked 2026-10-14"
+        }
+      ],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "simulation_architecture",
+        "full_localization_pipeline",
+        "replicate_receipts"
+      ],
+      "executionScope": "方法公式参考；当前通用工作站没有执行此专用模型。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\widehat{Coverage}(q)=B^{-1}\\sum_{b=1}^B\\mathbf1\\{\\mathcal{CS}^{(b)}_q\\cap\\mathcal T^{(b)}\\ne\\varnothing\\}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "simulation_architecture",
+            "full_localization_pipeline",
+            "replicate_receipts"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 2,
+          "latex": "\\mathrm{MCSE}(\\hat p)\\simeq\\sqrt{\\hat p(1-\\hat p)/B}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "simulation_architecture",
+            "full_localization_pipeline",
+            "replicate_receipts"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 3,
+          "latex": "\\mathrm{simulate}\\mid\\{K,V_G,V_E,Z_g,C,\\mathrm{architecture}\\}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "simulation_architecture",
+            "full_localization_pipeline",
+            "replicate_receipts"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "B11",
+      "originalId": "",
+      "title": "合法配置替代与非高斯模型尺度",
+      "question": "组合收益和成员移除能否在同一合法配置与背景分布中比较？",
+      "equations": [],
+      "symbols": "F/h：实际经审计的响应family/link；C：遗传配置；Q：声明背景分布；reference为同一模型合法基准。",
+      "interpretation": "成员withdrawal是模型反事实比较，不等于基因敲除。不同link上系数不能直接当作原病害分数差；需要原尺度预测与合法编码。",
+      "role": "extension",
+      "roleLabel": "生物学支线扩展",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "biology"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "actual_nonGaussian_model",
+        "legal_configuration_encoding",
+        "background_distribution",
+        "posterior_draws"
+      ],
+      "executionScope": "方法公式参考；当前通用工作站没有执行此专用模型。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "Y_{is}\\sim F_s(\\mu_{is},\\phi_s),\\quad h_s(\\mu_{is})=\\alpha_s+c_i^T\\gamma_s+\\sum_pz_{ip}b_{ps}+u_{is}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "actual_nonGaussian_model",
+            "legal_configuration_encoding",
+            "background_distribution",
+            "posterior_draws"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 2,
+          "latex": "B_s(C;Q)=E_Q\\{m_s(C_{ref},b)-m_s(C,b)\\}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "actual_nonGaussian_model",
+            "legal_configuration_encoding",
+            "background_distribution",
+            "posterior_draws"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 3,
+          "latex": "\\Delta_{j|C}=B_s(C;Q)-B_s(C\\setminus j;Q)\\quad\\mathrm{only\\ if\\ both\\ configurations\\ legal}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "actual_nonGaussian_model",
+            "legal_configuration_encoding",
+            "background_distribution",
+            "posterior_draws"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "B12",
+      "originalId": "",
+      "title": "成员角色、替代与抵消的贡献几何",
+      "question": "净效应较弱是否掩盖了方向相反的成员贡献？",
+      "equations": [],
+      "symbols": "C_j：合法同模型成员贡献随机变量；T：其逐抽样和；期望须来自同一联合抽样，不得拼接独立边际。",
+      "interpretation": "区分主导/分散、替代、缓冲、条件显现与抵消。贡献几何本身不证明非加性、分子协同或干预必要性。",
+      "role": "extension",
+      "roleLabel": "生物学支线扩展",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "biology"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "joint_member_contribution_draws",
+        "legal_withdrawal_models"
+      ],
+      "executionScope": "方法公式参考；当前通用工作站没有执行此专用模型。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "s_j=E|C_j|/\\sum_kE|C_k|.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "joint_member_contribution_draws",
+            "legal_withdrawal_models"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 2,
+          "latex": "N_{eff}=\\exp(-\\sum_js_j\\log s_j),\\quad N_2=1/\\sum_js_j^2.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "joint_member_contribution_draws",
+            "legal_withdrawal_models"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 3,
+          "latex": "\\mathrm{Cancellation}=1-E|T|/\\sum_jE|C_j|\\quad(T=\\sum_jC_j).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "joint_member_contribution_draws",
+            "legal_withdrawal_models"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 4,
+          "latex": "\\mathrm{ContextEfficiency}_j=\\{E|T|-E|T-C_j|\\}/E|C_j|.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "joint_member_contribution_draws",
+            "legal_withdrawal_models"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "B13",
+      "originalId": "",
+      "title": "真非加性资格与竞争解释",
+      "question": "组合现象能否超越加性、载体相关和非线性link解释？",
+      "equations": [],
+      "symbols": "M0/M1：同输入同family/link的竞争模型；heldout需按宿主/病原依赖分块；θ为显式交互。",
+      "interpretation": "交互分析需区分非加性项、相关代理及模型尺度；组合效应更强不能单独证明上位性。",
+      "role": "extension",
+      "roleLabel": "生物学支线扩展",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "biology"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "explicit_interaction_models",
+        "LD_competing_model",
+        "link_audit",
+        "blocked_validation"
+      ],
+      "executionScope": "方法公式参考；当前通用工作站没有执行此专用模型。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\mathcal M_0:\\eta=C\\gamma+Xb,\\quad\\mathcal M_1:\\eta=C\\gamma+Xb+\\sum_{j<k}\\theta_{jk}x_jx_k.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "explicit_interaction_models",
+            "LD_competing_model",
+            "link_audit",
+            "blocked_validation"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 2,
+          "latex": "E(Y)=h^{-1}(\\eta)\\quad\\mathrm{nonlinear\\ link\\ can\\ create\\ response\\ scale\\ nonadditivity}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "explicit_interaction_models",
+            "LD_competing_model",
+            "link_audit",
+            "blocked_validation"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 3,
+          "latex": "\\Delta LPD=LPD_{heldout}(\\mathcal M_1)-LPD_{heldout}(\\mathcal M_0).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "explicit_interaction_models",
+            "LD_competing_model",
+            "link_audit",
+            "blocked_validation"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "B14",
+      "originalId": "",
+      "title": "宿主与病原依赖结构中的泛化",
+      "question": "候选效应能否迁移到未参与拟合的背景？",
+      "equations": [],
+      "symbols": "H_g：整宿主亚群或病原谱系留出；B=C_*-V_*tV_t^-1C_t；每fold重新训练所需模型与标度。",
+      "interpretation": "主样本内材料删除稳定性与跨背景预测泛化回答不同问题。随机拆Pattern×条件单元不能替代宿主或谱系分块验证。",
+      "role": "extension",
+      "roleLabel": "生物学支线扩展",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "biology"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "block_labels",
+        "predictive_model",
+        "training_only_covariance_learning",
+        "heldout_predictions"
+      ],
+      "executionScope": "方法公式参考；当前通用工作站没有执行此专用模型。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "\\Delta LPD_g=\\sum_{i\\in\\mathcal H_g}\\{\\log p(y_i|y_{-g},\\mathcal M_{full})-\\log p(y_i|y_{-g},\\mathcal M_{background})\\}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "block_labels",
+            "predictive_model",
+            "training_only_covariance_learning",
+            "heldout_predictions"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 2,
+          "latex": "\\hat y_*=C_*\\hat\\gamma+V_{*t}V_t^{-1}(y_t-C_t\\hat\\gamma).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "block_labels",
+            "predictive_model",
+            "training_only_covariance_learning",
+            "heldout_predictions"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 3,
+          "latex": "\\Sigma_*=V_{**}-V_{*t}V_t^{-1}V_{t*}+B(C_t^TV_t^{-1}C_t)^{-1}B^T.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "block_labels",
+            "predictive_model",
+            "training_only_covariance_learning",
+            "heldout_predictions"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    },
+    {
+      "id": "B15",
+      "originalId": "",
+      "title": "双图与现今响应结构的演化解释边界",
+      "question": "宿主和病原结构耦合是否支持唯一演化历史？",
+      "equations": [],
+      "symbols": "LH/LP：经资格审计的宿主/病原图；F：当前双侧响应矩阵；能量描述图上变化尺度。",
+      "interpretation": "保守、逆转、趋同、返回相容模式保留为问题。现今结构不能识别祖先状态、独立重复起源、突变率或共同进化循环；双图尚未执行时不填补历史。",
+      "role": "extension",
+      "roleLabel": "生物学支线扩展",
+      "evidenceScope": "当前模块与公式的适用范围见执行映射。",
+      "topicIds": [
+        "biology"
+      ],
+      "sourcePaths": [],
+      "references": [],
+      "status": "needs_inputs",
+      "statusLabel": "补充专用输入后接入",
+      "runtimeModules": [],
+      "inputsRequired": [
+        "qualified_host_graph",
+        "pathogen_graph",
+        "aligned_response_matrix",
+        "ancestral_or_time_evidence_for_history"
+      ],
+      "executionScope": "方法公式参考；当前通用工作站没有执行此专用模型。",
+      "archiveLink": "/archive",
+      "newProjectScope": "计算范围由本卡执行映射和当前输入确定。",
+      "formulaCoverage": [
+        {
+          "index": 1,
+          "latex": "L_H=U_H\\Lambda_HU_H^T,\\quad L_P=U_P\\Lambda_PU_P^T.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "qualified_host_graph",
+            "pathogen_graph",
+            "aligned_response_matrix",
+            "ancestral_or_time_evidence_for_history"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 2,
+          "latex": "\\hat F=U_H^TFU_P,\\quad\\mathcal E_H=\\mathrm{tr}(F^TL_HF),\\quad\\mathcal E_P=\\mathrm{tr}(FL_PF^T).",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "qualified_host_graph",
+            "pathogen_graph",
+            "aligned_response_matrix",
+            "ancestral_or_time_evidence_for_history"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        },
+        {
+          "index": 3,
+          "latex": "\\mathrm{cross\\ sectional\\ response\\ similarity}\\not\\Rightarrow\\mathrm{independent\\ origins\\ or\\ causal\\ coevolution}.",
+          "status": "preserved_original_expression",
+          "runtimeModules": [],
+          "inputsRequired": [
+            "qualified_host_graph",
+            "pathogen_graph",
+            "aligned_response_matrix",
+            "ancestral_or_time_evidence_for_history"
+          ],
+          "sourcePaths": [],
+          "executionState": "not_executed_in_current_workstation",
+          "demoWidget": null
+        }
+      ],
+      "equationCoverageNote": "公式与可执行模块分别标注。"
+    }
+  ],
+  "statusLabels": {
+    "current_implemented": "当前可计算",
+    "exploratory_runnable": "探索模块可计算",
+    "needs_inputs": "补充专用输入后接入",
+    "historical_archive": "方法参考，尚未接入"
+  },
+  "counts": {
+    "cards": 65,
+    "equations": 237,
+    "by_status": {
+      "current_implemented": 14,
+      "exploratory_runnable": 11,
+      "needs_inputs": 29,
+      "historical_archive": 11
+    }
+  },
+  "preservation": {},
+  "executionRule": "按研究问题选择模块；具体公式的可计算范围见执行映射。",
+  "sourceDocument": "docs/METHODS.md",
+  "referenceSource": "docs/METHODS.md",
+  "referenceNote": "各方法条目列出文献及适用范围。",
+  "biologySources": [],
+  "public_scope": "Formulas and method references are retained; private execution excerpts and study results are excluded.",
+  "sourcePaths": []
+}

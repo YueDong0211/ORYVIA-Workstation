@@ -1,0 +1,6 @@
+##gff-version 3
+#!genome-build-accession custom:oryvia_demo_v1
+##sequence-region 1 1 1000000
+1	synthetic	gene	500	1400	.	+	.	ID=gene_synthetic_01;Name=Demo_gene_1
+1	synthetic	gene	1600	1900	.	-	.	ID=gene_synthetic_02;Name=Demo_gene_2
+1	synthetic	gene	2600	3300	.	+	.	ID=gene_synthetic_03;Name=Demo_gene_3

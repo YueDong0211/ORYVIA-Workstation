@@ -1,0 +1,1 @@
+All 360 original model effect/P pairs. The horizontal coordinate is the signed original effect in simulated trait units; the vertical coordinate is −log10(P). Triangles identify planted effects, circle colours distinguish the signs of estimated null effects. The panel does not represent posterior significance.

@@ -1,0 +1,177 @@
+{
+  "synthetic": true,
+  "backend": "Python / Matplotlib",
+  "purpose": "Software demonstration; no study findings",
+  "archetype": "quantitative grid",
+  "width_mm": 183,
+  "dpi": 300,
+  "pdf_fonttype": 42,
+  "sources": [
+    "https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/",
+    "https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/"
+  ],
+  "privacy": "No private plotting templates or study input files are included.",
+  "figures": [
+    {
+      "id": "effect",
+      "synthetic": true,
+      "source": {
+        "result_sha256": "7f941f23687c29818277f3af52d7ccdaaae39da77528254409387e7a02085c33",
+        "selected": "Seven largest posterior means, deterministic tie-break by Pattern; 7/360 shown",
+        "posterior": "Native single-trait empirical-Bayes normal mixture; exact mixture quantiles"
+      },
+      "formats": [
+        "png",
+        "svg",
+        "pdf",
+        "tiff"
+      ],
+      "files": {
+        "png": {
+          "path": "effect.png",
+          "sha256": "34038659fc0b6588420a7d9a3d883f2cd2ac76c6a3ef2b69518cfd60931b04e0"
+        },
+        "svg": {
+          "path": "effect.svg",
+          "sha256": "7aced51084a8994b4ac360b435dfd97d3bc8ca25b9a7775b1b118392f516b378"
+        },
+        "pdf": {
+          "path": "effect.pdf",
+          "sha256": "7583b3e744561f24724084d7164cb9cbe6d24a6367f8e5fe2f7e77a3b21d940c"
+        },
+        "tiff": {
+          "path": "effect.tiff",
+          "sha256": "9e3446d1e4613e2160b5f8a973ba7fd97b90d0e323d1852db3ab5af9fa7f3a58"
+        }
+      },
+      "qa": {
+        "alignment": "PASS",
+        "collision": "PASS",
+        "minimum_text_pt": 6.5
+      }
+    },
+    {
+      "id": "association",
+      "synthetic": true,
+      "source": {
+        "result_sha256": "7f941f23687c29818277f3af52d7ccdaaae39da77528254409387e7a02085c33",
+        "normalized_sha256": "5cb773001eaa97689c42abf668bf3548a92c5370d38c3c840ed5e983bb9bb60e",
+        "coordinates": "Simulated genomic positions assigned in input order; not biological loci",
+        "selection": "All 360 tests; no threshold or filtering",
+        "qq_axes": "Separate observed and expected ranges; reference line is y=x; saved quantiles unchanged"
+      },
+      "formats": [
+        "png",
+        "svg",
+        "pdf",
+        "tiff"
+      ],
+      "files": {
+        "png": {
+          "path": "association.png",
+          "sha256": "7b7172d3cbed1d5ea0c48d0269f31941e4392e4a129cfeb7f6535abbf800f659"
+        },
+        "svg": {
+          "path": "association.svg",
+          "sha256": "4935f5732963d1ee524bd0dacf950f90733fac68c764da6a156b9c1f095495bd"
+        },
+        "pdf": {
+          "path": "association.pdf",
+          "sha256": "03b4521ed8d235f7f5dee1481c460b8acebad6de4716de7cf6c583c2ffdc4278"
+        },
+        "tiff": {
+          "path": "association.tiff",
+          "sha256": "0e6e606d7e53007a3ae67651964d8fdb466558bd391450567bda357ddd2533ce"
+        }
+      },
+      "qa": {
+        "alignment": "PASS",
+        "collision": "PASS",
+        "minimum_text_pt": 6.5
+      }
+    },
+    {
+      "id": "trait_correlation",
+      "synthetic": true,
+      "source": {
+        "input": "demo/phenotype.tsv",
+        "input_sha256": "8bbac92e4601016a815052c9b338b1c699f3d0102ff8eff0297571ff78d99194",
+        "graph_result_sha256": "bfa20142771ed6b34669000cf9232ae4675e2fd564b746a98b412683438e0db8",
+        "computed_by": "phenotype_graph.analyze",
+        "diagonal": "Shown as self-correlation 1; graph storage uses diagonal 0 for adjacency",
+        "selection": "All four traits and all complete sample rows; upper duplicate triangle masked",
+        "labels": "Rounded to two decimals; rounded negative zero is displayed as 0.00; stored correlations remain unchanged"
+      },
+      "formats": [
+        "png",
+        "svg",
+        "pdf",
+        "tiff"
+      ],
+      "files": {
+        "png": {
+          "path": "trait_correlation.png",
+          "sha256": "17c23c8083559f5bc16b20c26cd4579b8669a9b17011164711f4e8331ef8c7cd"
+        },
+        "svg": {
+          "path": "trait_correlation.svg",
+          "sha256": "d45ccfe2ea9fe0eba4d55d9ff1b02c38b9198886f6875f93b7a025e016c28cc8"
+        },
+        "pdf": {
+          "path": "trait_correlation.pdf",
+          "sha256": "4feb1d8766782acbf126da6f8368ff431fa03665cd7c12cb319db857aa66c892"
+        },
+        "tiff": {
+          "path": "trait_correlation.tiff",
+          "sha256": "4d2052d8d282b59f7d8f86a05f80c691207b924e92ab8a944bf19977b54dc448"
+        }
+      },
+      "qa": {
+        "alignment": "NOT APPLICABLE",
+        "collision": "PASS",
+        "minimum_text_pt": 6.5
+      }
+    }
+  ],
+  "qa_directory": "sources/qa",
+  "seed": 20261015,
+  "source_generator": "sources/generate_scientific_previews.py",
+  "source_files": [
+    {
+      "path": "sources/synthetic_input.json",
+      "sha256": "a55776ed851514b7f9b86f861bb4c10e48cf09409e7a7f77ce801f84fa87bd66"
+    },
+    {
+      "path": "sources/simulation_truth.json",
+      "sha256": "df0be60a5603f0e32187276884f221d3c527bd31d5a98deee18f3ff02da94273"
+    },
+    {
+      "path": "sources/synthetic_result.json",
+      "sha256": "7f941f23687c29818277f3af52d7ccdaaae39da77528254409387e7a02085c33"
+    },
+    {
+      "path": "sources/effect_selected_rows.json",
+      "sha256": "0f218c2e7bb3cbdef93ad784704d32d884d86121da42e4fee72bf3d7e822780d"
+    },
+    {
+      "path": "sources/gwas_source.json",
+      "sha256": "d1404c75f9de72f5be0a0b6e395481a5611b94b9d12d681e044dc9730bf4d698"
+    },
+    {
+      "path": "sources/association_display_rows.json",
+      "sha256": "d245e989cfbf384d3dde93b55daed039bc6fee772e76fa05d3d9f57d38e8d621"
+    },
+    {
+      "path": "sources/trait_graph_result.json",
+      "sha256": "bfa20142771ed6b34669000cf9232ae4675e2fd564b746a98b412683438e0db8"
+    },
+    {
+      "path": "sources/phenotype.tsv",
+      "sha256": "8bbac92e4601016a815052c9b338b1c699f3d0102ff8eff0297571ff78d99194"
+    }
+  ],
+  "hash_scope": {
+    "file_sha256": "SHA-256 of Git-normalized publication bytes",
+    "normalized_sha256": "SHA-256 of the embedded GWAS source_text encoded as UTF-8"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "study_design": {
+    "metadata": [
+      {
+        "trait_id": "height_control_cm",
+        "phenotype": "height",
+        "environment": "control",
+        "unit": "cm",
+        "scale": "original"
+      },
+      {
+        "trait_id": "height_stress_cm",
+        "phenotype": "height",
+        "environment": "stress",
+        "unit": "cm",
+        "scale": "original"
+      }
+    ],
+    "contrasts": [
+      {
+        "id": "height_change_cm",
+        "baseline": "height_control_cm",
+        "target": "height_stress_cm",
+        "effect_direction": "unknown"
+      }
+    ],
+    "include_original": true
+  }
+}

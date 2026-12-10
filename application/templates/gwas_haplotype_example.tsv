@@ -1,0 +1,4 @@
+haplotype_id	block_id	phase	trait	model	beta	se	p_value	effect_unit	effect_direction
+SIM_HAP_01	SIM_BLOCK_01	source_reported	synthetic_trait	Hap_MLM	-0.60	0.19	0.0016	synthetic_score_carrier1_vs0	lower
+SIM_HAP_02	SIM_BLOCK_02	source_reported	synthetic_trait	Hap_MLM	0.03	0.22	0.892	synthetic_score_carrier1_vs0	lower
+SIM_HAP_03	SIM_BLOCK_03	source_reported	synthetic_trait	Hap_MLM	-0.09	0.18	0.617	synthetic_score_carrier1_vs0	lower

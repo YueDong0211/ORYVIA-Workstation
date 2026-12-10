@@ -1,0 +1,97 @@
+/* Botanical navigation with clear task hierarchy, roomy controls and local preferences. */
+/* Closing visibility fades for 280 ms. Release its hit area immediately so a
+   following header click opens the tools instead of hitting the old backdrop. */
+#navigatorOverlay:not(.is-open){pointer-events:none}
+#navigatorOverlay.is-open{pointer-events:auto}
+#navigatorOverlay.navigation-crafted .navigator-panel{grid-template-rows:auto auto auto minmax(0,1fr) auto;column-gap:28px;background:#112d24!important;box-shadow:0 30px 100px #00181080,inset 0 1px #ffffdf20!important}
+#navigatorOverlay.navigation-crafted .navigator-panel:before{height:240px;opacity:.22;background-image:linear-gradient(90deg,#112d24,transparent 70%),linear-gradient(0deg,#112d24,transparent),url('media/oryvia-botanical-editorial.webp');background-position:50% 40%;filter:saturate(.7)}
+#navigatorOverlay.navigation-crafted .navigator-head{margin-bottom:19px}
+#navigatorOverlay.navigation-crafted .navigator-head h2{font-size:var(--text-2xl);letter-spacing:-.025em;font-weight:var(--weight-heading);margin-top:8px;font-family:var(--font-sans)}
+#navigatorOverlay.navigation-crafted .navigator-head p{color:#bacdbf;font-size:var(--text-sm)}
+#navigatorOverlay.navigation-crafted .app-search{margin-bottom:14px;background:#0a211bd4!important;border-color:#c5d8ba4a!important;padding-right:7px;min-height:57px}
+#navigatorOverlay.navigation-crafted .app-search>span{font-size:22px}
+#navigatorOverlay.navigation-crafted .navcraft-clear{display:grid;place-items:center;width:38px;height:38px;min-width:38px;min-height:38px;border:0;background:transparent;color:#c5d4bf;border-radius:var(--radius-md);padding:9px;cursor:pointer}
+#navigatorOverlay.navigation-crafted .navcraft-clear[hidden]{display:none}
+#navigatorOverlay.navigation-crafted .navcraft-clear:hover{background:#e0eac216}
+.navcraft-toolbar{grid-column:1/-1;grid-row:3;display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid #d5e0be20}
+.navcraft-scopes,.navcraft-views{display:flex;align-items:center;gap:4px;min-width:0}
+.navcraft-views{padding:3px;background:#071e172f;border:1px solid #cbdaba2b;border-radius:10px}
+.navcraft-toolbar button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 12px;border:1px solid transparent;background:transparent;color:#b9ccba;font:inherit;font-size:var(--text-base);border-radius:var(--radius-md);cursor:pointer;white-space:nowrap}
+.navcraft-toolbar svg,.navcraft-clear svg{width:17px;height:17px;flex-shrink:0}
+.navcraft-toolbar button[aria-pressed=true]{background:#d8e5bd;color:#254333;border-color:#e2ebcd}
+.navcraft-toolbar button:not([aria-pressed=true]):hover{background:#e6ecd20b;color:#eef2dd}
+.navcraft-toolbar .navcraft-views button{padding:7px;min-width:34px;min-height:32px}
+#navigatorOverlay.navigation-crafted .menu-categories{grid-row:4;padding-top:0;border-color:#d4e1bf23}
+#navigatorOverlay.navigation-crafted .menu-categories button{font-size:var(--text-base);min-height:45px;line-height:1.6;padding:10px 13px;border-radius:9px}
+#navigatorOverlay.navigation-crafted .menu-categories button[aria-pressed=true]{background:#d4e1b716;color:#e4eccd;border-color:#b3c8953c;box-shadow:inset 2px 0 #d4e3ad}
+#navigatorOverlay.navigation-crafted .navigator-grid{grid-row:4;gap:12px!important;align-content:start;padding-right:9px}
+#navigatorOverlay.navigation-crafted .navigator-tile.navcraft-card{position:relative;display:block;padding:0!important;min-height:141px!important;border-radius:13px!important;border-color:#cbdcb62f!important;background:var(--color-surface);overflow:hidden;transition:border-color var(--duration-fast),background var(--duration-fast)!important}
+#navigatorOverlay.navigation-crafted .navcraft-card[data-current=true]{border-color:#d5e5ad85!important;box-shadow:inset 0 -2px #d5e5ad70}
+#navigatorOverlay.navigation-crafted .navcraft-open{display:grid;grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:12px;row-gap:7px;align-items:start;width:100%;height:100%;min-height:141px;background:transparent;border:0;padding:18px 43px 18px 17px;color:inherit;text-align:left;font:inherit;cursor:pointer;border-radius:var(--radius-lg);box-sizing:border-box}
+#navigatorOverlay.navigation-crafted .navcraft-card .application-icon{width:36px;height:37px;background:#cfdfb70b!important;border-color:#d1e2be29;color:#cfddba!important;grid-column:1;grid-row:1/3;border-radius:10px}
+#navigatorOverlay.navigation-crafted .navcraft-card strong{line-height:1.55!important;font-size:var(--text-sm)!important;font-weight:550!important;letter-spacing:0}
+#navigatorOverlay.navigation-crafted .navcraft-card small{color:#adbfaf!important;line-height:1.7!important;font-size:11.5px!important}
+#navigatorOverlay.navigation-crafted .navcraft-bookmark{position:absolute;right:7px;top:9px;display:grid;place-items:center;width:32px;min-width:32px;height:32px;min-height:32px;padding:7px;color:#a9c2a1;background:transparent;border:0;border-radius:var(--radius-md);cursor:pointer}
+#navigatorOverlay.navigation-crafted .navcraft-bookmark svg{width:17px;height:17px;fill:transparent;transition:fill var(--duration-fast)}
+#navigatorOverlay.navigation-crafted .navcraft-bookmark[aria-pressed=true]{color:#dbe9b5;background:#dce9b412}
+#navigatorOverlay.navigation-crafted .navcraft-bookmark[aria-pressed=true] svg{fill:#dbe9b54d}
+#navigatorOverlay.navigation-crafted .navcraft-bookmark:hover{color:#f2f2d4;background:#e1ebc821}
+#navigatorOverlay.navigation-crafted .navcraft-open:focus-visible,#navigatorOverlay.navigation-crafted .navcraft-bookmark:focus-visible{outline:2px solid #e3eabf;outline-offset:-3px}
+#navigatorOverlay.navigation-crafted .menu-empty{grid-row:4;display:flex;flex-direction:column;gap:18px;align-items:flex-start;color:#c5d5bf}
+#navigatorOverlay.navigation-crafted .menu-empty[hidden]{display:none}
+.navcraft-reset{font:inherit;font-size:var(--text-xs);line-height:1.7;border:1px solid #ceddbc55;color:#e3ecca;background:#bbd49b10;padding:9px 14px;border-radius:var(--radius-md);cursor:pointer;min-height:40px}
+#navigatorOverlay.navigation-crafted .navigator-foot{grid-row:5;padding-top:14px;margin-top:17px;gap:14px}
+#navigatorOverlay.navigation-crafted .navigator-foot>span{margin-left:auto;font-size:10px;opacity:.8;max-width:none}
+.navcraft-count{color:#cbd9bb;font-size:11px;min-width:max-content;border-left:1px solid #ccdab82b;padding-left:14px;line-height:1.7}
+#navigatorOverlay.navigation-crafted [data-tool-layout=list] .navigator-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#navigatorOverlay.navigation-crafted [data-tool-layout=list] .navcraft-card,#navigatorOverlay.navigation-crafted [data-tool-layout=list] .navcraft-open{min-height:95px!important}
+#navigatorOverlay.navigation-crafted [data-tool-layout=list] .navcraft-open{padding-block:14px;row-gap:3px}
+#navigatorOverlay.navigation-crafted [data-tool-layout=list] .navcraft-card .application-icon{width:32px;height:33px}
+#navigation .navcraft-group{margin:17px 10px 5px;letter-spacing:.1em;font-size:9px;line-height:1.6;color:#85a492;font-weight:500}
+#navigation [data-primary-nav=true]{min-height:41px!important;margin:2px 0!important}
+#navcraftAllTools{display:flex;align-items:center;gap:14px;text-align:left;margin-top:12px;border:1px solid #c7d9b436!important;background:#c8dcb20a!important;border-radius:9px;min-height:42px;flex:0 0 42px;color:#d4dfc2;padding:10px 12px;font:13px/1.5 'Segoe UI','Microsoft YaHei',sans-serif;cursor:pointer}
+#navcraftAllTools i{display:flex;flex:0 0 21px}#navcraftAllTools svg{width:21px;height:21px}
+#navcraftAllTools .nav-name{font:inherit;color:inherit;background:none;padding:0;margin:0}
+#navcraftAllTools:hover{background:#c8dcb21c!important}#navcraftAllTools:focus-visible{outline:2px solid #dfebbb;outline-offset:2px}
+#navigation{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#4e735a transparent;min-height:0}
+#touchTaskDock span svg{width:21px;height:21px;display:block;margin:auto}
+@media(min-width:1025px){body:not(.oryvia-at-home) .sidebar{overflow-y:hidden}body:not(.oryvia-at-home) #navigation{flex:1 1 auto;align-content:start;flex-shrink:1}body:not(.oryvia-at-home) .sidebar-bottom{flex:0 0 auto;padding-top:16px}body:not(.oryvia-at-home):not([data-nav-pinned=true]):not([data-nav-reveal=true]) #navigation .navcraft-group{height:1px;padding:0;margin:10px 12px;background:#aec59f24;color:transparent;overflow:hidden}body:not(.oryvia-at-home):not([data-nav-pinned=true]):not([data-nav-reveal=true]) #navcraftAllTools{justify-content:center;padding:10px 8px}body:not(.oryvia-at-home):not([data-nav-pinned=true]):not([data-nav-reveal=true]) #navcraftAllTools .nav-name{display:none}}
+@media(max-width:1024px){#navcraftAllTools{display:none}}
+@media(max-width:1100px){#navigatorOverlay.navigation-crafted .navigator-panel{column-gap:20px}#navigatorOverlay.navigation-crafted .navcraft-card,#navigatorOverlay.navigation-crafted .navcraft-open{min-height:131px!important}}
+@media(max-width:760px){
+ #navigatorOverlay.navigation-crafted .navigator-panel{grid-template-rows:auto auto auto auto minmax(0,1fr) auto;padding:20px 17px 14px;height:calc(100dvh - 20px);max-height:calc(100dvh - 20px)!important}
+ #navigatorOverlay.navigation-crafted .navigator-head{margin-bottom:15px}
+ #navigatorOverlay.navigation-crafted .navigator-head h2{font-size:var(--text-xl);margin-block:6px 4px;font-family:var(--font-sans);font-weight:var(--weight-heading)}
+ #navigatorOverlay.navigation-crafted .navigator-head p{font-size:var(--text-xs);max-width:27em}
+ #navigatorOverlay.navigation-crafted .app-search{margin-bottom:11px;min-height:51px}
+ .navcraft-toolbar{grid-column:1;grid-row:3;margin-bottom:11px;padding-bottom:12px;gap:6px}
+ .navcraft-toolbar button{font-size:var(--text-base);padding:8px 10px;min-height:38px;gap:6px}
+ .navcraft-toolbar .navcraft-views button{padding:6px;min-width:30px}
+ .navcraft-toolbar svg{width:15px;height:15px}
+ #navigatorOverlay.navigation-crafted .menu-categories{grid-row:4;margin:0 0 8px;padding:0 0 7px;gap:6px;scrollbar-width:none}
+ #navigatorOverlay.navigation-crafted .menu-categories button{font-size:var(--text-base);min-height:40px;padding:8px 11px}
+ #navigatorOverlay.navigation-crafted .navigator-grid{grid-row:5;grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ #navigatorOverlay.navigation-crafted .navcraft-card,#navigatorOverlay.navigation-crafted .navcraft-open{min-height:109px!important}
+ #navigatorOverlay.navigation-crafted .navcraft-open{padding:17px 48px 16px 16px;column-gap:13px;row-gap:4px}
+ #navigatorOverlay.navigation-crafted .navcraft-card strong{font-size:var(--text-sm)!important}
+ #navigatorOverlay.navigation-crafted .navcraft-card small{font-size:11.5px!important}
+ #navigatorOverlay.navigation-crafted .navcraft-bookmark{width:40px;height:40px;min-width:40px;min-height:40px;right:4px;top:5px;padding:11px}
+ #navigatorOverlay.navigation-crafted .menu-empty{grid-row:5;padding:20px 11px}
+ #navigatorOverlay.navigation-crafted .navigator-foot{grid-row:6;margin-top:12px;padding-top:11px;justify-content:space-between;gap:12px}
+ #navigatorOverlay.navigation-crafted .navigator-foot>span{display:none}
+ .navcraft-count{font-size:11px;border:0;padding:0}
+ #navigatorOverlay.navigation-crafted [data-tool-layout=list] .navigator-grid{grid-template-columns:minmax(0,1fr)!important}
+ #navigatorOverlay.navigation-crafted [data-tool-layout=list] .navcraft-card,#navigatorOverlay.navigation-crafted [data-tool-layout=list] .navcraft-open{min-height:86px!important}
+}
+@media(max-width:410px){.navcraft-scopes{gap:2px}.navcraft-scopes button{padding-inline:8px;gap:5px}.navcraft-scopes svg{display:none}.navcraft-views{padding:2px}#navigatorOverlay.navigation-crafted .navigator-head p{max-width:23em;font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){#navigatorOverlay.navigation-crafted *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Rail foot: the motion switch and the feedback link each sit on their own line (the shell
+   sets the column), with a fixed gap; the labels wrap inside their own box at any rail width. */
+body .sidebar-bottom > .motion-toggle,
+body .sidebar-bottom > .oryvia-feedback-link {
+  margin: 0;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}

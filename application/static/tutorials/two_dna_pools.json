@@ -1,0 +1,95 @@
+{
+  "schema": "oryvia.research_task.v1",
+  "module": "method_library",
+  "request": {
+    "method_id": "observation_likelihood",
+    "synthetic": true,
+    "config": {
+      "kind": "two_dna_pools"
+    },
+    "payload": {
+      "provenance": {
+        "synthetic": true
+      },
+      "pool_design": {
+        "molecule": "DNA",
+        "sampling": "biallelic_molecule_counts",
+        "independent_reads_and_libraries": true,
+        "weight_source": "Equal genomic DNA contributions in this simulated design.",
+        "read_filter": "Simulated independent molecules passing the two-allele read filter.",
+        "mode": "phenotype_tails",
+        "confidence": "0.95",
+        "locus": {
+          "assembly": "simulation",
+          "chrom": "1",
+          "position": 125,
+          "ref": "A",
+          "alt": "G"
+        },
+        "pools": [
+          {
+            "id": "High",
+            "library": "library-H",
+            "read_ref": "A",
+            "read_alt": "G",
+            "ref_count": 18,
+            "alt_count": 42,
+            "e01": "1/100",
+            "e10": "2/100",
+            "calibration": "Fixed simulated read-error channel.",
+            "members": [
+              {
+                "id": "H1",
+                "ploidy": 2,
+                "weight": 1
+              },
+              {
+                "id": "H2",
+                "ploidy": 2,
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "id": "Low",
+            "library": "library-L",
+            "read_ref": "A",
+            "read_alt": "G",
+            "ref_count": 40,
+            "alt_count": 20,
+            "e01": "1/100",
+            "e10": "2/100",
+            "calibration": "Fixed simulated read-error channel.",
+            "members": [
+              {
+                "id": "L1",
+                "ploidy": 2,
+                "weight": 1
+              },
+              {
+                "id": "L2",
+                "ploidy": 2,
+                "weight": 1
+              }
+            ]
+          }
+        ],
+        "tails": {
+          "trait": "synthetic plant height",
+          "unit": "cm",
+          "source_population": "simulated plant population",
+          "high_min": 120,
+          "low_max": 90,
+          "high_pool": "High",
+          "low_pool": "Low"
+        },
+        "source_null": {
+          "model": "independent_allele_copies",
+          "common_alt_frequency": "1/2",
+          "frequency_source": "Fixed generating frequency under the simulated null.",
+          "assumptions_confirmed": true
+        }
+      }
+    }
+  }
+}

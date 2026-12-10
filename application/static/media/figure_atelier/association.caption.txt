@@ -1,0 +1,1 @@
+Manhattan plot of all 360 saved association P values. Genomic positions and chromosome labels are simulated. Triangles identify the planted nonzero effects using the saved simulation truth. No significance cutoff or display filtering is applied.

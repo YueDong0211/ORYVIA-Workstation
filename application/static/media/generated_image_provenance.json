@@ -1,0 +1,51 @@
+{
+  "file": "rice-leaf-generated-v1.png",
+  "type": "AI-generated botanical photograph",
+  "purpose": "Static fallback and optional visual scene",
+  "tool": "Built-in image_gen",
+  "width": 1672,
+  "height": 941,
+  "sha256": "aee2879cbc5199147f114dc7f202547d98feee7d965e81f841600ce4efae0918",
+  "prompt": "Photorealistic natural rice-leaf macro with dew and a golden panicle in a dawn paddy; landscape16:9, realistic botanical texture, open left composition, no text, labels, logo or mechanism claims.",
+  "original": "local-source",
+  "workstation_scenes": [
+    {
+      "file": "home-panicle.webp",
+      "art_direction": "Cultivated rice and a fine grass panicle in raking studio light on dark jade paper.",
+      "width": 1402,
+      "height": 1122,
+      "sha256": "39bb78dbadcfa6c6b682e40f8f28e74910ce09ea0a335a2e714d2caa8ee5e7bd",
+      "medium": "AI-generated editorial illustration",
+      "tool": "Built-in image generation",
+      "purpose": "Decorative interface artwork"
+    },
+    {
+      "file": "home-field.webp",
+      "art_direction": "An aerial study of field plots with a diagonal irrigation embankment in jade and straw tones.",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "6ff0fff882e526d8fc73fa3119d2940acae6a13a457f15cc33891cf340ec7e78",
+      "medium": "AI-generated editorial illustration",
+      "tool": "Built-in image generation",
+      "purpose": "Decorative interface artwork"
+    },
+    {
+      "file": "home-leaf.webp",
+      "art_direction": "Transmitted light on a rice blade, showing parallel veins and fine transverse connections.",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "b7be0f3b0c5a0de5185a0783eea43a073754578a6ddde799cb39739c2559a4fb",
+      "medium": "AI-generated editorial illustration",
+      "tool": "Built-in image generation",
+      "purpose": "Decorative interface artwork"
+    },
+    {
+      "file": "workspace-field-detail.webp",
+      "derived_from": "home-field.webp",
+      "width": 480,
+      "height": 320,
+      "sha256": "25cbcff5df1eb4408182378b7a886d7ded4489dc74126a88bb3ff3e4f146f34d",
+      "purpose": "Small navigation rail background"
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "schema": "oryvia.tutorials.v1",
+  "lessons": [
+    {
+      "id": "import",
+      "view": "intake",
+      "views": [
+        "intake",
+        "sources",
+        "data"
+      ],
+      "template": "tutorial_phenotype_columns.xlsx",
+      "title": {
+        "zh-Hans": "导入文件与调整行列",
+        "zh-Hant": "匯入檔案與調整行列",
+        "en": "Import files and map columns",
+        "fr": "Importer et organiser les données",
+        "es": "Importar archivos y asignar columnas",
+        "eu-BI": "Inportau fitxategiak eta antolatu zutabeak",
+        "ca": "Importa fitxers i assigna columnes"
+      },
+      "steps": [
+        {
+          "zh-Hans": "先选择表型数据。支持 Excel、CSV 和 TSV 文件；基因型也可以选择 VCF。",
+          "zh-Hant": "先選擇表型資料。支援 Excel、CSV 和 TSV 檔案；基因型也可以選擇 VCF。",
+          "en": "Choose phenotype data. Excel, CSV and TSV tables are supported. Genotypes can also be supplied as VCF.",
+          "fr": "Choisissez les phénotypes. Les tableaux Excel, CSV et TSV sont acceptés. Les génotypes peuvent aussi être fournis en VCF.",
+          "es": "Seleccione datos fenotípicos. Se admiten tablas Excel, CSV y TSV. Los genotipos también pueden importarse en VCF.",
+          "eu-BI": "Aukeratu fenotipo-datuak. Excel, CSV eta TSV taulak onartzen dira. Genotipoak VCF formatuan be emon leitekez.",
+          "ca": "Seleccioneu dades fenotípiques. S’admeten taules Excel, CSV i TSV. Els genotips també es poden importar en VCF."
+        },
+        {
+          "zh-Hans": "上传示例表。这里每一列是一份样本，每一行是一个性状。选择样本位于列中。",
+          "zh-Hant": "上傳範例表。這裡每一欄是一份樣本，每一列是一個性狀。選擇樣本位於欄中。",
+          "en": "Upload the example table. Each column is a sample and each row is a trait. Select samples in columns.",
+          "fr": "Importez le tableau exemple. Chaque colonne représente un échantillon et chaque ligne un caractère. Sélectionnez les échantillons en colonnes.",
+          "es": "Cargue la tabla de ejemplo. Cada columna es una muestra y cada fila un rasgo. Seleccione muestras en columnas.",
+          "eu-BI": "Igo adibideko taula. Zutabe bakotxa lagin bat da, eta errenkada bakotxa ezaugarri bat. Aukeratu laginak zutabeetan.",
+          "ca": "Carregueu la taula d’exemple. Cada columna és una mostra i cada fila un tret. Seleccioneu mostres en columnes."
+        },
+        {
+          "zh-Hans": "点击预览。转换后的表以样本为行、性状为列。检查样本编号、列名和数值。",
+          "zh-Hant": "點選預覽。轉換後的表以樣本為列、性狀為欄。檢查樣本編號、欄名及數值。",
+          "en": "Preview the conversion. Samples now occupy rows and traits occupy columns. Check the sample identifiers, column names and values.",
+          "fr": "Prévisualisez la conversion. Les échantillons sont en lignes et les caractères en colonnes. Vérifiez les identifiants, les noms et les valeurs.",
+          "es": "Revise la conversión. Las muestras quedan en filas y los rasgos en columnas. Compruebe los identificadores, nombres y valores.",
+          "eu-BI": "Ikusi bihurketaren aurrebista. Laginak errenkadetan dagoz, eta ezaugarriak zutabeetan. Egiaztatu lagin-IDak, izenak eta balioak.",
+          "ca": "Reviseu la conversió. Les mostres queden en files i els trets en columnes. Comproveu els identificadors, els noms i els valors."
+        },
+        {
+          "zh-Hans": "确认后加入分析。原文件和转换记录都会保留；随后补充基因型及需要的注释。",
+          "zh-Hant": "確認後加入分析。原始檔及轉換紀錄都會保留；隨後補充基因型及需要的註釋。",
+          "en": "Confirm the table and add it to the analysis. The original file and conversion record are retained. Then add genotypes and any required annotations.",
+          "fr": "Validez le tableau pour l’analyse. Le fichier original et le relevé de conversion sont conservés. Ajoutez ensuite génotypes et annotations utiles.",
+          "es": "Confirme la tabla para el análisis. Se conservan el original y el registro de conversión. Añada después genotipos y las anotaciones necesarias.",
+          "eu-BI": "Berretsi taula eta gehitu analisira. Jatorrizko fitxategia eta bihurketa-erregistroa gordetzen dira. Gehitu genotipoak eta behar diran anotazinoak.",
+          "ca": "Confirmeu la taula per a l’anàlisi. Es conserven l’original i el registre de conversió. Afegiu després genotips i les anotacions necessàries."
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "view": "workflow",
+      "views": [
+        "home",
+        "workflow",
+        "research-hub",
+        "genomic",
+        "questions",
+        "run"
+      ],
+      "template": "workflow_genotypes.vcf",
+      "template_url": "/api/templates.zip",
+      "title": {
+        "zh-Hans": "用示例完成关联分析",
+        "zh-Hant": "以範例完成關聯分析",
+        "en": "Run an association example",
+        "fr": "Exécuter un exemple d’association",
+        "es": "Ejecutar un ejemplo de asociación",
+        "eu-BI": "Exekutau asoziazino-adibide bat",
+        "ca": "Executa un exemple d’associació"
+      },
+      "steps": [
+        {
+          "zh-Hans": "载入合成示例，获得表型、VCF 基因型和参考注释。示例用于熟悉操作。",
+          "zh-Hant": "載入合成範例，取得表型、VCF 基因型及參考註釋。範例用於熟悉操作。",
+          "en": "Load the synthetic example: phenotypes, VCF genotypes and reference annotation. Use it to learn the workflow.",
+          "fr": "Chargez l’exemple synthétique : phénotypes, génotypes VCF et annotation de référence. Il permet de découvrir le parcours.",
+          "es": "Cargue el ejemplo sintético: fenotipos, genotipos VCF y anotación de referencia. Sirve para conocer el flujo de trabajo.",
+          "eu-BI": "Kargau adibide sintetikoa: fenotipoak, VCF genotipoak eta erreferentzia-anotazinoa. Lan-fluxua ikasteko balio dau.",
+          "ca": "Carregueu l’exemple sintètic: fenotips, genotips VCF i anotació de referència. Serveix per conèixer el flux de treball."
+        },
+        {
+          "zh-Hans": "选择本次需要的分析与图形。不同性状分别设置方向和单位，多环境比较需要先指定对应性状。",
+          "zh-Hant": "選擇本次需要的分析及圖形。不同性狀分別設定方向及單位，多環境比較需先指定對應性狀。",
+          "en": "Select the analyses and figures for this run. Set the direction and unit for each trait. Environmental comparisons require matched traits.",
+          "fr": "Choisissez analyses et figures. Définissez direction et unité pour chaque caractère. Les comparaisons environnementales nécessitent des caractères appariés.",
+          "es": "Elija análisis y gráficos. Defina dirección y unidad para cada rasgo. Las comparaciones ambientales requieren rasgos emparejados.",
+          "eu-BI": "Aukeratu analisiak eta irudiak. Ezarri norabidea eta unitatea ezaugarri bakotxerako. Inguruneak alderatzeko, parekatutako ezaugarriak behar dira.",
+          "ca": "Trieu anàlisis i gràfics. Definiu la direcció i la unitat de cada tret. Les comparacions ambientals requereixen trets aparellats."
+        },
+        {
+          "zh-Hans": "在模型设置中选择分析方法。可以自动计算主成分和亲缘矩阵，也可以使用自己上传的数据。",
+          "zh-Hant": "在模型設定中選擇分析方法。可以自動計算主成分及親緣矩陣，也可以使用自己上傳的資料。",
+          "en": "Choose the association model. Principal components and kinship can be calculated from genotypes or supplied in your own input files.",
+          "fr": "Choisissez le modèle d’association. Les composantes principales et la parenté peuvent être calculées ou fournies dans vos fichiers.",
+          "es": "Elija el modelo de asociación. Los componentes principales y el parentesco pueden calcularse o aportarse en sus archivos.",
+          "eu-BI": "Aukeratu asoziazino-eredua. Osagai nagusiak eta ahaidetasuna genotipoetatik kalkulau edo zeure fitxategietan emon leitekez.",
+          "ca": "Trieu el model d’associació. Els components principals i el parentiu es poden calcular o aportar als vostres fitxers."
+        },
+        {
+          "zh-Hans": "分析区间基因前，核对基因型和注释的参考版本。版本不一致时，先解决坐标对应关系。",
+          "zh-Hant": "分析區間基因前，核對基因型及註釋的參考版本。版本不一致時，先解決座標對應關係。",
+          "en": "Before mapping regional genes, check the reference versions for genotypes and annotation. Resolve coordinate differences before combining assemblies.",
+          "fr": "Avant de rechercher les gènes régionaux, vérifiez les versions de référence. Résolvez les différences de coordonnées entre assemblages.",
+          "es": "Antes de buscar genes regionales, compruebe las versiones de referencia. Resuelva las diferencias de coordenadas entre ensamblajes.",
+          "eu-BI": "Eskualdeko geneak bilatu aurretik, egiaztatu genotipoen eta anotazinoaren erreferentzia-bertsinoak. Ebatzi koordenatu-desbardintasunak.",
+          "ca": "Abans de cercar gens regionals, comproveu les versions de referència. Resoleu les diferències de coordenades entre assemblatges."
+        },
+        {
+          "zh-Hans": "运行后查看位点表、候选区间基因和图形。下载结果包，可以一并保存输入信息、设置和计算结果。",
+          "zh-Hant": "執行後檢視位點表、候選區間基因及圖形。下載結果包，可一併儲存輸入資訊、設定及計算結果。",
+          "en": "After the run, inspect loci, regional candidate genes and figures. Download the result package to retain input details, settings and outputs.",
+          "fr": "Après le calcul, consultez loci, gènes candidats régionaux et figures. Téléchargez les résultats avec les informations d’entrée et les paramètres.",
+          "es": "Al terminar, revise loci, genes candidatos regionales y gráficos. Descargue el paquete con información de entrada, ajustes y resultados.",
+          "eu-BI": "Amaitutakoan, ikusi locusak, eskualdeko gene hautagaiak eta irudiak. Deskargau sarreren informazinoa, ezarpenak eta emaitzak.",
+          "ca": "En acabar, reviseu loci, gens candidats regionals i gràfics. Descarregueu el paquet amb informació d’entrada, paràmetres i resultats."
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "view": "figures",
+      "views": [
+        "figures",
+        "results",
+        "candidate-review",
+        "atlas"
+      ],
+      "template": "haplotype.tsv",
+      "title": {
+        "zh-Hans": "查看效应与调整图形",
+        "zh-Hant": "檢視效應與調整圖形",
+        "en": "Inspect effects and edit figures",
+        "fr": "Examiner les effets et les figures",
+        "es": "Examinar efectos y editar gráficos",
+        "eu-BI": "Ikusi efektuak eta editau irudiak",
+        "ca": "Examina efectes i edita gràfics"
+      },
+      "steps": [
+        {
+          "zh-Hans": "这里使用已完成的合成示例。先选择结果来源、性状和图形版式，效应与区间来自保存的结果。",
+          "zh-Hant": "這裡使用已完成的合成範例。先選擇結果來源、性狀及圖形版式，效應及區間來自已儲存結果。",
+          "en": "This demonstration uses a completed synthetic example. Choose the result source, trait and layout. Effects and intervals come from saved results.",
+          "fr": "Cette démonstration utilise un exemple synthétique terminé. Choisissez source, caractère et mise en page. Effets et intervalles proviennent des résultats enregistrés.",
+          "es": "La demostración usa un ejemplo sintético completado. Elija origen, rasgo y diseño. Los efectos e intervalos proceden de resultados guardados.",
+          "eu-BI": "Erakustaldiak amaitutako adibide sintetikoa darabil. Aukeratu iturria, ezaugarria eta diseinua. Efektuak eta tarteak gordetako emaitzetakoak dira.",
+          "ca": "La demostració usa un exemple sintètic completat. Trieu origen, tret i disseny. Els efectes i intervals provenen de resultats desats."
+        },
+        {
+          "zh-Hans": "打开标注编辑，选择要显示的信息。默认使用对齐的信息列，适合比较多个候选。",
+          "zh-Hant": "開啟標註編輯，選擇要顯示的資訊。預設使用對齊的資訊欄，方便比較多個候選。",
+          "en": "Open the annotation editor and select the fields to display. Aligned information columns help compare several candidates.",
+          "fr": "Ouvrez l’éditeur d’annotations et choisissez les champs à afficher. Les colonnes alignées facilitent la comparaison des candidats.",
+          "es": "Abra el editor de anotaciones y elija los campos. Las columnas alineadas facilitan comparar candidatos.",
+          "eu-BI": "Ireki anotazino-editorea eta aukeratu erakutsi beharreko eremuak. Zutabe lerrokatuek hautagaiak alderatzen laguntzen dabe.",
+          "ca": "Obriu l’editor d’anotacions i trieu els camps. Les columnes alineades faciliten comparar candidats."
+        },
+        {
+          "zh-Hans": "少量重点标注可以切换到自由布局，用鼠标拖动文字。标签仍然连接原来的数据点。",
+          "zh-Hant": "少量重點標註可切換到自由版面，以滑鼠拖曳文字。標籤仍連接原來的資料點。",
+          "en": "For a few highlighted labels, switch to free placement and drag the text. Each label remains linked to its original data point.",
+          "fr": "Pour quelques annotations, choisissez le placement libre et faites glisser le texte. Chaque étiquette reste liée à son point de données.",
+          "es": "Para unas pocas etiquetas, elija colocación libre y arrastre el texto. Cada etiqueta sigue vinculada a su punto original.",
+          "eu-BI": "Etiketa gitxi batzuk nabarmentzeko, aukeratu kokapen librea eta arrastau testua. Etiketa bakotxak jatorrizko puntuari lotuta jarraitzen dau.",
+          "ca": "Per a unes poques etiquetes, trieu col·locació lliure i arrossegueu el text. Cada etiqueta continua vinculada al punt original."
+        },
+        {
+          "zh-Hans": "最后回到论文图预览，选择版式并生成图形。可以下载矢量图、图片和绘图数据；外观调整不会重新拟合模型。",
+          "zh-Hant": "最後回到論文圖預覽，選擇版式並產生圖形。可下載向量圖、圖片及繪圖資料；外觀調整不會重新擬合模型。",
+          "en": "Return to the publication preview and generate the selected layout. Download vector figures, images and plotting data. Styling does not refit the model.",
+          "fr": "Revenez à l’aperçu de publication et générez la figure. Téléchargez formats vectoriels, images et données. Le style ne réajuste pas le modèle.",
+          "es": "Vuelva a la vista de publicación y genere el diseño. Descargue vectores, imágenes y datos. Cambiar el estilo no reajusta el modelo.",
+          "eu-BI": "Itzuli argitalpen-aurrebistara eta sortu aukeratutako diseinua. Deskargau irudi bektorialak eta datuak. Estiloak ez dau eredua berriro doitzen.",
+          "ca": "Torneu a la previsualització de publicació i genereu el disseny. Descarregueu vectors, imatges i dades. Canviar l’estil no reajusta el model."
+        }
+      ]
+    },
+    {
+      "id": "graph",
+      "view": "phenotype-graph",
+      "views": [
+        "phenotype-graph",
+        "crossdisciplinary",
+        "principles",
+        "exploration"
+      ],
+      "template": "phenotype_graph_example.tsv",
+      "title": {
+        "zh-Hans": "探索多性状结构与拖动交互",
+        "zh-Hant": "探索多性狀結構與拖曳互動",
+        "en": "Explore trait structure interactively",
+        "fr": "Explorer la structure des caractères",
+        "es": "Explorar la estructura de los rasgos",
+        "eu-BI": "Arakatu ezaugarrien egitura",
+        "ca": "Explora l’estructura dels trets"
+      },
+      "steps": [
+        {
+          "zh-Hans": "选择合成表型示例。多个性状可以通过相关网络、图傅里叶分解和主成分展示其共同变化。",
+          "zh-Hant": "選擇合成表型範例。多個性狀可透過相關網路、圖傅立葉分解及主成分展示共同變化。",
+          "en": "Select the synthetic phenotype example. Correlation networks, graph Fourier analysis and principal components describe shared variation among traits.",
+          "fr": "Choisissez l’exemple phénotypique synthétique. Réseaux de corrélation, Fourier sur graphe et composantes principales décrivent la variation partagée.",
+          "es": "Seleccione el ejemplo fenotípico sintético. Redes de correlación, Fourier en grafos y componentes principales describen variación compartida.",
+          "eu-BI": "Aukeratu fenotipo-adibide sintetikoa. Korrelazino-sareek, grafoko Fourierrek eta osagai nagusiek ezaugarrien aldakortasun partekatua deskribiduten dabe.",
+          "ca": "Seleccioneu l’exemple fenotípic sintètic. Xarxes de correlació, Fourier en grafs i components principals descriuen la variació compartida."
+        },
+        {
+          "zh-Hans": "先确认尺度与滤波方法，再计算。不同单位的性状可先标准化，参数选择与结果一起保存。",
+          "zh-Hant": "先確認尺度及濾波方法，再計算。不同單位的性狀可先標準化，參數選擇會與結果一併儲存。",
+          "en": "Confirm the scale and filter before calculating. Traits with different units can be standardised. Parameter choices are saved with the results.",
+          "fr": "Vérifiez l’échelle et le filtre avant le calcul. Les caractères d’unités différentes peuvent être standardisés. Les paramètres sont conservés.",
+          "es": "Confirme escala y filtro antes de calcular. Los rasgos con unidades distintas pueden estandarizarse. Los parámetros se guardan con los resultados.",
+          "eu-BI": "Berretsi eskala eta iragazkia kalkulau aurretik. Unitate desbardineko ezaugarriak estandarizau leitekez. Parametroak emaitzekaz gordetzen dira.",
+          "ca": "Confirmeu l’escala i el filtre abans de calcular. Els trets amb unitats diferents es poden estandarditzar. Els paràmetres es desen amb els resultats."
+        },
+        {
+          "zh-Hans": "拖动显示阈值，查看不同强度的网络连线。这个操作只调整显示，不会更改已经计算的相关图。",
+          "zh-Hant": "拖曳顯示門檻，檢視不同強度的網路連線。此操作只調整顯示，不會更改已計算的相關圖。",
+          "en": "Drag the display threshold to inspect edges of different strengths. This changes the view, not the calculated correlation graph.",
+          "fr": "Déplacez le seuil d’affichage pour examiner les liens. Cela modifie la vue, sans changer le graphe de corrélation calculé.",
+          "es": "Arrastre el umbral para explorar enlaces de distinta intensidad. Solo cambia la vista, no el grafo de correlación calculado.",
+          "eu-BI": "Arrastau bistaratze-atalasea loturen indarrak ikusteko. Horrek ikuspegia aldatzen dau, ez kalkulatutako korrelazino-grafoa.",
+          "ca": "Arrossegueu el llindar per explorar enllaços de diferent intensitat. Només canvia la vista, no el graf de correlació calculat."
+        },
+        {
+          "zh-Hans": "切换到频谱和响应分解，比较原始、平滑与剩余分量。需要重新计算时修改参数；当前图形和数据都可以导出。",
+          "zh-Hant": "切換至頻譜及反應分解，比較原始、平滑及剩餘分量。重新計算時修改參數；目前圖形及資料均可匯出。",
+          "en": "Switch to the spectrum and profile decomposition. Compare input, smooth and residual components. Change parameters to recalculate, or export the current figure and data.",
+          "fr": "Passez au spectre et à la décomposition. Comparez entrée, composante lissée et résidus. Modifiez les paramètres pour recalculer, ou exportez figure et données.",
+          "es": "Abra el espectro y la descomposición. Compare entrada, componente suavizada y residuos. Cambie parámetros para recalcular o exporte gráfico y datos.",
+          "eu-BI": "Ireki espektroa eta profilen deskonposizinoa. Alderatu sarrera, osagai leundua eta hondarrak. Aldatu parametroak berriro kalkuletako, edo esportau irudia eta datuak.",
+          "ca": "Obriu l’espectre i la descomposició. Compareu entrada, component suavitzat i residus. Canvieu paràmetres per recalcular o exporteu gràfic i dades."
+        }
+      ]
+    },
+    {
+      "id": "posterior-resolution",
+      "view": "crossdisciplinary",
+      "views": [
+        "crossdisciplinary"
+      ],
+      "title": {
+        "zh-Hans": "查看后验排名范围与实用效应",
+        "zh-Hant": "檢視後驗排名範圍與實用效應",
+        "en": "Review posterior rank ranges and practical effects",
+        "fr": "Examiner les rangs postérieurs et les effets pertinents",
+        "es": "Revisar rangos posteriores y efectos prácticos",
+        "eu-BI": "Aztertu ondorengo sailkapen-tarteak eta efektu praktikoak",
+        "ca": "Revisa rangs posteriors i efectes pràctics"
+      },
+      "steps": [
+        {
+          "zh-Hans": "先打开含完整边际混合后验的已保存运行，再进入“排名范围与结构比较”，明确选择结果来源。",
+          "zh-Hant": "先開啟含完整邊際混合後驗的已儲存執行，再進入「排名範圍與結構比較」，明確選擇結果來源。",
+          "en": "Open a saved run containing complete marginal mixture posteriors. Enter rank resolution and structure comparison, then select that result source.",
+          "fr": "Ouvrez une analyse enregistrée contenant les distributions marginales postérieures complètes. Accédez à la résolution des rangs et choisissez cette source.",
+          "es": "Abra una ejecución guardada con distribuciones marginales posteriores completas. Entre en resolución de rangos y seleccione esa fuente.",
+          "eu-BI": "Zabaldu ondorengo banaketa marjinal osoak daukazan exekuzino gordea. Sartu sailkapen-bereizmenean eta aukeratu iturri hori.",
+          "ca": "Obriu una execució desada amb distribucions marginals posteriors completes. Entreu a resolució de rangs i seleccioneu aquesta font."
+        },
+        {
+          "zh-Hans": "选择排名可辨范围，设置同时区间的 α；实用效应阈值 δ 使用原效应单位。仅有均值和标准误的结果不足以恢复完整后验。",
+          "zh-Hant": "選擇排名可辨範圍，設定同時區間的 α；實用效應閾值 δ 使用原效應單位。僅有均值及標準誤的結果不足以恢復完整後驗。",
+          "en": "Select rank resolution and set α for simultaneous intervals. Specify the practical-effect threshold δ in the original effect unit. Means and standard errors alone do not supply the complete posterior.",
+          "fr": "Choisissez la résolution des rangs et α pour les intervalles simultanés. Indiquez le seuil δ dans l’unité d’effet originale. Moyennes et erreurs-types seules ne fournissent pas la distribution postérieure complète.",
+          "es": "Seleccione resolución de rangos y α para los intervalos simultáneos. Defina δ en la unidad original del efecto. Medias y errores estándar no aportan la distribución posterior completa.",
+          "eu-BI": "Aukeratu sailkapen-bereizmena eta aldibereko tarteen α. Zehaztu δ jatorrizko efektu-unitatean. Batez bestekoek eta errore estandarrek ez dabe ondorengo banaketa osoa emoten.",
+          "ca": "Seleccioneu resolució de rangs i α per als intervals simultanis. Definiu δ en la unitat original de l’efecte. Mitjanes i errors estàndard no aporten la distribució posterior completa."
+        },
+        {
+          "zh-Hans": "运行后选择同一比较族，再点击候选查看同时区间、最好及最差可能名次。显示条数只控制画面，不缩小计算的比较族。",
+          "zh-Hant": "執行後選擇同一比較族，再點選候選檢視同時區間、最佳及最差可能名次。顯示筆數僅控制畫面，不縮小計算的比較族。",
+          "en": "After calculation, select one comparison family and a candidate to inspect its simultaneous interval and best/worst possible ranks. Display count does not reduce the comparison family.",
+          "fr": "Après calcul, sélectionnez une famille de comparaison et un candidat pour examiner son intervalle simultané et ses rangs extrêmes. Le nombre affiché ne réduit pas la famille calculée.",
+          "es": "Tras calcular, seleccione una familia y un candidato para ver su intervalo simultáneo y sus rangos extremos. El número mostrado no reduce la familia comparada.",
+          "eu-BI": "Kalkulatu ondoren, aukeratu konparazino-familia eta hautagai bat, aldibereko tartea eta sailkapen onena eta txarrena ikusteko. Erakutsitako kopuruak ez dau familia murrizten.",
+          "ca": "Després del càlcul, seleccioneu una família i un candidat per veure l’interval simultani i els rangs extrems. El nombre mostrat no redueix la família comparada."
+        },
+        {
+          "zh-Hans": "结合低于 −δ、位于 [−δ, δ]、高于 δ 的后验概率解释效应，再下载结果与来源。排名范围表达顺序的可辨程度。",
+          "zh-Hant": "結合低於 −δ、位於 [−δ, δ]、高於 δ 的後驗機率解釋效應，再下載結果及來源。排名範圍表達順序的可辨程度。",
+          "en": "Interpret effects with posterior probabilities below −δ, within [−δ, δ] and above δ, then download results and provenance. Rank ranges describe how well the order is resolved.",
+          "fr": "Interprétez les effets avec les probabilités sous −δ, dans [−δ, δ] et au-dessus de δ, puis téléchargez résultats et provenance. Les plages de rangs décrivent la résolution de l’ordre.",
+          "es": "Interprete los efectos con probabilidades por debajo de −δ, dentro de [−δ, δ] y por encima de δ; descargue resultados y procedencia. Los rangos expresan la resolución del orden.",
+          "eu-BI": "Interpretau efektuak −δ azpiko, [−δ, δ] barruko eta δ gaineko probabilitateekin; deskargau emaitzak eta jatorria. Sailkapen-tarteek ordena zenbateraino bereizten dan adierazoten dabe.",
+          "ca": "Interpreteu els efectes amb probabilitats per sota de −δ, dins de [−δ, δ] i per sobre de δ; descarregueu resultats i procedència. Els rangs expressen la resolució de l’ordre."
+        }
+      ]
+    },
+    {
+      "id": "pair-identifiability",
+      "view": "method-library",
+      "views": [
+        "method-library"
+      ],
+      "title": {
+        "zh-Hans": "选择能区分两个 Hap 的补测材料",
+        "zh-Hant": "選擇能區分兩個 Hap 的補測材料",
+        "en": "Choose materials to distinguish a Hap pair",
+        "fr": "Choisir des matériels pour distinguer deux Hap",
+        "es": "Elegir materiales para distinguir dos Hap",
+        "eu-BI": "Aukeratu bi Hap bereizteko materialak",
+        "ca": "Tria materials per distingir dos Hap"
+      },
+      "steps": [
+        {
+          "zh-Hans": "打开方法库，选择“成对可辨识性”。可载入合成示例，或使用已按材料 ID 对齐的 0/1 携带者矩阵与表型。",
+          "zh-Hant": "開啟方法庫，選擇「成對可辨識性」。可載入合成範例，或使用已按材料 ID 對齊的 0/1 攜帶者矩陣及表型。",
+          "en": "Open the method library and choose pair identifiability. Load the synthetic example or use a 0/1 carrier matrix aligned with phenotypes by material ID.",
+          "fr": "Ouvrez la bibliothèque et choisissez l’identifiabilité par paires. Chargez l’exemple ou une matrice de porteurs 0/1 alignée aux phénotypes par identifiant.",
+          "es": "Abra la biblioteca y elija identificabilidad por pares. Cargue el ejemplo o una matriz de portadores 0/1 alineada con los fenotipos por ID.",
+          "eu-BI": "Zabaldu metodo-liburutegia eta aukeratu bikoteen identifikagarritasuna. Kargau adibidea edo fenotipoekin IDaren arabera lerrokatutako 0/1 eramaile-matrizea.",
+          "ca": "Obriu la biblioteca i trieu identificabilitat per parelles. Carregueu l’exemple o una matriu de portadors 0/1 alineada amb els fenotips per ID."
+        },
+        {
+          "zh-Hans": "选择一个表型，明确添加要比较的 Hap 对；有协变量时一并提供。表型缺失状态决定哪些材料已经测量、哪些可以补测。",
+          "zh-Hant": "選擇一個表型，明確加入要比較的 Hap 對；有共變數時一併提供。表型缺失狀態決定哪些材料已測量、哪些可以補測。",
+          "en": "Select one phenotype and add explicit Hap pairs; supply covariates when available. Phenotype missingness identifies measured and eligible unphenotyped materials.",
+          "fr": "Choisissez un phénotype et ajoutez des paires de Hap explicites, avec les covariables disponibles. Les valeurs manquantes distinguent matériels mesurés et matériels à mesurer.",
+          "es": "Seleccione un fenotipo y añada pares explícitos de Hap, junto con las covariables disponibles. Los valores ausentes distinguen materiales medidos y pendientes.",
+          "eu-BI": "Aukeratu fenotipo bat eta gehitu Hap bikote zehatzak, erabilgarri dagozan kobariableekin. Falta diran balioek neurtutako eta neurtu bako materialak bereizten dabez.",
+          "ca": "Seleccioneu un fenotip i afegiu parelles explícites de Hap amb les covariables disponibles. Els valors absents distingeixen materials mesurats i pendents."
+        },
+        {
+          "zh-Hans": "运行后查看残差化设计的秩和条件信息，判断两个携带者效应是否可分开估计。切换 Hap 对查看各自的材料支持。",
+          "zh-Hant": "執行後檢視殘差化設計的秩及條件資訊，判斷兩個攜帶者效應能否分別估計。切換 Hap 對檢視各自的材料支持。",
+          "en": "Inspect residualized design rank and conditional information to assess whether the two carrier effects can be estimated separately. Switch pairs to inspect their material support.",
+          "fr": "Examinez le rang du plan résidualisé et l’information conditionnelle pour savoir si les deux effets peuvent être estimés séparément. Changez de paire pour voir les matériels disponibles.",
+          "es": "Revise el rango del diseño residualizado y la información condicional para evaluar si ambos efectos pueden estimarse por separado. Cambie de par para ver sus materiales.",
+          "eu-BI": "Aztertu hondartutako diseinuaren heina eta baldintzapeko informazinoa, bi efektuak bereizita estima leitekezan ikusteko. Aldatu bikotea materialak aztertzeko.",
+          "ca": "Reviseu el rang del disseny residualitzat i la informació condicional per valorar si els efectes es poden estimar separadament. Canvieu de parella per veure els materials."
+        },
+        {
+          "zh-Hans": "比较逐一加入已有未测材料后的信息变化，选择优先补测对象并下载表格。这里比较设计信息，不填补表型，也不预测抗性或功效。",
+          "zh-Hant": "比較逐一加入既有未測材料後的資訊變化，選擇優先補測對象並下載表格。此處比較設計資訊，不填補表型，也不預測抗性或效能。",
+          "en": "Compare the information change from adding each existing unphenotyped material separately. Prioritize measurements and download the tables. This compares design information without imputing phenotypes or predicting resistance or power.",
+          "fr": "Comparez l’apport de chaque matériel existant non mesuré, ajouté séparément. Priorisez les mesures et téléchargez les tables. Il s’agit d’information de plan, sans imputation ni prédiction de résistance ou de puissance.",
+          "es": "Compare el cambio de información al añadir cada material existente sin medir por separado. Priorice mediciones y descargue las tablas. Se compara información del diseño, sin imputar fenotipos ni predecir resistencia o potencia.",
+          "eu-BI": "Konparau neurtu bako material bakotxa banaka gehitzeak dakarren informazinoa. Lehenetsi neurketak eta deskargau taulak. Diseinu-informazinoa alderatzen da, fenotipoak imputau edo erresistentzia eta potentzia aurreikusi barik.",
+          "ca": "Compareu el canvi d’informació en afegir cada material existent sense mesurar per separat. Prioritzeu mesures i descarregueu les taules. Es compara informació del disseny, sense imputació ni predicció de resistència o potència."
+        }
+      ]
+    },
+    {
+      "id": "functional-evidence",
+      "view": "method-library",
+      "views": [
+        "method-library",
+        "genomic"
+      ],
+      "title": {
+        "zh-Hans": "从候选区间到基因功能富集",
+        "zh-Hant": "從候選區間到基因功能富集",
+        "en": "From candidate regions to functional enrichment",
+        "fr": "Des régions candidates à l’enrichissement fonctionnel",
+        "es": "De regiones candidatas al enriquecimiento funcional",
+        "eu-BI": "Hautagai-eskualdeetatik aberaste funtzionalera",
+        "ca": "De regions candidates a enriquiment funcional"
+      },
+      "steps": [
+        {
+          "zh-Hans": "在候选区间结果中选择性状及一个或全部区间，再转入功能分析；也可在方法库的“功能证据”载入合成示例。",
+          "zh-Hant": "在候選區間結果中選擇性狀及一個或全部區間，再轉入功能分析；亦可在方法庫的「功能證據」載入合成範例。",
+          "en": "In candidate-region results, select a trait and one or all regions, then transfer to functional analysis. Alternatively, load the synthetic example under functional evidence in the method library.",
+          "fr": "Dans les résultats régionaux, choisissez un caractère et une ou toutes les régions, puis transférez vers l’analyse fonctionnelle. Vous pouvez aussi charger l’exemple dans la bibliothèque.",
+          "es": "En los resultados regionales, elija un rasgo y una o todas las regiones; transfiera al análisis funcional. También puede cargar el ejemplo de evidencia funcional en la biblioteca.",
+          "eu-BI": "Eskualde-emaitzetan, aukeratu ezaugarria eta eskualde bat edo guztiak; transferidu analisi funtzionalera. Liburutegiko ebidentzia funtzionalean adibidea be kargau leiteke.",
+          "ca": "Als resultats regionals, trieu un tret i una o totes les regions; transferiu-los a l’anàlisi funcional. També podeu carregar l’exemple d’evidència funcional a la biblioteca."
+        },
+        {
+          "zh-Hans": "核对候选基因及区间来源。提供实际参加检验的基因背景，并提供 GMT 或基因—功能对应表；背景必须包含候选。",
+          "zh-Hant": "核對候選基因及區間來源。提供實際參與檢驗的基因背景，並提供 GMT 或基因—功能對應表；背景必須包含候選。",
+          "en": "Review candidate genes and region provenance. Supply the genes actually eligible for testing and a GMT or gene-to-function table. The tested background must contain the candidates.",
+          "fr": "Vérifiez les gènes et leur provenance régionale. Fournissez le fond réellement admissible au test et un GMT ou une table gène–fonction. Le fond doit inclure les candidats.",
+          "es": "Revise los genes y su procedencia regional. Aporte el fondo realmente evaluable y un GMT o una tabla gen–función. El fondo debe incluir los candidatos.",
+          "eu-BI": "Egiaztatu geneak eta eskualdeen jatorria. Emon benetan probagarriak diran geneen atzealdea eta GMT edo gene–funtzino taula. Atzealdeak hautagaiak hartu behar dauz.",
+          "ca": "Reviseu els gens i la procedència regional. Aporteu el fons realment avaluable i un GMT o una taula gen–funció. El fons ha d’incloure els candidats."
+        },
+        {
+          "zh-Hans": "填写物种、基因 ID 命名空间、注释来源和版本，再选择条目大小范围及 BH 或 BY 校正。坐标注释本身不替代功能对应表。",
+          "zh-Hant": "填寫物種、基因 ID 命名空間、註釋來源及版本，再選擇條目大小範圍與 BH 或 BY 校正。座標註釋本身不能替代功能對應表。",
+          "en": "Declare species, gene ID namespace, annotation source and release. Set eligible term sizes and BH or BY correction. Coordinate annotation alone does not provide functional memberships.",
+          "fr": "Indiquez espèce, espace de noms des gènes, source et version d’annotation. Choisissez les tailles des ensembles et la correction BH ou BY. Les coordonnées seules ne donnent pas les appartenances fonctionnelles.",
+          "es": "Indique especie, espacio de nombres génicos, fuente y versión de anotación. Elija tamaños de conjuntos y corrección BH o BY. Las coordenadas por sí solas no aportan funciones.",
+          "eu-BI": "Zehaztu espeziea, gene-IDen izen-eremua, anotazino-iturria eta bertsinoa. Aukeratu multzoen tamainak eta BH edo BY zuzenketea. Koordenatuek bakarrik ez dabez funtzino-kidetzak emoten.",
+          "ca": "Indiqueu espècie, espai de noms gènics, font i versió d’anotació. Trieu mides dels conjunts i correcció BH o BY. Les coordenades soles no aporten pertinences funcionals."
+        },
+        {
+          "zh-Hans": "运行后查看重叠基因、富集倍数、单侧 Fisher 上尾检验及校正值。下载完整条目表、成员关系和来源；零重叠的合格条目也参与校正。",
+          "zh-Hant": "執行後檢視重疊基因、富集倍數、單側 Fisher 上尾檢驗及校正值。下載完整條目表、成員關係與來源；零重疊的合格條目也參與校正。",
+          "en": "Inspect overlapping genes, fold enrichment, the one-sided upper-tail Fisher test and adjusted values. Download all terms, memberships and provenance; eligible zero-overlap terms also enter correction.",
+          "fr": "Examinez les gènes communs, l’enrichissement, le test de Fisher unilatéral supérieur et les valeurs corrigées. Téléchargez termes, appartenances et provenance ; les termes admissibles sans recouvrement entrent aussi dans la correction.",
+          "es": "Revise genes coincidentes, enriquecimiento, prueba unilateral superior de Fisher y valores ajustados. Descargue términos, miembros y procedencia; los términos elegibles sin coincidencias también se corrigen.",
+          "eu-BI": "Aztertu gene komunak, aberastea, Fisherren goiko buztaneko alde bakarreko proba eta balio zuzenduak. Deskargau terminoak, kidetzak eta jatorria; gainjartze bako termino egokiek be zuzenketan parte hartzen dabe.",
+          "ca": "Reviseu gens coincidents, enriquiment, prova unilateral superior de Fisher i valors ajustats. Descarregueu termes, membres i procedència; els termes elegibles sense coincidències també es corregeixen."
+        }
+      ]
+    }
+  ],
+  "variants": {}
+}

@@ -1,0 +1,4 @@
+marker_id	hap_id	og_id	mapping_source
+SIM_SNP_01	SIM_HAP_A	SIM_OG_001	user_supplied_example_annotation
+SIM_SNP_01	SIM_HAP_B	SIM_OG_001	user_supplied_example_annotation
+SIM_SNP_02	SIM_HAP_C	SIM_OG_002	user_supplied_example_annotation

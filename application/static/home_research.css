@@ -1,0 +1,211 @@
+/* One compact question on the existing rice-field cover. Reading takes place on paper. */
+#home-research {position:relative;z-index:1;max-width:34rem;min-width:0;margin-block:clamp(.8rem,1.8vw,1.35rem);text-align:start}
+#home-research .rc-home-row {display:flex;align-items:stretch;gap:.3rem;padding:.27rem;border:1px solid #dce1d1;border-radius:.45rem;background:#fafbf5;box-shadow:none}
+#home-research input {width:100%;min-width:0;min-height:2.7rem;padding:.5rem .7rem;color:#18392c;background:transparent;border:0;box-shadow:none;font:inherit;line-height:1.45}
+#home-research input::placeholder {color:#54685a;opacity:1}
+#home-research button,.rc-page .rc-send {padding:.5rem 1rem;min-height:2.65rem;flex:none;color:white;background:#244f3c;border:1px solid #244f3c;border-radius:.28rem;font:inherit;font-weight:650;cursor:pointer}
+#home-research button:hover,.rc-page .rc-send:hover {background:#173d2d}
+#home-research .rc-home-link {display:inline-block;margin:.38rem 0 0;padding:.12rem .35rem;color:#fff;background:#173a2dec;border-radius:.2rem;text-underline-offset:.21em;font-size:.89rem;line-height:1.5}
+/* The chat uses the same rice field as the cover, cropped into a narrow masthead. */
+#app[data-page="research-chat"] #research-chat {
+  --rc-ink:#20392f; --rc-muted:#466153; --rc-line:#cfdbcf; --rc-link:var(--color-link);
+  --rc-paper:#fffef9;
+  width:min(100%,68rem); min-width:0; margin-inline:auto; box-sizing:border-box;
+  color:var(--rc-ink); text-align:start; scroll-margin-block-start:5rem;
+  display:flow-root; position:relative; z-index:1; background:var(--rc-paper)!important;
+  padding:0 clamp(.95rem,3.75vw,3.4rem) clamp(1.35rem,4vw,3.4rem);
+  border:1px solid #ced9ce; border-radius:1.15rem; box-shadow:none}
+#research-chat *,#research-chat *::before,#research-chat *::after {box-sizing:border-box}
+#research-chat [hidden],#home-research [hidden] {display:none!important}
+#main > .rc-return-link {
+  display:inline-flex;align-items:center;min-height:2.55rem;max-width:100%;
+  margin:0 0 .85rem;padding:.38rem .75rem;border:1px solid var(--color-border-control);
+  border-radius:.45rem;background:var(--color-surface);color:var(--color-link);
+  font-size:var(--text-sm);font-weight:600;line-height:1.45;overflow-wrap:anywhere;
+  text-underline-offset:.2em;
+}
+#research-chat .rc-storage-notice {
+  margin:0 0 .85rem;padding:.45rem .7rem;border-inline-start:2px solid var(--color-border-control);
+  color:var(--color-text);font-size:var(--text-sm);line-height:1.55;
+}
+#research-chat [data-chat-remove] {color:var(--color-text-soft)}
+#research-chat button,#research-chat select,#research-chat textarea {font:inherit}
+#research-chat button,#research-chat summary,#research-chat select {cursor:pointer}
+#research-chat a {color:var(--rc-link);text-underline-offset:.2em}
+#research-chat .rc-masthead {
+  margin:0 calc(-1 * clamp(.95rem,3.75vw,3.4rem)) clamp(1.1rem,2.5vw,2rem);
+  padding:clamp(.85rem,2.4vw,1.65rem) clamp(.95rem,3.75vw,3.4rem) clamp(1rem,2.3vw,1.7rem);
+  background-color:#173c31;
+  background-image:linear-gradient(96deg,#12372e 0%,#153d32fa 36%,#153d32e6 53%,#16382da6 73%,#193e3680 100%),url("/media/rice-field-1080p-poster.webp");
+  background-size:cover;background-position:center,center 51%;
+  border-radius:1.1rem 1.1rem 0 0;color:#fff;
+}
+#app #research-chat .rc-header {
+  display:flex; align-items:center; justify-content:space-between; gap:.45rem 1.1rem; flex-wrap:wrap;
+  padding:0; min-height:1.5rem; background:transparent!important;
+}
+#research-chat .rc-chat-nav {display:flex;gap:.22rem .9rem;align-items:center;flex-wrap:wrap}
+#research-chat .rc-model-dialog {width:min(28rem,calc(100% - 2rem));max-height:calc(100% - 2rem);padding:1.5rem;border:1px solid var(--line);border-radius:.8rem;background:var(--color-surface);color:var(--color-text);overflow:auto}
+#research-chat .rc-model-dialog::backdrop {background:rgb(20 44 36 / .53)}
+#research-chat .rc-model-dialog h2 {margin:0 0 .75rem;font-size:1.25rem}
+#research-chat .rc-model-dialog p {margin:0 0 1.25rem;line-height:1.6}
+#research-chat .rc-model-buttons {display:flex;justify-content:flex-end;flex-wrap:wrap;gap:.6rem}
+#research-chat .rc-header .rc-back,#research-chat .rc-header .rc-text-button {
+  display:inline-flex;align-items:center;min-height:2rem;padding:.18rem .06rem;background:transparent;
+  color:#f4f7ed!important;font-size:.88rem;font-weight:570;line-height:1.45;border:0;text-decoration:none;
+  text-shadow:none;overflow-wrap:anywhere}
+#research-chat .rc-header .rc-back:hover,#research-chat .rc-header .rc-text-button:hover {text-decoration:underline;text-underline-offset:.24em}
+#app #research-chat .rc-title {
+  margin:.5rem 0 0;font-family:Georgia,"Noto Serif CJK SC","Songti SC",SimSun,serif!important;
+  font-weight:600;font-size:clamp(2rem,3.9vw,3.2rem)!important;line-height:1.15!important;
+  letter-spacing:-.028em;color:#fffef3!important;overflow-wrap:anywhere;
+}
+#research-chat .rc-log {min-width:0}
+#research-chat .rc-turn {
+  min-width:0;position:relative;padding:clamp(1rem,2.3vw,1.7rem) 0;
+  border-top:1px solid var(--rc-line);scroll-margin-block-start:5.5rem;
+}
+#research-chat .rc-turn:first-child {border-top:0;padding-top:0}
+#app #research-chat .rc-turn:focus {outline:none!important;box-shadow:none}
+#research-chat .rc-turn:focus-visible .rc-question {outline:2px solid #a07832;outline-offset:2px}
+#app #research-chat .rc-question {
+  max-width:44em;margin:0 0 1.25rem;padding:.7rem 1rem;border-inline-start:.22rem solid #789a7a;
+  border-radius:0 .45rem .45rem 0;background:#edf3eb;color:#243d2e;
+  font-size:clamp(1.05rem,1.6vw,1.28rem);font-weight:600;line-height:1.5;overflow-wrap:anywhere;white-space:pre-line;
+}
+#research-chat .rc-response-label {display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;color:var(--rc-muted);font-size:.84rem;margin-bottom:.55rem}
+#research-chat .rc-wordmark {color:#29513a;font:700 .91rem/1.5 Georgia,serif;letter-spacing:.07em}
+#research-chat .rc-prose {max-width:72ch;min-width:0;color:var(--rc-ink);font-size:clamp(1rem,1.3vw,1.09rem);line-height:1.8;overflow-wrap:anywhere}
+#app #research-chat .rc-prose p,#app #research-chat .rc-prose li,#app #research-chat .rc-prose strong {color:#20362a!important}
+#research-chat .rc-prose p {margin:.3em 0 .8em;white-space:pre-line}
+#research-chat .rc-prose p:last-child {margin-bottom:.4em}
+#research-chat .rc-turn[data-pending] .rc-answer {min-height:1.4em}
+#research-chat .rc-prose ul,#research-chat .rc-prose ol {margin:.4em 0 .9em;padding-inline-start:1.6em}
+#research-chat .rc-prose li {padding-inline-start:.14em;margin:.15em 0}
+#app #research-chat .rc-prose h3 {margin:1em 0 .3em;font-size:1.11em;font-weight:var(--weight-heading) !important;color:#254c35!important;line-height:1.5;font-family:var(--font-sans)}
+#research-chat .rc-prose code {font-size:.89em;background:#edf2ea;border-radius:.18rem;padding:.08em .21em;color:#20462f}
+#research-chat .katex {font-size:1em}
+#research-chat .rc-math,#research-chat pre,#research-chat .rc-table-scroll {overflow:auto;max-width:100%}
+#research-chat .rc-math {padding-block:.1rem}
+#research-chat pre {padding:.75rem .85rem;border:1px solid var(--rc-line);border-radius:.33rem;background:#eef2eb;white-space:pre}
+#research-chat pre code {padding:0}
+#research-chat .rc-table-scroll table {width:100%;border-collapse:collapse;font-size:.94em}
+#research-chat .rc-table-scroll th,#research-chat .rc-table-scroll td {padding:.35rem .62rem;text-align:start;border-bottom:1px solid var(--rc-line);color:var(--color-text-soft);vertical-align:top}
+#research-chat .rc-table-scroll th {background:var(--color-surface)}
+#research-chat .rc-import-rule {display:grid;gap:.25em;max-width:72ch;margin:0 0 .9rem;padding:.7rem .9rem;border-inline-start:3px solid #587859;background:#edf3eb;color:#273f2c;line-height:1.55}
+#research-chat .rc-import-rule strong {font-size:.92em}
+#research-chat .rc-links,#research-chat .rc-turn-tools {display:flex;flex-wrap:wrap;gap:.4rem .65rem;align-items:center}
+#research-chat .rc-links {margin:.9rem 0 .7rem}
+#research-chat .rc-links .rc-link {
+  display:inline-flex;align-items:center;min-height:2.65rem;padding:.47rem .85rem;border:1px solid #aebfab;
+  border-radius:.4rem;background:#edf4ea;color:#1b4b32;font-size:.92rem;font-weight:600;line-height:1.45;
+  text-align:start;text-decoration:none;overflow-wrap:anywhere;transition:background var(--duration-fast),border-color var(--duration-fast);
+}
+#research-chat .rc-links .rc-link:hover {background:#dfeadb;border-color:#6f9177}
+#research-chat .rc-answer-foot {
+  display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.1rem 1rem;
+  border-top:1px solid var(--rc-line);margin-top:.75rem;padding-top:.15rem;
+}
+#research-chat .rc-sources {min-width:0;flex:1 1 12rem}
+#research-chat .rc-sources summary,#research-chat .rc-text-button {
+  min-height:2.65rem;padding:.65rem 0;text-align:start;line-height:1.45;font-size:.89rem;
+  color:#365c45;font-weight:600;border:0;background:transparent;
+}
+#research-chat .rc-sources summary {width:fit-content;max-width:100%}
+#research-chat .rc-text-button:hover,#research-chat summary:hover {text-decoration:underline;text-underline-offset:.2em}
+#research-chat .rc-source-body {padding:.15rem .8rem .55rem;border-inline-start:2px solid #acc2aa;font-size:.91rem;color:var(--rc-muted)}
+#research-chat .rc-source-body h4 {margin:.25em 0;font-size:1em}
+#research-chat .rc-source-body ul {padding-inline-start:1.2rem;margin:.4em 0;overflow-wrap:anywhere}
+#research-chat .rc-source-body .rc-prose {font-size:.93rem}
+#research-chat .rc-progress,#app #research-chat .rc-note {font-size:.91rem;color:#415f4a!important;line-height:1.6}
+#research-chat .rc-progress {display:inline-flex;align-items:center;gap:.6em}
+#research-chat .rc-progress::before {content:"";width:.72em;height:.72em;border-radius:50%;border:2px solid #bacbb9;border-top-color:#396347;animation:rc-pending 1.1s linear infinite}
+@keyframes rc-pending {to {transform:rotate(360deg)}}
+#research-chat .rc-empty {padding:1.1rem 0 0}
+#app #research-chat .rc-empty h2 {margin:0 0 .4rem;color:#365540;font-family:var(--font-sans);font-size:var(--text-base);font-weight:var(--weight-heading);line-height:1.5}
+#research-chat .rc-suggestions {display:grid;grid-template-columns:1fr}
+#research-chat .rc-suggestion {
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-width:0;min-height:2.75rem;
+  padding:.61rem .05rem;color:#254e38;text-align:start;line-height:1.5;overflow-wrap:anywhere;background:transparent;
+  border:0;border-bottom:1px solid #d0ddcd;border-radius:0;
+}
+#research-chat .rc-suggestion::after {content:"→";flex:none;color:#487255;transition:transform var(--duration-fast)}
+#research-chat .rc-suggestion:hover {color:#143c2d;border-color:#799a7c}
+#research-chat .rc-suggestion:hover::after {transform:translateX(.2rem)}
+#research-composer {
+  display:grid;align-content:start;gap:.45rem;min-width:0;margin:1rem 0 0;padding:clamp(.8rem,2.1vw,1.25rem);
+  border:1px solid #9db3a1;border-radius:.75rem;background:#fffefa;box-shadow:none}
+#research-composer:focus-within {border-color:#467459;box-shadow:0 0 0 2px #9eb7a549}
+#research-chat.rc-empty-state #research-composer {margin:0}
+#research-chat #research-composer>label {font-size:.96rem;font-weight:650;color:#264731}
+#app #research-composer textarea {width:100%;min-width:0;min-height:3.95rem;max-height:min(45vh,20rem);resize:vertical;background:transparent;color:#20392c;border:0;border-radius:.15rem;font-size:1.04rem;line-height:1.58;padding:.22rem .05rem;box-shadow:none}
+#research-composer textarea::placeholder {color:#5e7061;opacity:1}
+#research-chat .rc-compose-tools {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem .7rem;padding-top:.6rem;border-top:1px solid #d6e0d3}
+#research-chat .rc-focus {display:flex;align-items:center;flex-wrap:wrap;gap:.22rem .45rem;color:#3e5846;font-size:.86rem}
+#research-chat .rc-focus select {width:auto;max-width:100%;padding:.24rem .37rem;min-height:2.4rem;color:#2f4c39;background:var(--color-surface);border:1px solid var(--color-border-control);border-radius:.35rem}
+#research-chat .rc-send-actions {display:flex;align-items:center;gap:.55rem;margin-inline-start:auto}
+#research-chat .rc-shortcut {font:500 .78rem/1.5 system-ui,sans-serif;color:#486250;white-space:nowrap}
+#research-chat .rc-send {border-radius:.4rem;min-height:2.55rem}
+#research-chat .rc-send:active {transform:none}
+#research-chat .rc-send:disabled,#home-research button:disabled {opacity:.6;cursor:default}
+#research-chat .rc-text-button:disabled {opacity:.55;cursor:default}
+#research-chat :focus-visible,#home-research :focus-visible {outline:3px solid #9e791d;outline-offset:3px}
+#research-chat .rc-masthead :focus-visible {outline-color:#f1d179}
+#research-chat .rc-sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rc-clipboard {position:fixed;left:-9999px}
+@media (min-width:62rem) {
+  #app[data-page="research-chat"] #research-chat.rc-empty-state {
+    display:grid;grid-template-columns:minmax(0,1.55fr) minmax(14rem,.95fr);align-items:start;
+    column-gap:clamp(1.25rem,2.8vw,2.7rem);}
+  #research-chat.rc-empty-state .rc-masthead {grid-column:1/-1}
+  #research-chat.rc-empty-state .rc-empty {padding:0}
+  #research-chat.rc-empty-state .rc-suggestion {font-size:.95rem}
+  #research-chat.rc-empty-state #research-composer textarea {min-height:5.3rem}
+  #research-chat:not(.rc-empty-state) .rc-log,#research-chat:not(.rc-empty-state) #research-composer {max-width:52rem;margin-inline:auto}
+}
+@media (max-width:38rem){
+  #research-chat .rc-shortcut {display:none}
+  #research-chat .rc-chat-nav {gap:.15rem .6rem}
+  #research-chat .rc-header .rc-text-button,#research-chat .rc-header .rc-back {font-size:.82rem}
+}
+@media (max-width:480px) {
+  #home-research input {padding:.4rem}#home-research button {padding:.4rem .62rem}
+  #research-chat .rc-focus {max-width:100%}
+  #research-chat .rc-masthead {padding-top:.65rem}
+  #research-chat .rc-masthead {background-position:center,center 45%}
+  #research-chat .rc-sources {flex:1 1 9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  #research-chat .rc-progress::before {animation:none}
+  #research-chat .rc-suggestion::after,#research-chat .rc-links .rc-link {transition:none}
+  #research-chat .rc-send:active,#research-chat .rc-suggestion:hover::after {transform:none}
+}
+
+/* A directly addressable reading room uses the same chat and stored turns. */
+#home-research .rc-home-links {display:flex;flex-wrap:wrap;gap:.35rem 1.2rem}
+#research-chat .rc-candidates {margin-block:1rem;color:#243f31}
+#research-chat .rc-candidates h3 {font-size:var(--text-base);font-weight:var(--weight-heading);margin:0 0 .4rem;font-family:var(--font-sans)}
+#research-chat .rc-candidates>details {border-top:1px solid #ccd7cd;padding:.5rem 0}
+#research-chat .rc-candidates>details>summary {cursor:pointer;line-height:1.6}
+#research-chat .rc-candidates>details[open]>.rc-prose {margin:.4rem 0 .6rem 1rem;border-inline-start:2px solid #bacabd;padding-inline-start:.8rem}
+body.workstation-shell.rc-standalone :is(.sidebar,.topbar,.shell>footer,#communityFooter,.community-footer) {display:none!important}
+body.workstation-shell.rc-standalone .shell {margin-left:0!important;background:#f2f5ef!important}
+body.workstation-shell.rc-standalone #main {width:min(100%,76rem);margin-inline:auto!important;padding:clamp(.8rem,3.2vw,3rem) clamp(.65rem,3vw,2.4rem) 4rem!important}
+body.rc-standalone #app[data-page="research-chat"] #research-chat {width:100%;border:0;border-radius:0;background:transparent!important;box-shadow:none;padding:0}
+body.rc-standalone #research-chat .rc-masthead {position:relative;margin:0 0 clamp(.9rem,2.8vw,2rem);padding:clamp(.85rem,2.2vw,1.6rem) clamp(1rem,4vw,2.6rem);background-position:center,center 48%;border-radius:.85rem}
+body.rc-standalone #app #research-chat .rc-title {margin:clamp(.8rem,2.8vw,1.6rem) 0 .3rem;font-size:clamp(2rem,4.5vw,3.25rem)!important}
+body.rc-standalone #research-chat .rc-chat-nav select {width:auto;max-width:min(12rem,100%);min-height:2.5rem;color:#fff;background:#173f33;border:1px solid #8da89b;border-radius:.35rem;padding:.25rem .48rem;font:inherit;font-size:.86rem;text-overflow:ellipsis}
+body.rc-standalone #research-chat .rc-chat-nav option {color:#173f33;background:#fffefa}
+body.rc-standalone #research-chat .rc-suggestions {border-top:1px solid #c6d5c6}
+body.rc-standalone #research-chat .rc-suggestion {min-height:3rem}
+body.rc-standalone #research-composer {box-shadow:none}
+body.rc-standalone #research-chat .rc-turn {padding:1.25rem 0 1.45rem}
+body.rc-standalone #research-chat .rc-answer {margin-top:.45rem}
+@media(max-width:38rem) {
+  body.rc-standalone #research-chat .rc-header {align-items:flex-start}
+  body.rc-standalone #research-chat .rc-chat-nav {justify-content:flex-end;max-width:100%;gap:.25rem .6rem}
+  body.rc-standalone #research-chat .rc-chat-nav select {max-width:9rem}
+}
+#research-chat .rc-turn .rc-suggestions {margin:.7rem 0 .4rem}
+/* Heading above the next-step buttons; written by the page, in the interface language. */
+#research-chat .rc-links .rc-next-head {flex-basis:100%;margin:0 0 .1rem;font-size:var(--text-sm);font-weight:600;color:var(--color-text-soft)}
