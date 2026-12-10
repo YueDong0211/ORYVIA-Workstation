@@ -240,6 +240,13 @@ def analyze(payload, config=None, outdir=None):
     result['summary'].update(counts)
     result['summary']['observed_n']=counts['exact_observed_n']+counts['truncated_n']
     result['summary']['informative_contribution_n']=n
+    result['observation_unit'] = payload['unit']
+    if kind == 'gaussian_observed':
+        # The observed coordinates jointly contribute one density.
+        result['tables'] = {}
+    result['tables']['likelihood_summary'] = [
+        {'kind': kind, 'observation_unit': payload['unit'], **result['summary']}
+    ]
     return _finish(result,original_payload,config,outdir)
 
 
