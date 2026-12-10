@@ -23,7 +23,8 @@ jobs:
         run: |
           $uri = 'https://github.com/YueDong0211/ORYVIA-Workstation/releases/download/v2026.12.10.7/ORYVIA-Workstation-2026.12.10.7-Windows-x64-Setup.exe'
           $file = Join-Path $env:RUNNER_TEMP 'oryvia-7.exe'
-          Invoke-WebRequest -UseBasicParsing -Uri $uri -OutFile $file
+          curl.exe --fail --location --retry 3 --silent --show-error --output $file $uri
+          if ($LASTEXITCODE -ne 0) { throw 'Could not download the archived installer.' }
           if ((Get-FileHash -LiteralPath $file).Hash -ne '0260745330A8A0F28ABE227F0C202A133131607DB9C65B48A813BA998B59011A') { throw 'Archived installer digest mismatch.' }
       - name: Exercise the registered application
         shell: powershell

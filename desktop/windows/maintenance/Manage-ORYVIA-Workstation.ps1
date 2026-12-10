@@ -59,8 +59,13 @@ function Assert-Idle([string]$AppPath) {
     }
     if (!$guard) { throw 'The supported activity checker is missing. Extract all files from the maintenance companion and retry.' }
     $shell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
-    $output = & $shell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $guard -Mode CheckForUpdate -AppDirectory $AppPath 2>&1
-    if ($LASTEXITCODE -ne 0) { throw ("The activity check did not pass. Close ORYVIA and finish active jobs. " + ($output -join ' ')) }
+    $savedPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        $output = & $shell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $guard -Mode CheckForUpdate -AppDirectory $AppPath 2>&1
+        $guardExit = $LASTEXITCODE
+    } finally { $ErrorActionPreference = $savedPreference }
+    if ($guardExit -ne 0) { throw ("Close ORYVIA and finish active analyses. If the HTTP service was left running, use stop_workstation.cmd in this installation after your jobs finish, then retry. " + ($output -join ' ')) }
 }
 function Get-CacheItems([string]$BrowserRoot) {
     # Disk, code and GPU caches are disposable. IndexedDB, Local Storage,
@@ -124,9 +129,9 @@ try {
         $mutex = [Threading.Mutex]::new($false,'Local\ORYVIA.Workstation.'+$key)
         try { $held = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $held=$true }
         if (!$held) { throw 'Close this workstation before running maintenance.' }
-        Assert-Idle $app
     }
     if ($Action -eq 'Uninstall') {
+        Assert-Idle $app
         Assert-PlainPath $registration.Uninstaller
         if (![IO.File]::Exists($registration.Uninstaller)) { throw 'The registered uninstall executable is missing.' }
         $start = @{FilePath=$registration.Uninstaller;Wait=$true;PassThru=$true}
@@ -142,6 +147,12 @@ try {
     $sum = [long](($files | Measure-Object -Property Bytes -Sum).Sum)
     Write-Output ("Disposable cache: {0} files; {1} logical bytes." -f $files.Count,$sum)
     if ($Action -eq 'ClearCache') {
+        # A detached analysis has no browser cache. Only the desktop mutex and
+        # access to the actual cache files matter for this operation.
+        foreach ($file in $files) {
+            try { $probe = [IO.File]::Open($file.Path,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::None); $probe.Dispose() }
+            catch { throw "The browser is still using its cache. Close this workstation, wait for WebView2 to exit, then retry." }
+        }
         $volume = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($browser))
         $before = $volume.AvailableFreeSpace
         foreach ($file in $files) {

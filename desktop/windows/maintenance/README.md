@@ -16,3 +16,5 @@ Cache clearing targets the application's per-installation WebView2 disk, code an
 
 The default report gives file counts and logical cache bytes. Clearing also measures the change in free space on the affected volume. Other processes may be using the same volume at that time. A normal uninstall removes the program and Windows registration. Users can inspect retained studies in `ORYVIA_Workstation_App\workspace_data`, and personal settings in the browser profile printed by the status command.
 
+The HTTP transport can continue running an analysis after its window closes. Cache cleaning only needs the desktop and its WebView2 cache files to be closed. Before uninstalling a workstation that uses the HTTP transport, finish any running analyses and stop the retained service with `stop_workstation.cmd` from that installation.
+

@@ -31,7 +31,7 @@ $profile=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) ('ORYV
 $web=Join-Path $profile 'WebView2\EBWebView'
 $cache=Join-Path $web 'Default\Cache'
 $exe=Join-Path $root 'ORYVIA.Workstation.exe'
-$desktop=Start-Process -FilePath $exe -PassThru -WindowStyle Hidden
+$desktop=Start-Process -FilePath $exe -ArgumentList '--transport pipe' -PassThru -WindowStyle Hidden
 try {
     $limit=[DateTime]::UtcNow.AddSeconds(90)
     do {
@@ -46,8 +46,26 @@ try {
     if (!(Test-Path -LiteralPath $exe)) { throw 'Uninstall removed the active application.' }
 } finally {
     if (!$desktop.HasExited) {
-        $null=$desktop.CloseMainWindow()
-        if (!$desktop.WaitForExit(10000)) { $desktop.Kill(); $desktop.WaitForExit() }
+        Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class OryviaTestWindow {
+    public delegate bool WindowProc(IntPtr window, IntPtr data);
+    [DllImport("user32.dll")] public static extern bool EnumWindows(WindowProc f, IntPtr data);
+    [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr GetProp(IntPtr h, string name);
+    [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
+    public static bool CloseOwnedFrame(int pid, string key) {
+        bool sent=false;
+        EnumWindows((h,b)=>{uint p;GetWindowThreadProcessId(h,out p);
+            if(p==(uint)pid && GetProp(h,"ORYVIA.Workstation.Main."+key)!=IntPtr.Zero)
+                sent=PostMessage(h,0x0010,IntPtr.Zero,IntPtr.Zero);
+            return !sent;},IntPtr.Zero); return sent;
+    }
+}
+'@
+        if (![OryviaTestWindow]::CloseOwnedFrame($desktop.Id,$installKey)) { throw 'Could not identify the installed desktop frame.' }
+        if (!$desktop.WaitForExit(30000)) { throw 'Desktop did not close its own frame and worker.' }
     }
     $desktop.Dispose()
 }
