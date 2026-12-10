@@ -1,4 +1,4 @@
-"""Check a private test candidate of the public binary edition on a Windows runner."""
+"""Check the published Windows installer with a synthetic analysis and export."""
 import argparse
 import csv
 import hashlib
@@ -118,14 +118,17 @@ def main():
     parser.add_argument('--sha256', required=True)
     parser.add_argument('--extract', type=Path, required=True, help='A new directory retained for any further checks.')
     parser.add_argument('--receipt', type=Path, required=True)
+    parser.add_argument('--offline-wheel-cache', type=Path, help='Pass a pre-staged wheel directory to offline Setup.')
     args = parser.parse_args()
     digest_value = digest(args.installer)
     assert digest_value == args.sha256.lower()
     extract = args.extract.resolve()
     if extract.exists():
         raise FileExistsError('Use a new private test directory.')
-    subprocess.run([str(args.installer.resolve()), '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART',
-                    '/PORTABLE=1', '/DIR=' + str(extract)], check=True, timeout=600)
+    options = ['/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/PORTABLE=1', '/DIR=' + str(extract)]
+    if args.offline_wheel_cache is not None:
+        options.extend(['/OFFLINE=1', '/WHEELCACHE=' + str(args.offline_wheel_cache.resolve(strict=True))])
+    subprocess.run([str(args.installer.resolve()), *options], check=True, timeout=600)
     app = extract / 'ORYVIA_Workstation_App'
     assert all((app/(name+'.pyd')).is_file() and not (app/(name+'.py')).exists() for name in ('gwas_adapter','mash_bridge','engine'))
     assert not any((app/name).exists() for name in ('vendor/fitz','vendor/pymupdf','static/brand/dragon-bubbles','tests','manuscript','runtime/R','workspace_data'))
