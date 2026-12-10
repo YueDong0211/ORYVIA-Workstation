@@ -1,0 +1,32 @@
+name: Windows maintenance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - desktop/windows/maintenance/**
+      - tests/windows/Test-InstalledMaintenance.ps1
+      - .github/workflows/maintenance.yml
+
+permissions:
+  contents: read
+
+jobs:
+  installed:
+    name: Installed cache and uninstall
+    runs-on: windows-2022
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch and verify the archived Windows release
+        shell: powershell
+        run: |
+          $uri = 'https://github.com/YueDong0211/ORYVIA-Workstation/releases/download/v2026.12.10.7/ORYVIA-Workstation-2026.12.10.7-Windows-x64-Setup.exe'
+          $file = Join-Path $env:RUNNER_TEMP 'oryvia-7.exe'
+          Invoke-WebRequest -UseBasicParsing -Uri $uri -OutFile $file
+          if ((Get-FileHash -LiteralPath $file).Hash -ne '0260745330A8A0F28ABE227F0C202A133131607DB9C65B48A813BA998B59011A') { throw 'Archived installer digest mismatch.' }
+      - name: Exercise the registered application
+        shell: powershell
+        run: |
+          & ./tests/windows/Test-InstalledMaintenance.ps1 -Companion (Resolve-Path './desktop/windows/maintenance') -Setup (Join-Path $env:RUNNER_TEMP 'oryvia-7.exe') -Scratch (Join-Path $env:RUNNER_TEMP 'maintenance-isolation')
+
