@@ -65,7 +65,7 @@ $profile=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) ('ORYV
 $web=Join-Path $profile 'WebView2\EBWebView'
 $cache=Join-Path $web 'Default\Cache'
 $exe=Join-Path $root 'ORYVIA.Workstation.exe'
-$desktop=Start-Process -FilePath $exe -ArgumentList '--transport pipe' -PassThru -WindowStyle Hidden
+$desktop=Start-Process -FilePath $exe -ArgumentList '--transport http' -PassThru -WindowStyle Hidden
 try {
     $limit=[DateTime]::UtcNow.AddSeconds(90)
     do {
@@ -121,6 +121,11 @@ try {
 Invoke-Maintenance ClearCache
 if (Test-Path -LiteralPath $cache) { throw 'Browser cache still present.' }
 Invoke-Maintenance ClearCache
+# Closing an HTTP desktop deliberately leaves its service available for work
+# in progress. This fresh installation has never been given a research job.
+$stopScript=Join-Path $root 'stop_workstation.cmd'
+& $stopScript
+if ($LASTEXITCODE -ne 0) { throw 'The installed HTTP service did not stop cleanly.' }
 Invoke-Maintenance Uninstall
 if ((Test-Path -LiteralPath $exe) -or (Test-Path -LiteralPath $key)) { throw 'Uninstall failed to remove the application or registration.' }
 if ($Bundled) {
