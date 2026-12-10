@@ -1,0 +1,11 @@
+ORYVIA Workstation and GenoEffects — public software site
+
+Published by Yue Dong. The software, source, licences and version records are linked from the home page.
+
+The photograph-style cover is an illustrative, AI-generated view commissioned for ORYVIA in October 2026. It is not a photograph of the Fuyang study site or an experimental observation. The WebP images are two sizes of the same original, oryvia-waterside-20261018.png (SHA-256 027ce6dba032cd05b35fad5588bae362a216025566102f780a91b5ff200f8df3). The original ORYVIA project mark is reproduced under the site-specific MIT licence in assets/mark-license.txt.
+
+All plotted values are printed alongside their bars. They come from the research report and supplementary counts accompanying the 10 December 2026 release:
+https://github.com/YueDong0211/ORYVIA-Workstation/blob/v2026.12.10.7/publication/MANUSCRIPT.md
+https://github.com/YueDong0211/ORYVIA-Workstation/blob/v2026.12.10.7/publication/SUPPLEMENTARY_COUNTS.tsv
+
+The two software editions, the paper, the component licences and pre-existing material retain their respective notices.
