@@ -2,7 +2,11 @@
 (function () {
   'use strict';
   var list = document.querySelector('.tablist');
-  if (!list) return;
+  if (!list) {
+    var alternate = document.querySelector('.lang');
+    if (alternate) alternate.addEventListener('click', function () { alternate.hash = location.hash; });
+    return;
+  }
   var tabs = Array.from(list.querySelectorAll('[role="tab"]'));
   var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute('aria-controls')); });
   if (!panels.length || panels.some(function (panel) { return !panel; })) return;
