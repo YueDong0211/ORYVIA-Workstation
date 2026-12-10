@@ -1,29 +1,56 @@
 # ORYVIA Workstation
 
-ORYVIA Workstation runs genetic association, phenotype and posterior-effect analyses on the user's computer. The Windows application opens a local study, runs a method, and exports its estimates, diagnostic plots and underlying tables. The Windows release starts in English and retains the language selected in a saved profile.
+A local Windows application for genetic association and marker-effect analysis. Match genotypes to phenotypes, fit a model, inspect its uncertainty and export both the figure and the values behind it. The desktop starts in English and remembers the language selected in a saved profile.
 
-## Install on Windows
+**[Download Windows Setup](https://github.com/YueDong0211/ORYVIA-Workstation/releases/download/v2026.12.10.7/ORYVIA-Workstation-2026.12.10.7-Windows-x64-Setup.exe)** · [User guide](docs/OPERATING_REPORT.md) · [Input formats](application/docs/INPUTS.md) · [Tool index](docs/TOOL_INDEX.md) · [Research report](publication/MANUSCRIPT.md)
 
-Use 64-bit Windows 10 version 2004 (build 19041) or later, .NET Framework 4.8 or later, and Microsoft Edge WebView2 Evergreen.
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/figures/relatedness-and-detection-narrow.png">
+  <img src="docs/figures/relatedness-and-detection.png" width="100%" alt="Across 32 paired simulations, unadjusted GLM, GLM with one principal component and MLM reported a null hit in 32, 1 and 1 scans, and detected the injected marker in 16, 27 and 22 scans respectively.">
+</picture>
 
-Download `ORYVIA-Workstation-2026.12.10.7-Windows-x64-Setup.exe` and `SHA256SUMS.txt` from the 2026.12.10.7 release. Compare the installer hash with `Get-FileHash -Algorithm SHA256 <installer>`, then open Setup as your ordinary Windows user. The desktop uses Microsoft Edge WebView2 Evergreen. Microsoft supplies the runtime independently on systems where it is missing. [Windows releases](https://github.com/YueDong0211/ORYVIA-Workstation/releases) · [Microsoft WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)
+*Association in a structured population.* Each simulated dataset contained two population groups. Adding one genotype principal component reduced scans with any Bonferroni-positive null marker from 32/32 to 1/32 and detected the injected marker in 27/32 scans. The report describes how the groups and kinship matrix were constructed. [Methods and results](publication/MANUSCRIPT.md) · [Underlying counts](publication/SUPPLEMENTARY_COUNTS.tsv)
 
-Open **ORYVIA Public Workstation → ORYVIA Workstation** in the Start menu. The default executable is `%LOCALAPPDATA%\Programs\ORYVIA\PublicWorkstation\ORYVIA.Workstation.exe`.
+## Install and run a first study
 
-Choose **Examples** in the GWAS studio to try the synthetic genotype matrix and two phenotypes. Select the GLM workflow, run the analysis and export the association table. An observed P value, its multiple-testing adjustment and a missing standard error have distinct meanings in the exported data. The linked input guide defines dosage, coordinates, units, missing values and allele-frequency fields. [Input formats](application/docs/INPUTS.md) · [Study workflow](application/docs/study_workflow.md)
+1. **Check the system.** Use 64-bit Windows 10 version 2004 (build 19041) or later, .NET Framework 4.8 or later and [Microsoft Edge WebView2 Evergreen](https://developer.microsoft.com/microsoft-edge/webview2/).
+2. **Install.** Download Setup and the [release checksum](https://github.com/YueDong0211/ORYVIA-Workstation/releases/download/v2026.12.10.7/SHA256SUMS.txt). In the download directory, run the command below and compare the complete digest. Open Setup under your ordinary Windows account.
+3. **Run the packaged example.** Open **ORYVIA Workstation** from the Start menu. In the GWAS studio, choose **Examples**, load the genotype table and two phenotypes, select **GLM** and run the analysis.
+4. **Inspect the export.** The example produces **1,200 marker–trait rows**. Open the association table and export the QQ plot. For your own data, check the matched material IDs, effect allele and phenotype units before fitting. [Study workflow](application/docs/study_workflow.md)
 
-Setup checks for an existing, content-matched Windows numerical runtime. If needed it obtains the pinned NumPy Windows wheel from PyPI, verifies the entire download, and checks the library inside it. For offline installation provide the original NumPy 2.3.5 or pandas 3.0.1 CPython 3.12 win_amd64 wheel in a `wheel-cache` folder next to Setup. An explicit `/WHEELCACHE="C:\path\to\wheels" /OFFLINE=1` also works. The normal launcher repairs a missing local runtime. The installed `repair_runtime.cmd` supports `ORYVIA_WHEEL_CACHE` and `ORYVIA_WHEEL_OFFLINE=1`. Reopen a working session after the update has completed.
+```powershell
+Get-FileHash -Algorithm SHA256 .\ORYVIA-Workstation-2026.12.10.7-Windows-x64-Setup.exe
+```
 
-## Source and scientific interpretation
+**Offline installation.** Download the [pinned NumPy wheel](https://files.pythonhosted.org/packages/2d/57/8aeaf160312f7f489dea47ab61e430b5cb051f59a98ae68b7133ce8fa06a/numpy-2.3.5-cp312-cp312-win_amd64.whl) on a connected machine and put it in a `wheel-cache` folder next to Setup on the target machine. Preinstall WebView2 if it is missing. Run the following in the directory containing Setup. The installer verifies the wheel and the numerical library it contains. Use `/WHEELCACHE="<path>"` for a different directory. The installed `repair_runtime.cmd` accepts `ORYVIA_WHEEL_CACHE` and `ORYVIA_WHEEL_OFFLINE=1`. [Pinned dependency hashes](packaging/windows-runtime.lock.json)
 
-The released installer passed independent online and offline installation tests on hosted Windows Server 2022. The Windows desktop passed 18 checks across ten local cold launches and 33 routes. Both a complete native rebuild and a readable Python build reproduced the 1,200-row synthetic GLM table and QQ export. [Operating guide](docs/OPERATING_REPORT.md) · [Tool index](docs/TOOL_INDEX.md) · [Release evidence in the manuscript](publication/MANUSCRIPT.md)
+```powershell
+.\ORYVIA-Workstation-2026.12.10.7-Windows-x64-Setup.exe /OFFLINE=1
+```
 
-The `application` directory contains the Python sources for the 265 compiled analysis and service modules, their launchers and resources, and seven R analysis implementations plus their two support scripts. The Windows desktop host, bridge and installer source are under `desktop/windows`. Method-specific integrations use external R, packages or programs when required. For mashr set `HAP_RSCRIPT` to an installed Rscript executable and, when needed, `ORYVIA_WORKSTATION_R_LIBRARY` to an existing absolute library directory. The workstation reports the availability of the tools used by the selected method. [Build and test](BUILDING.md) · [Installed and external components](THIRD_PARTY_NOTICES.md) · [Method extensions](application/docs/method_extensions.md)
+## Choose an analysis
 
-The paper and supplementary counts accompany the synthetic fixed-design interval experiment. The replay compares ten documented seeds under two settings. The 80 counts include coverage and totals for active and null target coefficients. [Manuscript](publication/MANUSCRIPT.md) · [Supplementary counts](publication/SUPPLEMENTARY_COUNTS.tsv) · [Replay](tests/benchmarks/benchmark_projection_interval_coverage.py)
+| What you have | What you can examine | Where to start |
+| --- | --- | --- |
+| A genotype matrix and matched phenotypes | Associations conditional on covariates, ancestry or relatedness; marker-level estimates and diagnostics | [Study workflow](application/docs/study_workflow.md) |
+| Signed effects and sampling standard errors | Single- or multi-trait shrinkage, posterior uncertainty and direction of effect | [Methods and dependencies](docs/TOOL_INDEX.md) |
+| An existing GWAS table | Reported probabilities, adjustments over the supplied testing family, and QQ plots | [Input definitions](application/docs/INPUTS.md) |
+| Trait measurements by genotype or group | Changes in dispersion and their sensitivity to the measurement scale | [Variance association (vQTL / vGWAS)](docs/TOOL_INDEX.md) |
+| Regional signed statistics and an allele-aligned LD matrix | How reference LD changes fine-mapping estimates for a locus | [Conditional analysis and fine-mapping](docs/TOOL_INDEX.md) |
+| A method that needs external R or another program | Which inputs, executable and packages that analysis requires | [Method extensions](application/docs/method_extensions.md) |
 
-[Operating guide](docs/OPERATING_REPORT.md) · [Analysis methods and dependencies](docs/TOOL_INDEX.md)
+## What the release reproduced
 
-## Citation and terms
+Two fresh Windows Server 2022 machines tested the same installer, one online and one with a local wheel cache. Both restarted the installed service, rendered the method catalogue in Edge and exported the two-trait GLM. The catalogue contained 101 entries, including 84 callable methods. Separate acceptance runs tested ten local cold launches and 33 routes. An external R installation with `mashr` reproduced 48 marker–trait rows across two workstation versions. [Operating report](docs/OPERATING_REPORT.md) · [Release measurements](publication/MANUSCRIPT.md)
 
-Cite Yue Dong, *ORYVIA Workstation*, version 2026.12.10.7, and the original methods used in the analysis. The version DOI identifies this release. The concept DOI resolves to the workstation series. Original software uses the terms in LICENSE. Earlier MIT-licensed material and third-party components keep their own terms. [Citation metadata](CITATION.cff) · [Version DOI](https://doi.org/10.5281/zenodo.25053915) · [Concept DOI](https://doi.org/10.5281/zenodo.23429902) · [Licence](LICENSE)
+The [research manuscript](publication/MANUSCRIPT.md) also reports where the scientific methods lost accuracy, including fixed-effect interval undercoverage and rice-height transfer to a new site. The [supplementary counts](publication/SUPPLEMENTARY_COUNTS.tsv) and [fixed-design replay](tests/benchmarks/benchmark_projection_interval_coverage.py) make the interval experiment inspectable.
+
+## Source, citation and support
+
+The [application source](application/) contains the scientific modules, service and R integrations. The [Windows host and installer](desktop/windows/) handle the desktop window and setup. See [building from source](BUILDING.md) for the development environment and verification commands.
+
+Cite **Yue Dong. ORYVIA Workstation, version 2026.12.10.7 (2026)** and the statistical methods used in your study. [Version DOI](https://doi.org/10.5281/zenodo.25053915) · [Citation file](CITATION.cff) · [Issues and installation help](https://github.com/YueDong0211/ORYVIA-Workstation/issues)
+
+Source is available under the [author’s licence](LICENSE). Redistribution and comparative benchmarking of the covered code or binaries require written permission. Earlier MIT components retain their grant, and third-party components retain their licences. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Version history](https://doi.org/10.5281/zenodo.23429902)
+
+[Project website](https://yuedong0211.github.io/ORYVIA-Workstation/) · [GenoEffects for the Linux command line](https://github.com/YueDong0211/GenoEffects)
