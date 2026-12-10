@@ -144,7 +144,15 @@ def main():
     try:
         result = smoke(app)
     finally:
-        subprocess.run([*command,'stop.py'],cwd=app,check=True,timeout=60)
+        # Call the same installed stop_workstation function through its isolated
+        # entry so CI preserves the original traceback on Windows shutdown errors.
+        stop_probe = app / 'release_check_stop.py'
+        with stop_probe.open('x', encoding='utf-8') as stream:
+            stream.write('from stop import stop_workstation\nraise SystemExit(stop_workstation())\n')
+        try:
+            subprocess.run([*command, stop_probe.name],cwd=app,check=True,timeout=60)
+        finally:
+            stop_probe.unlink()
     result.update(installer_sha256=digest_value,clean_extraction_sha256=content_digest.hexdigest(),clean_member_count=len(members))
     args.receipt.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result))
