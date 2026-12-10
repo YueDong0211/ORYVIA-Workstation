@@ -51,7 +51,14 @@ The [research manuscript](publication/MANUSCRIPT.md) also reports where the scie
 
 The [application source](application/) contains the scientific modules, service and R integrations. The [Windows host and installer](desktop/windows/) handle the desktop window and setup. See [building from source](BUILDING.md) for the development environment and verification commands.
 
-Cite **Yue Dong. ORYVIA Workstation, version 2026.12.10.8 (2026)** and the statistical methods used in your study. [Software series DOI](https://doi.org/10.5281/zenodo.23429902) · [Citation file](CITATION.cff) · [Issues and installation help](https://github.com/YueDong0211/ORYVIA-Workstation/issues)
+Cite the release you used and the statistical methods used in your study, for example **Yue Dong (2026). ORYVIA Workstation, version 2026.12.10.8. https://github.com/YueDong0211/ORYVIA-Workstation/releases/tag/v2026.12.10.8**, together with the all-versions DOI below.
+
+| Release | DOI |
+| --- | --- |
+| All versions (resolves to the latest archived release) | [10.5281/zenodo.23429902](https://doi.org/10.5281/zenodo.23429902) |
+| 2026.12.10.7 (latest archived release) | [10.5281/zenodo.25053915](https://doi.org/10.5281/zenodo.25053915) |
+
+[Citation file](CITATION.cff) · [Issues and installation help](https://github.com/YueDong0211/ORYVIA-Workstation/issues)
 
 Source is available under the [author’s licence](LICENSE). Redistribution and comparative benchmarking of the covered code or binaries require written permission. Earlier MIT components retain their grant, and third-party components retain their licences. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Version history](https://doi.org/10.5281/zenodo.23429902)
 
