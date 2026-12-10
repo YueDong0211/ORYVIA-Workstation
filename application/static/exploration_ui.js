@@ -88,7 +88,38 @@
     ca:['Rang medià','Interval de rangs','Proporció en el top k']
   };
   function renderRank(out,el){const [medianLabel,rangeLabel,shareLabel]=rankLabels[window.OryviaI18n?.locale]||rankLabels['zh-Hans'];const strata=out.strata.filter(s=>s.trait===E.trait);if(!strata.some(s=>s.stratum===E.stratum))E.stratum=strata[0]?.stratum||'';const meta=strata.find(s=>s.stratum===E.stratum),rows=out.summary.filter(r=>r.trait===E.trait&&r.stratum===E.stratum).sort((a,b)=>a.rank_median-b.rank_median||b.top_k_frequency-a.top_k_frequency);if(!rows.length){el.innerHTML='<p class="helper">当前表型没有可估清单。</p>';return}const valid=rows.filter(r=>[r.rank_min,r.rank_median,r.rank_max].every(v=>observed(v)&&Number(v)>=1)&&Number(r.rank_min)<=Number(r.rank_median)&&Number(r.rank_median)<=Number(r.rank_max)),shown=valid.slice(0,25),W=840,H=90+shown.length*29,left=130,right=80,max=Math.max(...shown.map(r=>r.rank_max),1),x=v=>left+(v-1)/(Math.max(2,max)-1)*(W-left-right),bars=shown.map((r,i)=>{const y=35+i*29;return `<g class="exp-svg-item" tabindex="0" role="button" data-exp-detail="ranking_sensitivity" data-exp-index="${out.summary.indexOf(r)}"><title data-no-i18n>${esc(r.pattern)} · ${medianLabel} ${f(r.rank_median,1)} · ${rangeLabel} ${f(r.rank_min,1)}–${f(r.rank_max,1)} · ${shareLabel} ${isProbability(r.top_k_frequency)?f(r.top_k_frequency*100,1)+'%':'—'}</title><text x="${left-15}" y="${y+4}" text-anchor="end" data-no-i18n>${esc(r.pattern)}</text><line x1="${x(r.rank_min)}" x2="${x(r.rank_max)}" y1="${y}" y2="${y}" stroke="#579e94" stroke-width="5" stroke-linecap="round" opacity=".55"/><circle cx="${x(r.rank_median)}" cy="${y}" r="5" fill="${r.pareto_frontier?'#33c2aa':'#8daaa7'}"/><text x="${W-12}" y="${y+4}" text-anchor="end">${isProbability(r.top_k_frequency)?f(r.top_k_frequency*100,0)+'%':'—'}</text></g>`}).join('');const svg=`<svg id="expMainSVG" class="exp-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="权重格点下的名次范围与Top-k份额">${bars}<text x="${left}" y="${H-28}">靠前名次</text><text x="${W-right}" y="${H-28}" text-anchor="end">较后名次 ${f(max,0)}</text><text x="${W-12}" y="17" text-anchor="end">Top-k份额</text></svg>`;el.innerHTML=`<div class="exp-context-row"><label>稳定性范围<select id="expStratum">${strata.map(s=>`<option value="${s.stratum}" ${E.stratum===s.stratum?'selected':''}>${s.stratum==='all_material_deletions_checked'?'逐材料删除已完整检查':'稳定性未完整取得'} · ${s.pattern_n}个模式</option>`).join('')}</select></label><span class="helper">${meta?.weight_set_n||0}组实际权重 · ${meta?.criteria.length||0}项指标 · Top-${meta?.top_k_effective||0}</span></div>${chartFrame('哪些候选在不同偏好下仍然靠前','点为中位名次，横线为实际权重格点中的名次范围；点击候选查看记录。',svg,'份额来自枚举权重与并列位置分配，不是候选真实性概率。图中最多展示中位名次前25个模式。')}${countNote(shown.length,rows.length)}<section class="panel"><div class="panel-head"><div><h2>尝试你自己的评价偏好</h2><p>拖动权重即时预览；只改变下面的探索排序，不改主榜或保存的格点结果。</p></div></div><div class="panel-body"><div class="exp-weight-sliders">${(meta?.criteria||[]).map(c=>`<label><span>${names[c]}<b id="expWeightLabel_${c}"></b></span><input type="range" min="0" max="100" step="1" value="${E.weights[c]*25}" data-exp-weight="${c}"></label>`).join('')}</div><div id="expWeightPreview"></div></div></section>${evidenceTable(rows)}${notes(out)}`;weightPreview()}
-  function weightPreview(){const target=$('#expWeightPreview'),out=result()?.modules.ranking_sensitivity;if(!target||!out)return;const meta=out.strata.find(x=>x.trait===E.trait&&x.stratum===E.stratum);if(!meta)return;const sum=meta.criteria.reduce((s,k)=>s+Number(E.weights[k]||0),0);if(!sum){target.innerHTML='<p class="helper">请给至少一个指标分配非零权重。</p>';return}for(const k of meta.criteria){const v=$('#expWeightLabel_'+k);if(v)v.textContent=f(100*E.weights[k]/sum,0)+'%'}const rs=out.summary.filter(r=>r.trait===E.trait&&r.stratum===E.stratum).map(r=>({pattern:r.pattern,主榜名次:r.main_rank,探索分数:meta.criteria.reduce((s,k)=>s+r.metric_percentiles[k]*(E.weights[k]||0)/sum,0),格点中位名次:r.rank_median,TopK份额:r.top_k_frequency})).sort((a,b)=>b.探索分数-a.探索分数);target.innerHTML=genericRows(rs.slice(0,12).map((r,i)=>({预览序位:i+1,...r,探索分数:f(r.探索分数,4)})),12)+'<p class="helper">这里的序位用于查看偏好变化；分数相同的候选视为并列，不因名称获得更强证据。</p>'}
+  function weightPreview() {
+    const target = $('#expWeightPreview');
+    const out = result()?.modules.ranking_sensitivity;
+    if (!target || !out) return;
+    const meta = out.strata.find(row => row.trait === E.trait && row.stratum === E.stratum);
+    if (!meta) return;
+    const total = meta.criteria.reduce((sum, key) => sum + Number(E.weights[key] || 0), 0);
+    if (!total) {
+      target.innerHTML = '<p class="helper">请给至少一个指标分配非零权重。</p>';
+      return;
+    }
+    for (const key of meta.criteria) {
+      const label = $('#expWeightLabel_' + key);
+      if (label) label.textContent = f(100 * E.weights[key] / total, 0) + '%';
+    }
+    const scored = out.summary.filter(row => row.trait === E.trait && row.stratum === E.stratum)
+      .map(row => ({
+        row,
+        score: meta.criteria.reduce((sum, key) => sum + row.metric_percentiles[key] * (E.weights[key] || 0) / total, 0)
+      }))
+      .sort((a, b) => b.score - a.score);
+    // Display keys belong to the existing translation dictionaries.
+    const preview = scored.slice(0, 12).map(({ row, score }, index) => ({
+      '预览序位': index + 1,
+      pattern: row.pattern,
+      '主榜名次': row.main_rank,
+      '探索分数': f(score, 4),
+      '格点中位名次': row.rank_median,
+      'TopK份额': row.top_k_frequency
+    }));
+    target.innerHTML = genericRows(preview, 12) + '<p class="helper">这里的序位用于查看偏好变化；分数相同的候选视为并列，不因名称获得更强证据。</p>';
+  }
   const observed=v=>OryviaNumbers.value(v)!==null;
   const isProbability=v=>observed(v)&&Number(v)>=0&&Number(v)<=1;
   const validCount=v=>observed(v)&&Number.isSafeInteger(Number(v))&&Number(v)>0;
