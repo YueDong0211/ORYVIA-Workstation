@@ -8,7 +8,7 @@ import observation_likelihood
 class ObservationExportTests(unittest.TestCase):
     def test_missing_coordinate_and_joint_density(self):
         payload = observation_likelihood.example()
-        result = observation_likelihood.analyze(payload)
+        result = observation_likelihood.analyze(payload, {"missingness_rationale": "Coordinate 2 is omitted by design."})
         rows = result["tables"]["likelihood_summary"]
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["observation_unit"], payload["unit"])
