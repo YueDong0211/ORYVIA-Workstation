@@ -9,3 +9,5 @@ https://github.com/YueDong0211/ORYVIA-Workstation/blob/v2026.12.10.7/publication
 https://github.com/YueDong0211/ORYVIA-Workstation/blob/v2026.12.10.7/publication/SUPPLEMENTARY_COUNTS.tsv
 
 The two software editions, the paper, the component licences and pre-existing material retain their respective notices.
+
+The two interface images show the 2026.12.12.1 local development build running a synthetic two-trait study in English. They contain no field observations or user records. Their example-specific association, marker count and plot axes are explained in the worked example. The additional Fuyang comparisons rescore the same 58 cultivar–year observations from the study above, with 16 equally weighted genetic clusters.
